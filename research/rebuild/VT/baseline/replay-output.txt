@@ -1,0 +1,280 @@
+
+=== 0. Replay of VT at trunk de429538e1683e38b16eb1fead32632aac32bc0d (work dir <work>)
+repository HEAD: de429538e1683e38b16eb1fead32632aac32bc0d
+
+=== 1. Proof inputs from git archive de429538e1683e38b16eb1fead32632aac32bc0d
+37d1ab4f09fae334b5afc7707a5debb2168d6a5120c490d2e26973ed6c0ab95e  lean/VT/BUILD.log
+0be2827dbbe60bd929c9ee73c288720eb9182050eb9b2488f0c4535df2153850  lean/VT/Deps.json
+2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9  lean/VT/Deps/V44.json
+bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e  lean/VT/Deps/V7.json
+9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197  lean/VT/Deps/V9.json
+6b78fb4e8949edc1bdfbce6a1e0ae7cbd047dcac4a7ffc302f15de23e13b416d  lean/VT/STATUS.json
+28c510f3821da5daf28c391404d710d71bb3678ad08fa1879736ac3af5faa181  lean/VT/StagedDuplexTranscript.lean
+target sha256 OK (28c510f3821da5daf28c391404d710d71bb3678ad08fa1879736ac3af5faa181)
+
+=== 2. Forbidden-construct scan of the accepted target
+no sorry / admit / native_decide / bv_decide / axiom / implemented_by / extern in target: OK
+
+=== 3. Dependency hashes (lean/VT/Deps vs Deps.json, STATUS.json and the bundles' own dependency links)
+V#7   lean/VT/Deps/V7.json sha256 bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e OK (source https://raw.githubusercontent.com/MuncleUscles/verified-ethereum/65b86820a05a88633460e53fa04b4df70f2dbcd7/research/artifacts/pure-duplex-stream-recovery.json)
+V#9   lean/VT/Deps/V9.json sha256 9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197 OK (source https://raw.githubusercontent.com/MuncleUscles/verified-ethereum/55013d91db6f68ca05bae756a60fde4954fe818c/research/artifacts/goalt3-duplex-normal-form.json)
+V#44  lean/VT/Deps/V44.json sha256 2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9 OK (source https://raw.githubusercontent.com/MuncleUscles/verified-ethereum/9bb16ea7c7113ae57c3d91a93d2d020dc19f04ff/research/artifacts/duplex-goal4-boundary.json)
+
+=== 4. Vendored pinned sources (leanVM d3228718 Statement bridge closure, fast_fields, CompPoly afb9b136)
+vendor/SHA256SUMS: all 47 files OK
+
+=== 5. Toolchain and Mathlib pins
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean pin OK
+mathlib lake-manifest.json sha256 OK
+mathlib Mathlib.lean sha256 OK
+mathlib Mathlib/Data/List/Basic.lean sha256 OK
+leanVM d3228718 pins mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  Cli               50810f72af7618bee62fe9800dc26e806c188703 OK
+  LeanSearchClient  4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9 OK
+  Qq                ff055a2fcc835935e0ae607339b455a5f5896b4b OK
+  aesop             66ff77cf0c4c898799e4b94d14db55f7a02d0c5a OK
+  batteries         b4b25a3886a16daacaf6615c2eea7170a6e8f458 OK
+  importGraph       8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0 OK
+  plausible         054b228ce0ac61d767c6e71ba73a24728f191b72 OK
+  proofwidgets      2f0f3520daeac2d9310ff25b7a877a0e5cdaa203 OK
+
+=== 6. Offline Lake workspace (prebuilt Mathlib by path; vendored CompPoly, FastFields, Statement)
+name = "vtreplay"
+defaultTargets = []
+
+[[require]]
+name = "mathlib"
+path = "<repo>/.imd/fetch/lean-packages/mathlib"
+
+[[require]]
+name = "batteries"
+path = "<repo>/.imd/fetch/lean-packages/batteries"
+
+[[require]]
+name = "Qq"
+path = "<repo>/.imd/fetch/lean-packages/Qq"
+
+[[require]]
+name = "aesop"
+path = "<repo>/.imd/fetch/lean-packages/aesop"
+
+[[require]]
+name = "proofwidgets"
+path = "<repo>/.imd/fetch/lean-packages/proofwidgets"
+
+[[require]]
+name = "importGraph"
+path = "<repo>/.imd/fetch/lean-packages/importGraph"
+
+[[require]]
+name = "LeanSearchClient"
+path = "<repo>/.imd/fetch/lean-packages/LeanSearchClient"
+
+[[require]]
+name = "plausible"
+path = "<repo>/.imd/fetch/lean-packages/plausible"
+
+[[require]]
+name = "Cli"
+path = "<repo>/.imd/fetch/lean-packages/Cli"
+
+[[lean_lib]]
+name = "CompPoly"
+srcDir = "<repo>/research/rebuild/VT/baseline/vendor/CompPoly"
+globs = ["CompPoly.+"]
+
+[[lean_lib]]
+name = "FastFields"
+srcDir = "<repo>/research/rebuild/VT/baseline/vendor/leanVM/formal/fast_fields"
+globs = ["FastFields.+"]
+leanOptions = { warningAsError = true, autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "Statement"
+srcDir = "<repo>/research/rebuild/VT/baseline/vendor/leanVM/formal"
+globs = ["Statement.+"]
+leanOptions = { warningAsError = true, autoImplicit = false, relaxedAutoImplicit = false }
+
+=== 7. Build the pinned bridge: lake build Statement.Verifier.Lib
+$ (cd <work>/ws && lake build Statement.Verifier.Lib)
+info: vtreplay: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+info: mathlib: running post-update hooks
+Build completed successfully (4261 jobs).
+(39 '✔ Built/Replayed' lines omitted; full log <work>/logs/bridge.log)
+exit: 0
+
+=== 8. Accepted file, verbatim: lake env lean --trust=0 lean/VT/StagedDuplexTranscript.lean
+$ (cd <work>/ws && lake env lean --trust=0 <work>/input/lean/VT/StagedDuplexTranscript.lean)
+'VT.regressionVectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit: 0
+
+=== 9. Case checks: verbatim target + checks/VTChecks.append.lean (four-pending, final sample, cached, failed PoW, truncated; staged vs run)
+$ (cd <work>/ws && lake env lean --trust=0 <work>/VTReplayChecks.lean)
+'VT.regressionVectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VT.regressionVectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VTReplay.case_fourPending_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VTReplay.case_finalSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VTReplay.case_cached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VTReplay.case_failedPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VTReplay.case_truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VTReplay.case_failedPow_is_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VTReplay.agree_fourPending_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VTReplay.agree_finalSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VTReplay.agree_cached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VTReplay.agree_failedPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VTReplay.agree_truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VTReplay.disagree_grindZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit: 0
+
+=== 10. Credited dependency bundles V#7, V#9, V#44 assembled and checked (propositions used)
+V#7 V7.json sha256 bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e OK
+V#9 V9.json sha256 9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197 OK
+  V#9 declares dependency pr-7-65b86820a05a-1d983952c5d2 bundle_hash bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e present
+V#44 V44.json sha256 2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9 OK
+  V#44 declares dependency pr-9-55013d91db6f-5bc3cc45fb1c bundle_hash 9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197 present
+assembled <work>/VTDeps.lean imports ['Mathlib.Data.List.Basic', 'Mathlib.Logic.Function.Basic']
+$ (cd <work>/ws && lake env lean --trust=0 <work>/VTDeps.lean)
+B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.result : B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.GoalT1
+'B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.result' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.result uses these theorems of other bundles (0): []
+B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.result : B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.GoalT3
+'B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.result' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.result uses these theorems of other bundles (20): [B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.normalize.eq_2,
+ B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.normalize.eq_3,
+ B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.normalize.eq_4,
+ B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.recover,
+ B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.result,
+ B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.run_balance,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.absorbed_cons,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.decode,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.decode._proof_1_1,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.decode._simp_1_2,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.decode._simp_1_3,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.emptyValid,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.export_closure,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.foldl_none,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.lane_small,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.lane_small._proof_1_1,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.snocValid,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.snocValid._proof_1_1,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.snocValid._simp_1_2,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.step_balance]
+B_2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9.Contribution.result : ∀
+  (π :
+    B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.KeccakState →
+      B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.KeccakState)
+  (s0 : B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.KeccakState)
+  (m : B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.E)
+  (xs xs' ys ys' : List B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.Op)
+  (qs qs' : List B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.KeccakState)
+  (sp sp' : B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.Sponge),
+  B_2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9.Contribution.NoSep m xs →
+    B_2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9.Contribution.NoSep m xs' →
+      B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.trace π { state := s0, pending := [] }
+            (xs ++ B_2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9.Contribution.barrier m ++ ys) =
+          (qs, some sp) →
+        B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.trace π { state := s0, pending := [] }
+              (xs' ++ B_2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9.Contribution.barrier m ++
+                ys') =
+            (qs', some sp') →
+          qs = qs' ∧ sp = sp' →
+            B_2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9.Contribution.closedNF m xs =
+                B_2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9.Contribution.closedNF m xs' ∧
+              B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.normalize 0 false ys =
+                B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.normalize 0 false ys'
+'B_2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9.Contribution.result' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+B_2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9.Contribution.result uses these theorems of other bundles (54): [B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.NF.eq_1,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.absorbed_cons',
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.absorbs_false,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.entry_inj,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.foldl_none',
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.goalT3,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.head_norm0,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.inj,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.inv_nil,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.inv_one,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.inv_snoc,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.inv_snoc._proof_1_1,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.inv_snoc._simp_1_2,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.inv_snoc._simp_1_3,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.lane_dup,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.lane_dup._proof_1_1,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.mixed,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.mixed._proof_1_15,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.nG,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.nO,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.nS,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.nf_normalize,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.norm_trace,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.parse_dup,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.parse_eq,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.result,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.run_facts,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.run_facts._proof_1_5,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.run_facts._proof_1_6,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.step_facts,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.step_facts._proof_1_13,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.step_facts._proof_1_20,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.step_facts._proof_1_21,
+ B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.step_facts._proof_1_23,
+ B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.normalize.eq_2,
+ B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.normalize.eq_3,
+ B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.normalize.eq_4,
+ B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.recover,
+ B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.result,
+ B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.run_balance,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.absorbed_cons,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.decode,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.decode._proof_1_1,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.decode._simp_1_2,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.decode._simp_1_3,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.emptyValid,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.export_closure,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.foldl_none,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.lane_small,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.lane_small._proof_1_1,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.snocValid,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.snocValid._proof_1_1,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.snocValid._simp_1_2,
+ _private._stdin.0.B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.step_balance]
+exit: 0
+target StagedDuplexTranscript.lean references no V#7/V#9/V#44 declaration: propositions used by VT.regressionVectors from them: none
+
+=== 11. Axiom policy (only propext, Classical.choice, Quot.sound; no sorry)
+  axioms VT.regressionVectors: [propext, Classical.choice, Quot.sound] OK
+  axioms VT.regressionVectors: [propext, Classical.choice, Quot.sound] OK
+  axioms VT.regressionVectors: [propext, Classical.choice, Quot.sound] OK
+  axioms VTReplay.case_fourPending_read: [propext, Classical.choice, Quot.sound] OK
+  axioms VTReplay.case_finalSample: [propext, Classical.choice, Quot.sound] OK
+  axioms VTReplay.case_cached: [propext, Classical.choice, Quot.sound] OK
+  axioms VTReplay.case_failedPow: [propext, Classical.choice, Quot.sound] OK
+  axioms VTReplay.case_truncated: [propext, Classical.choice, Quot.sound] OK
+  axioms VTReplay.case_failedPow_is_pow: [propext, Classical.choice, Quot.sound] OK
+  axioms VTReplay.agree_fourPending_read: [propext, Classical.choice, Quot.sound] OK
+  axioms VTReplay.agree_finalSample: [propext, Classical.choice, Quot.sound] OK
+  axioms VTReplay.agree_cached: [propext, Classical.choice, Quot.sound] OK
+  axioms VTReplay.agree_failedPow: [propext, Classical.choice, Quot.sound] OK
+  axioms VTReplay.agree_truncated: [propext, Classical.choice, Quot.sound] OK
+  axioms VTReplay.disagree_grindZero: [propext, Classical.choice, Quot.sound] OK
+  axioms B_bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e.VE.result: [propext, Classical.choice, Quot.sound] OK
+  axioms B_9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197.Contribution.result: [propext, Classical.choice, Quot.sound] OK
+  axioms B_2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9.Contribution.result: [propext, Classical.choice, Quot.sound] OK
+axiom policy: PASS
+
+=== Summary
+work dir: <work> (logs in <work>/logs)
+RESULT: PASS. VT.regressionVectors and 13 replay checks built with lake env lean --trust=0; V#7/V#9/V#44 bundles built; axioms within policy.
+VT status stays PARTIAL: no VT.refines / VT.qualifiedSplice theorem exists in the accepted file.
+
+real	0m19.985s
+user	0m46.057s
+sys	0m6.437s
+EXIT 0
