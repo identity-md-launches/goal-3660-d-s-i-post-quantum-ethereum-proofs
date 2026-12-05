@@ -1,0 +1,221 @@
+# lake env lean --trust=0 spec/PqAccountEipsSpec.lean (full output, $AF_REPLAY_WORK/logs/spec.log)
+spec/PqAccountEipsSpec.lean:223:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+spec/PqAccountEipsSpec.lean:224:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+spec/PqAccountEipsSpec.lean:248:19: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+spec/PqAccountEipsSpec.lean:252:19: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+spec/PqAccountEipsSpec.lean:265:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+spec/PqAccountEipsSpec.lean:269:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+spec/PqAccountEipsSpec.lean:270:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+spec/PqAccountEipsSpec.lean:336:60: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+spec/PqAccountEipsSpec.lean:336:69: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+spec/PqAccountEipsSpec.lean:336:60: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+spec/PqAccountEipsSpec.lean:336:69: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+spec/PqAccountEipsSpec.lean:340:59: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+spec/PqAccountEipsSpec.lean:340:68: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+spec/PqAccountEipsSpec.lean:340:59: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+spec/PqAccountEipsSpec.lean:340:68: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+spec/PqAccountEipsSpec.lean:402:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+spec/PqAccountEipsSpec.lean:406:19: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+spec/PqAccountEipsSpec.lean:421:29: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+spec/PqAccountEipsSpec.lean:421:38: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+spec/PqAccountEipsSpec.lean:423:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+spec/PqAccountEipsSpec.lean:423:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+spec/PqAccountEipsSpec.lean:423:45: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+spec/PqAccountEipsSpec.lean:592:25: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:593:27: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:628:33: warning: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm, ↓reduceIte, not_false_eq_true, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:628:52: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm, ↓reduceIte, not_true_eq_false, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:628:71: warning: This simp argument is unused:
+  ne_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm, ↓reduceIte, not_true_eq_false, not_false_eq_true] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:629:31: warning: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm, ↓reduceIte, not_false_eq_true, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:629:50: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm, ↓reduceIte, not_true_eq_false, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:631:33: warning: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha, ↓reduceIte, not_false_eq_true, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:631:71: warning: This simp argument is unused:
+  ne_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha, ↓reduceIte, not_true_eq_false, not_false_eq_true] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:632:31: warning: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha, ↓reduceIte, not_false_eq_true, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:632:50: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha, ↓reduceIte, not_true_eq_false, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:632:69: warning: This simp argument is unused:
+  ne_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha, ↓reduceIte, not_true_eq_false, not_false_eq_true] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:634:34: warning: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs3, ↓reduceIte, not_false_eq_true, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:634:53: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs3, ↓reduceIte, not_true_eq_false, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:634:72: warning: This simp argument is unused:
+  ne_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs3, ↓reduceIte, not_true_eq_false, not_false_eq_true] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:635:32: warning: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs3, ↓reduceIte, not_false_eq_true, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:635:51: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs3, ↓reduceIte, not_true_eq_false, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+spec/PqAccountEipsSpec.lean:635:70: warning: This simp argument is unused:
+  ne_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs3, ↓reduceIte, not_true_eq_false, not_false_eq_true] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'EipAccountSpecs.frameIntrospection_well_formed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.runFrame_rollback' depends on axioms: [propext, Quot.sound]
+'EipAccountSpecs.xapprove_payment' depends on axioms: [propext, Quot.sound]
+'EipAccountSpecs.mode_translation' depends on axioms: [propext]
+'EipAccountSpecs.evmStep_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.evm_frameDataCopy' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,121 @@
+# $ bash research/rebuild/AF/baseline/replay.sh   (fresh AF_REPLAY_WORK, repo HEAD de429538e1683e38b16eb1fead32632aac32bc0d, 2026-12-05T22:48:15Z)
+
+== inputs ==
+repo root: <repo>
+work dir:  $AF_REPLAY_WORK
+proof input: git archive de429538e1683e38b16eb1fead32632aac32bc0d lean/AF
+sha256 ok  PqAccountEipsSpec.lean c135c4a40454c172c93ad126ebb60551148b70cc96b7c3db0ca04a5d4a576993
+sha256 ok  lake-manifest.json 14148ad87a3539fddd7c37019a0e3faac65699e71c4cba9a2a62d89310b31c5a
+sha256 ok  lakefile.toml 2ea988832634ec5382e7c5710a47b5d910f0c29e949d5d025b9f804ef9b99c62
+sha256 ok  lean-toolchain 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a
+
+== pins ==
+toolchain pin ok: leanprover/lean4:v4.36.0
+manifest EthLib: 212d502f4cdecf59985e427a7c31e5a623be5416 ok
+manifest mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842 ok
+EthLib@212d502f own manifest mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842 ok
+
+== vendored EthLib@212d502f4cdecf59985e427a7c31e5a623be5416 ==
+sha256 ok: 164 files of vendor/EthLib
+git blob ok: 161 files match the tree of EthLib@212d502f4cdecf59985e427a7c31e5a623be5416
+
+== forbidden tokens ==
+none in spec and checks
+none in vendored EthLib closure
+
+== toolchain ==
+lean: <repo>/.imd/fetch/lean/lean-4.36.0-linux/bin/lean
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+
+== build ==
+
+$ lake build EthLib.Execution.Evm
+exit 0 (23 s), log $AF_REPLAY_WORK/logs/ethlib.log
+✔ [320/321] Built EthLib.Execution.Evm (109ms)
+Build completed successfully (321 jobs).
+
+$ lake env lean --trust=0 spec/PqAccountEipsSpec.lean
+exit 0 (2 s), log $AF_REPLAY_WORK/logs/spec.log
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'EipAccountSpecs.frameIntrospection_well_formed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.runFrame_rollback' depends on axioms: [propext, Quot.sound]
+'EipAccountSpecs.xapprove_payment' depends on axioms: [propext, Quot.sound]
+'EipAccountSpecs.mode_translation' depends on axioms: [propext]
+'EipAccountSpecs.evmStep_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.evm_frameDataCopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+warnings: 40, errors: 0
+
+$ lake build PqAccountEipsSpec
+exit 0 (2 s), log $AF_REPLAY_WORK/logs/specolean.log
+
+$ lake env lean --trust=0 checks/AFReplayChecks.lean
+exit 0 (0 s), log $AF_REPLAY_WORK/logs/checks.log
+'EipAccountSpecs.frameIntrospection_well_formed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.runFrame_rollback' depends on axioms: [propext, Quot.sound]
+'EipAccountSpecs.xapprove_payment' depends on axioms: [propext, Quot.sound]
+'EipAccountSpecs.mode_translation' depends on axioms: [propext]
+'EipAccountSpecs.evmStep_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.evm_frameDataCopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.modeOfWire_code' does not depend on any axioms
+'EipAccountSpecs.xstep_next_appr' depends on axioms: [propext, Quot.sound]
+'EipAccountSpecs.pad_size' depends on axioms: [propext, Quot.sound]
+'EipAccountSpecs.bufferBytes_size' depends on axioms: [propext, Quot.sound]
+'EipAccountSpecs.memoryWrite_size' depends on axioms: [propext, Quot.sound]
+'EipAccountSpecs.memoryWrite_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.expandFor_size' depends on axioms: [propext, Quot.sound]
+'EipAccountSpecs.decodeTriples_length' depends on axioms: [propext]
+'AFReplay.view_ignores_stack_gas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AFReplay.xstep_view_ignores_stack_gas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AFReplay.evmStep_preserves_stack_gas_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AFReplay.runFrame_restores_only_frame_start' depends on axioms: [propext, Quot.sound]
+
+== axioms ==
+logs/spec.log: EipAccountSpecs.frameIntrospection_well_formed: [propext, Classical.choice, Quot.sound]
+logs/spec.log: EipAccountSpecs.runFrame_rollback: [propext, Quot.sound]
+logs/spec.log: EipAccountSpecs.xapprove_payment: [propext, Quot.sound]
+logs/spec.log: EipAccountSpecs.mode_translation: [propext]
+logs/spec.log: EipAccountSpecs.evmStep_spec: [propext, Classical.choice, Quot.sound]
+logs/spec.log: EipAccountSpecs.evm_frameDataCopy: [propext, Classical.choice, Quot.sound]
+logs/spec.log: 6 #print axioms lines
+logs/checks.log: EipAccountSpecs.frameIntrospection_well_formed: [propext, Classical.choice, Quot.sound]
+logs/checks.log: EipAccountSpecs.runFrame_rollback: [propext, Quot.sound]
+logs/checks.log: EipAccountSpecs.xapprove_payment: [propext, Quot.sound]
+logs/checks.log: EipAccountSpecs.mode_translation: [propext]
+logs/checks.log: EipAccountSpecs.evmStep_spec: [propext, Classical.choice, Quot.sound]
+logs/checks.log: EipAccountSpecs.evm_frameDataCopy: [propext, Classical.choice, Quot.sound]
+logs/checks.log: EipAccountSpecs.xstep_next_appr: [propext, Quot.sound]
+logs/checks.log: EipAccountSpecs.pad_size: [propext, Quot.sound]
+logs/checks.log: EipAccountSpecs.bufferBytes_size: [propext, Quot.sound]
+logs/checks.log: EipAccountSpecs.memoryWrite_size: [propext, Quot.sound]
+logs/checks.log: EipAccountSpecs.memoryWrite_readback: [propext, Classical.choice, Quot.sound]
+logs/checks.log: EipAccountSpecs.expandFor_size: [propext, Quot.sound]
+logs/checks.log: EipAccountSpecs.decodeTriples_length: [propext]
+logs/checks.log: AFReplay.view_ignores_stack_gas: [propext, Classical.choice, Quot.sound]
+logs/checks.log: AFReplay.xstep_view_ignores_stack_gas: [propext, Classical.choice, Quot.sound]
+logs/checks.log: AFReplay.evmStep_preserves_stack_gas_state: [propext, Classical.choice, Quot.sound]
+logs/checks.log: AFReplay.runFrame_restores_only_frame_start: [propext, Quot.sound]
+logs/checks.log: EipAccountSpecs.modeOfWire_code: []
+logs/checks.log: 18 #print axioms lines
+
+== result ==
+STATUS: BUILT; selected theorem and accepted lemmas/fixtures replayed with --trust=0, axioms within {propext Classical.choice Quot.sound}
+RESULT: PASS
+# exit 0
