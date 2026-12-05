@@ -1,0 +1,29 @@
+# K32 build log (machine: 2 cores, 4 GB RAM, shared volume with ~3.8 GB free at start)
+# date: 2026-12-05T19:10:51Z
+
+$ elan toolchain install leanprover/lean4:v4.36.0 && lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+$ lake exe cache get Mathlib.Algebra.Polynomial.Degree.Defs Mathlib.Algebra.Polynomial.Coeff Mathlib.Algebra.Module.Pi Mathlib.Algebra.Ring.Pi Mathlib.Data.ZMod.Basic Mathlib.LinearAlgebra.Span.Defs Mathlib.Algebra.Polynomial.Basic   (in a copy of lean/K32 at $TMPDIR/k32build; the full `lake exe cache get` was not attempted: the full Mathlib cache needs several GB)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 1389 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/1389 = 0%, 35 KB/s]Downloaded: 68 file(s) [attempted 68/1389 = 4%, 188 KB/s]Downloaded:
+... (progress lines elided) ...
+<checkout>/.cache/mathlib/e6cc82ad94473678.ltar: No space left on device (os error 28)
+<checkout>/.cache/mathlib/f2ec74caaf34b312.ltar: No space left on device (os error 28)
+<checkout>/.cache/mathlib/e4210f94c1463aef.ltar: No space left on device (os error 28)
+... (57 'No space left on device' lines in total; 400 of 1389 oleans unpacked, 0 bytes free on the volume) exit 1
+
+$ lake env lean --trust=0 K32Exact.lean
+NOT RUN: the Mathlib oleans for the import closure (1,389 files) could not be stored on this machine (disk full). K32Exact.lean is NOT BUILT.
+
+$ lean --trust=0 search/CoreCheck.lean   (core Lean 4.36.0 only, no Mathlib: the verbatim Nat-only clmul/decode/check of K32Exact.lean)
+'T.w68' depends on axioms: [propext]
+'T.full3251' depends on axioms: [propext]
+
+real	0m41.887s
+user	0m21.193s
+sys	0m0.851s
+exit 0
+(re-run at 2026-12-05T19:17:10Z; a first attempt under heavy machine load, load average 8 on 2 cores, was killed by the 300 s tool timeout)

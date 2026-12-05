@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Digest-driven leanSPHINCS verifier conformance",
+  "claim": "VA.result proves role separation, the canonical 7740-byte signature codec and exact Keccak accounting on the ordered trace of the digest-driven verifier transcription. The three codeword exits cost 271, 352 and 433 permutations, respectively. Completion costs 491 queries and 515 permutations, including a final root mismatch.",
+  "novelty": "The artifact integrates the wire codec and addressed hash schedule with the actual message-digest data dependencies. It proves exact costs for each exit from the ordered trace and distinguishes all verifier roles by hash input width, address tag, layer or digest-block counter.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Sphincs/Serialization.lean#L272-L327",
+      "relationship": "EthLib proves both directions of its signature codec. The artifact transcribes the wire codec in a Mathlib-only verifier model."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Sphincs/QueryBound.lean#L428-L500",
+      "relationship": "EthLib already proves the uniform permutation bound. The selected theorem gives exact trace costs indexed by the exit taken."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/19#issuecomment-7426289864",
+      "relationship": "The credited upstream audit identifies the 7740-byte size and prior address and cost proofs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/25#issuecomment-7429916465",
+      "relationship": "The rejected formalization supplied FORS and hypertree inputs independently of the digest and omitted the signature codec."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/62",
+      "relationship": "The non-formal audit previously derived the same per-exit permutation figures."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/80",
+      "relationship": "The newer formal comparator addresses the canonical codec in part (b). This artifact also proves cross-role separation and the full digest-driven verification schedule."
+    }
+  ],
+  "research_direction": "VE-3 verifier conformance at the pinned EthLib revision.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Verify.lean#L64-L127",
+        "title": "EthLib leanSPHINCS Verify.lean",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Specifies the oracle-parameterized verification procedure and the codeword-dependent exits.",
+        "priority_evidence": "Pinned implementation at EthLib commit 212d502f4cdecf59985e427a7c31e5a623be5416."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Digest.lean#L62-L147",
+        "title": "EthLib leanSPHINCS Digest.lean",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Specifies the two digest preimages, the MSB-first selection of FORS leaves and the hypertree index.",
+        "priority_evidence": "Pinned implementation at EthLib commit 212d502f4cdecf59985e427a7c31e5a623be5416."
+      }
+    ],
+    "discovery_basis": "The integration follows Target 3 and the prior comparator reviews linked in this record."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/VA.json",
+    "reproduce": "In the goal checkout, cd lean/VA, run lake exe cache get, then lake env lean --trust=0 SphincsVerifierConformance.lean. See BUILD.log for the pinned local run."
+  },
+  "dependencies": [],
+  "attribution": {
+    "contributions": "Digest-driven Mathlib transcription, combined proof and differential replay."
+  },
+  "limitations": "Formal quantification is over the byte-level transcription and a hash oracle. Replay compares selected executions with the pinned EthLib implementation. A local offline check measured a 520369-byte canonical statement against the 32768-byte pilot limit. Filing also requires the contributor’s public wallet."
+}

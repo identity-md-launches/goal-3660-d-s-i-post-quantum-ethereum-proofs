@@ -1,0 +1,216 @@
+{
+  "status": "proved",
+  "boardStatement": {
+    "text": "### 3. `[Target]` `EthLib` `leanSPHINCS` (`Sphincs/Verify.lean` + `Sphincs/Address.lean`) `515`-Permutation & `ADRS` Tweak-Injectivity Conformance\nPinned upstream sources: `EthLib@212d502f` `EthLib/Cryptography/Sphincs/{Constants,Address,TweakableHash,Fors,Ots,Verify,Serialization}.lean` (cited normatively by `EIP-8504`).\n- Transcribe `EthLib`'s concrete 32-byte `ADRS` eight-`UInt32` address layout and `verifyWith` hash-call schedule.\n- Prove **(a)** strict `ADRS` domain-separation injectivity across all hash roles (`H_msg`, `FORS`, `WOTS+C`, and hypertree `fold` steps across `.bottom`, `.middle`, `.top`), **(b)** canonical `Signature` byte-serialization bijection, and **(c)** exact conformance to `Verify.lean`'s constant **`515`-permutation `Keccak-f[1600]` verification bound**.",
+    "link": "https://github.com/MuncleUscles/verified-ethereum/blob/3a8cdbde14be5e29b57cfbeb46c22894585342d6/README.md#L31-L34"
+  },
+  "boardReadAt": "2026-12-05T19:29:25Z",
+  "boardHeads": {
+    "main": "3a8cdbde14be5e29b57cfbeb46c22894585342d6",
+    "research": "c68b41bfda0cf2004bde45b7c97fd261d54a8a37"
+  },
+  "bestNow": [
+    {
+      "pr": 80,
+      "head": "08af5ef2b565f6c45ae2e9dfb7731dbff2555e3a",
+      "state": "open",
+      "verdict": "Newer Lean submission for part (b), the codec. Its latest observed preflight failed on the canonical statement and definitions limit.",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/80#issuecomment-7443785521"
+    },
+    {
+      "pr": 62,
+      "head": "376c75f60788c7f03ee4fbd86608a51cfc48b365",
+      "state": "open",
+      "verdict": "Open non-formal audit with the same four permutation counts. The current head has no recorded credit and the changed files are a note and its record.",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/62/files"
+    },
+    {
+      "pr": 19,
+      "head": "bc5a878f44449fa55ac599667ebbd077f849c4ec",
+      "state": "closed",
+      "verdict": "Credited 300 research points for the upstream audit note. The audit is prior art for the target.",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/19#issuecomment-7426289864"
+    },
+    {
+      "pr": 25,
+      "head": "627cc853abb44732d7e6e3f3f4cf89f2b26e094a",
+      "state": "open",
+      "verdict": "Kernel check passed. Merit review rejected at 0 points. The proof omits the signature codec and its oracle digest does not determine the indices.",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/25#issuecomment-7429916465"
+    }
+  ],
+  "newerOpenPullRequestsChecked": [
+    {
+      "pr": 81,
+      "head": "2b7c4759ed00c2d8ae466f82a71ec199576613ac",
+      "title": "EIP-8141 PROOF-frame accounts survive EIP-8288 #12787 proof stripping (sig hash, HASCLAIM, FRAMEPARAM), but the stripped form loses the tx hash",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/81"
+    },
+    {
+      "pr": 80,
+      "head": "08af5ef2b565f6c45ae2e9dfb7731dbff2555e3a",
+      "title": "Goal 3(b): canonical leanSPHINCS serialization bijection",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/80"
+    },
+    {
+      "pr": 79,
+      "head": "46d9b80211aeb0b6484b242fee77b33a19cb4ffe",
+      "title": "research(peerdas): certify response pairing and cell-slot quota",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/79"
+    },
+    {
+      "pr": 72,
+      "head": "2f84928624ad135e691d22c5a8aa12d4923d3c94",
+      "title": "research(peerdas): recover one cell in 37,057 online scalar multiplications",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/72"
+    },
+    {
+      "pr": 70,
+      "head": "5ce8bd5d463466e2e394bc4192bc56a51626550e",
+      "title": "Research note: EIP-8288 ↔ leanVM canonical adapter",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/70"
+    },
+    {
+      "pr": 69,
+      "head": "08670f9deefd47d73b32c08e4456ec6e5c014134",
+      "title": "Research note: leanXMSS conformance audit, not an RFC 8391 variant and exact against its own specification",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/69"
+    },
+    {
+      "pr": 68,
+      "head": "a28eb4b35e980e5d457911031e72d15b76f8b634",
+      "title": "Kernel-checked non-malleability of the pinned leanVM proof wire reader",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/68"
+    },
+    {
+      "pr": 67,
+      "head": "a89f9a657be76ae0f2ddb368b6a6edd5addbf2d1",
+      "title": "Prove the exact 40-draw fuel threshold for eight-group PeerDAS sampling",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/67"
+    },
+    {
+      "pr": 64,
+      "head": "f840787c5dcfc79a1bc6457b630a9ddef01aa7e6",
+      "title": "Research note: EIP-8504 to EIP-8288 gas-layer forward compatibility, payer charges and transaction validity",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/64"
+    },
+    {
+      "pr": 62,
+      "head": "376c75f60788c7f03ee4fbd86608a51cfc48b365",
+      "title": "Research note: EthLib leanSPHINCS ADRS domain separation, 7,740-byte canonicality, and 515-permutation early-exit audit",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/62"
+    }
+  ],
+  "researchSnapshot": {
+    "link": "https://github.com/MuncleUscles/verified-ethereum/tree/c68b41bfda0cf2004bde45b7c97fd261d54a8a37/research",
+    "pathsMatchingLeanSphincs": [],
+    "creditedAudit": "https://github.com/MuncleUscles/verified-ethereum/blob/c68b41bfda0cf2004bde45b7c97fd261d54a8a37/research/notes/wave2-brief-upstream-conformance-audit.md"
+  },
+  "theorem": {
+    "name": "VA.result",
+    "statement": "VA.RoleSeparation ∧ VA.CodecAgreement ∧ VA.VerifyAgreement",
+    "file": "lean/VA/SphincsVerifierConformance.lean",
+    "line": 624,
+    "trunkCommit": "0243d7da4a4337ae8b16bcdf15bb4ead736fd68f"
+  },
+  "buildCommand": "cd lean/VA && lake exe cache get && lake env lean --trust=0 SphincsVerifierConformance.lean",
+  "buildOutput": "'VA.result' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "exitCode": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "buildLog": "lean/VA/BUILD.log",
+  "beats": {
+    "result": "V#25",
+    "why": "The complete verifier consumes both H_msg outputs to derive its FORS leaves and hypertree coordinates. The selected theorem joins that traced verifier with two-way codecs and cross-role separation. V#80 addresses the codec part. V#62 already reports the same permutation counts in prose and V#19 already identified the upstream results.",
+    "link": "https://github.com/MuncleUscles/verified-ethereum/pull/25#issuecomment-7429916465"
+  },
+  "deadEnds": [
+    {
+      "detail": "The external installer failed with mktemp: too few X's in template ‘elan’. The pinned official Lean release archive worked.",
+      "link": "https://github.com/leanprover/lean4/releases/tag/v4.36.0"
+    },
+    {
+      "detail": "A detached digest and independent coordinate inputs would reproduce the V#25 rejection. The final model consumes the digest outputs directly.",
+      "link": "https://github.com/MuncleUscles/verified-ethereum/pull/25#issuecomment-7429916465"
+    },
+    {
+      "detail": "The local codec proofs needed explicit bounds for dependent slicing and a width-preserving concatenation equivalence. Numeric rewrites across dependent index types failed during elaboration.",
+      "file": "lean/VA/SphincsVerifierConformance.lean"
+    }
+  ],
+  "openGaps": [
+    {
+      "check": "Local canonical rendering of the v2 theorem and its semantic definitions",
+      "file": "lean/VA/VA.bundle.json",
+      "exitCode": 1,
+      "error": "Canonical theorem and definitions exceed 32768-byte pilot limit",
+      "measuredBytes": 520369,
+      "limitBytes": 32768,
+      "link": "https://github.com/MuncleUscles/pnp.fun/blob/a2a28236abd2f4f91cd637333a4c75b36e625b31/lean/full_lean/export.py#L287-L383"
+    }
+  ],
+  "limitations": [
+    "The universal theorem is over a cited Mathlib-only transcription. An all-input imported EthLib refinement is outside the selected theorem.",
+    "The pinned Lean build and offline export baseline audit passed. An independent board kernel pipeline and merit verdict remain pending.",
+    "The v2 bundle and review record live inside lean/VA. Filing requires a smaller canonical statement and the contributor’s public wallet. The previous path rejection led to omitting lean/VA/.gitignore.",
+    "The checkout ignores artifacts directories. The bundle is stored at lean/VA/VA.bundle.json for collection and the board record retains the track artifact path."
+  ],
+  "submission": {
+    "artifact": "lean/VA/VA.bundle.json",
+    "record": "lean/VA/research/submissions/VA.json",
+    "sha256": "4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b",
+    "selectedTheorem": "VA.result",
+    "dependencies": [],
+    "boardArtifactPath": "research/artifacts/VA.json"
+  },
+  "sources": [
+    "https://github.com/MuncleUscles/verified-ethereum/blob/3a8cdbde14be5e29b57cfbeb46c22894585342d6/README.md#L31-L34",
+    "https://github.com/MuncleUscles/verified-ethereum/tree/c68b41bfda0cf2004bde45b7c97fd261d54a8a37/research",
+    "https://github.com/MuncleUscles/verified-ethereum/pulls",
+    "https://github.com/MuncleUscles/verified-ethereum/pull/19#issuecomment-7426289864",
+    "https://github.com/MuncleUscles/verified-ethereum/pull/25#issuecomment-7429916465",
+    "https://github.com/MuncleUscles/verified-ethereum/pull/62/files",
+    "https://github.com/MuncleUscles/verified-ethereum/pull/80#issuecomment-7443785521",
+    "https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md#L203-L212",
+    "https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md#L315-L320",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Address.lean#L38-L153",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Types.lean#L98-L140",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Serialization.lean#L38-L146",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Digest.lean#L62-L147",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Fors.lean#L37-L74",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Fors.lean#L149-L163",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Encoding.lean#L29-L65",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Ots.lean#L49-L89",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Ots.lean#L131-L143",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Tree.lean#L89-L94",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/TweakableHash.lean#L59-L75",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Verify.lean#L64-L127",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Sphincs/Constants.lean#L179-L195",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Sphincs/Serialization.lean#L188-L224",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Sphincs/Serialization.lean#L272-L327",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Sphincs/QueryBound.lean#L428-L500",
+    "https://github.com/leanprover/lean4/commit/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "https://github.com/MuncleUscles/pnp.fun/blob/a2a28236abd2f4f91cd637333a4c75b36e625b31/docs/FULL-LEAN.md",
+    "https://github.com/MuncleUscles/pnp.fun/blob/a2a28236abd2f4f91cd637333a4c75b36e625b31/lean/full_lean/export.py#L287-L383"
+  ],
+  "replayOutput": [
+    "replaying forced bottom",
+    "replaying forced middle",
+    "replaying forced top",
+    "replaying completed root mismatch",
+    "replaying completed root match",
+    "replaying verify_valid_zero_seed",
+    "replaying verify_wrong_root",
+    "forced bottom: bottom, accepted=false, calls=268, permutations=271",
+    "forced middle: middle, accepted=false, calls=342, permutations=352",
+    "forced top: top, accepted=false, calls=416, permutations=433",
+    "completed root mismatch: complete, accepted=false, calls=491, permutations=515",
+    "completed root match: complete, accepted=true, calls=491, permutations=515",
+    "verify_valid_zero_seed: complete, accepted=true, calls=491, permutations=515",
+    "verify_wrong_root: bottom, accepted=false, calls=268, permutations=271"
+  ]
+}

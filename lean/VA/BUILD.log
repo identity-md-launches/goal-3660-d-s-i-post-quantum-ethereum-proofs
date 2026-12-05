@@ -1,0 +1,67 @@
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+$ git -C .lake/packages/mathlib rev-parse HEAD
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+$ lake exe cache get
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9117 file(s)
+exit 0
+
+$ lake env lean --trust=0 SphincsVerifierConformance.lean
+'VA.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ lake env lean --trust=0 .local/Packaged.lean
+'B_4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b.VA.result' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+
+$ lake build +EthLib.Cryptography.Sphincs.Serialization (in .local/ethlib)
+Build completed successfully (37 jobs).
+exit 0
+
+$ lake env lean --trust=0 -o .local/replay/SphincsVerifierConformance.olean SphincsVerifierConformance.lean
+'VA.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ lake env bash -c 'export LEAN_PATH="$PWD/.local/replay:$PWD/.local/ethlib/.lake/build/lib/lean:$LEAN_PATH"; lean --trust=0 --run checks/Replay.lean "$PWD/.local/ethlib"'
+replaying forced bottom
+replaying forced middle
+replaying forced top
+replaying completed root mismatch
+replaying completed root match
+replaying verify_valid_zero_seed
+replaying verify_wrong_root
+forced bottom: bottom, accepted=false, calls=268, permutations=271
+forced middle: middle, accepted=false, calls=342, permutations=352
+forced top: top, accepted=false, calls=416, permutations=433
+completed root mismatch: complete, accepted=false, calls=491, permutations=515
+completed root match: complete, accepted=true, calls=491, permutations=515
+verify_valid_zero_seed: complete, accepted=true, calls=491, permutations=515
+verify_wrong_root: bottom, accepted=false, calls=268, permutations=271
+exit 0
+
+$ lake env lean --trust=0 -o .local/audit/build/Candidate.olean .local/Packaged.lean
+'B_4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b.VA.result' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+
+$ leanexport Candidate -- B_4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b.VA.result
+16,162,486-byte export
+exit 0
+
+$ lake env lean --trust=0 --run .local/audit/ExportBaseline.lean .local/audit/baseline-plan.json
+14,579,702-byte baseline export
+exit 0
+
+$ python3 .local/audit/measure.py
+Local export baseline and axioms audit: Classical.choice, Quot.sound, propext
+Canonical theorem and definitions exceed 32768-byte pilot limit
+Measured canonical statement bytes: 520369
+exit 1

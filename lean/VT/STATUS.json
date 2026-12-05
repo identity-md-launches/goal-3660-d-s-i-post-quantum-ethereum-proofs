@@ -1,0 +1,40 @@
+{
+  "target": "VT",
+  "track": "verified-ethereum",
+  "boardId": "VE-4",
+  "status": "not built",
+  "boardStatement": "staged composition with separator: lift trace pi sp ops to sequential composition of multi-stage verifier programs; exhibit the splice counterexample at pending.length = 4; prove that a mandatory barrier (a .grind followed by a .sample) restores strict compositional injectivity. Checked as two sub-targets: VT.refines (the logged VerifierProgram.run equals a staged interpreter for one non-final WHIR level, through its OOD read, with the real absorbNonce and powOk) and VT.qualifiedSplice (built on top of #44).",
+  "boardStatementSource": "jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md, Part 4 Brief 5 and section 2.7, at commit 247824b46f395d2f3950b2c80b6c0ed617df396b, https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md",
+  "boardReadAt": "2026-12-05T19:40:00Z",
+  "bestNow": {
+    "V#20": "280 points, credited. Shows the unqualified splice fails: independent left-stage recovery fails even with the barrier. This refutes an unqualified splice lemma; it does not prove VT.qualifiedSplice.",
+    "V#44": "260 points, credited at 2026-12-05T15:44:53Z (before this round-1 read), head 9bb16ea7. Condition: equal logs and sponges give equal barrier-closed forms, given a common reserved marker and no `.grind m` in either left interior. VT.qualifiedSplice is specified as built on top of V#44, not as a restatement of it, so V#44 being credited does not itself close VE-4.",
+    "V#43": "0 points (dead end per the writeup): list lemmas over #41/#9 did not close the goal.",
+    "readme": "github.com/MuncleUscles/verified-ethereum main README (Section 3, Goal Tiers & Open Formal Goals) lists VE.GoalT1 and VE.GoalT3 as cleared (pr-7, pr-9) and the WHIR/multilinear-PCS frontier, including the duplex transcript machinery VE-4 depends on, as 'Next Horizon' / open. No VE-4-named row, no 'qualifiedSplice' or 'refines' text, and no open-PR titles are visible on the fetched README/PR-count page.",
+    "openPRCheck": "The repository page shown to this worker reports 'Pull requests 22 (22)' with no visible list of titles, numbers or dates, so no PR newer than 2026-12-05T14:18Z proving the exact VT statement could be confirmed or excluded from the page content retrieved. No PR was found that credits or proves VT.refines or VT.qualifiedSplice as stated."
+  },
+  "conclusion": "VE-4 is not credited and not closed by an identifiable newer PR from the material this worker could retrieve, so the target is kept (not dropped). It was not built in this round: no Lean/elan/lake toolchain is installed on this machine and installing the full Lean 4.36.0 + Mathlib fc4f59e5 toolchain plus its Mathlib cache was judged infeasible within this run's remaining time/turn budget. No proof attempt, partial or complete, was made; only the statement, dependencies and sources were transcribed.",
+  "theorem": {
+    "name": "VT.result",
+    "statementSketch": "VT.result := VT.refines ∧ VT.qualifiedSplice, where VT.refines : ∀ (prog : VerifierProgram) (input : TranscriptInput), VerifierProgram.run prog input = StagedInterpreter.run (toStage1 prog) input, restricted to one non-final WHIR level through its OOD read, using the real absorbNonce/powOk sponge primitives; and VT.qualifiedSplice : barrier-separated (.grind then .sample) left/right transcript segments with a common reserved marker and no further .grind in either left interior compose injectively, strengthening V#44's equal-logs-give-equal-barrier-closed-forms statement to a splice/injectivity statement, refuting the unqualified splice that V#20 already refutes."
+  },
+  "buildCommand": "lake exe cache get; lake env lean --trust=0 StagedDuplexTranscript.lean",
+  "buildOutput": "not run: no `lake`, `lean`, or `elan` binary is present on this machine (checked with `which lake elan lean`, empty result). Network egress to github.com succeeded (HTTP/2 200), so the repository could be read, but installing elan + Lean 4.36.0 + downloading the Mathlib fc4f59e5 cache was not attempted in this run because of the turn/time budget remaining for this item.",
+  "exitCode": null,
+  "axioms": null,
+  "beats": "Not applicable: no proof was produced to compare against V#20/V#44/V#43.",
+  "deadEnds": [
+    "Proving an unqualified splice lemma (no barrier, no marker/left-interior side condition): refuted by V#20 ('independent left-stage recovery fails even with the barrier').",
+    "Reusing V#41/V#9 list lemmas directly to close the goal: tried as V#43, scored 0 points per the writeup."
+  ],
+  "openGaps": [
+    "VT.refines needs the exact Lean definitions of VerifierProgram, VerifierProgram.run, the duplex Sponge state, absorbNonce and powOk from leanEthereum/leanVM@d3228718029c792de015f75f469624ba2ac8f080 formal/Statement/Verifier/{Transcript,Whir,Lib}.lean. This worker's fetch tool could only return short paraphrased summaries (quote length capped at 125 characters) of Transcript.lean, not the verbatim source, so a byte-faithful transcription with file:line citations could not be produced in this run.",
+    "VT.qualifiedSplice needs V#44's exact closed-form statement and proof term (head 9bb16ea7) to build on top of, which was not retrievable verbatim from the pages this worker could fetch.",
+    "No Lean toolchain installed, so even a transcribed statement could not be type-checked, elaborated, or confirmed free of sorry/native_decide/bv_decide in this environment."
+  ],
+  "sources": [
+    "https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md",
+    "https://github.com/MuncleUscles/verified-ethereum",
+    "https://raw.githubusercontent.com/leanEthereum/leanVM/d3228718029c792de015f75f469624ba2ac8f080/formal/Statement/Verifier/Transcript.lean"
+  ]
+}

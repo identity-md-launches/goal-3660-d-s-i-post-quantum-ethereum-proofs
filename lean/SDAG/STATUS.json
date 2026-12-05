@@ -1,0 +1,54 @@
+{
+  "status": "dropped",
+  "target": "SDAG",
+  "boardStatement": {
+    "goal": "Sphincs8288.GoalW2_2_UnionRemoveDagSound",
+    "leanDefinition": "def GoalW2_2_UnionRemoveDagSound : Prop := ∀ (n m) (G : Fin (n + 1) → DagNode) (w : Fin (m + 1) → Nat) (sig : Finset Nat) (cl : Fin (m + 1) → Fin (n + 1) → Finset Nat), WfDag G → ValidDag G w sig cl → (∀ o, Disjoint (cl o (Fin.last n)) (nodeRem G (Fin.last n))) ∧ (∑ o ∈ Finset.univ.filter (fun o => ¬ (cl o (Fin.last n) ⊆ sig)), w o) ≤ ∑ v ∈ intNodes G, nodeErr G v",
+    "definedIn": "credited S#109 (pr-109-5ff65687b88d-8cb8c4b00e52, bundle 5e0ae90849d337d4cb8af38a943d1892068c1fedf2bfd4a8da46a414d9ea0c3a), line 46 of its artifact source",
+    "link": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/artifacts/sphincs-minus-and-8288-aggregation.json",
+    "readmeTarget": "README on main, Target 2 \"Proof-Friendly Batch & Recursive Signature Aggregation Bounds (SPHINCS- / leanXMSS under EIP-8288)\": total error bounded by sum_v eps(v) + B*eps_sig with zero false-positive leakage from stripped claims",
+    "readmeLink": "https://github.com/MuncleUscles/post-quantum-signatures/blob/0e5ab49617c6b27beeea7f82263197c376919541/README.md"
+  },
+  "boardReadAt": "2026-12-05T18:21Z",
+  "boardRefs": {
+    "mainHead": "0e5ab49617c6b27beeea7f82263197c376919541",
+    "researchHead": "5a0da8a2d5025cb6119205834a7837db6c66adfb"
+  },
+  "bestNow": {
+    "pr": "https://github.com/MuncleUscles/post-quantum-signatures/pull/146",
+    "title": "Close GoalW2_2_UnionRemoveDagSound: union/remove DAG soundness and C13 EIP-8288 crossover",
+    "state": "open, not merged",
+    "createdAt": "2026-12-05T15:22:02Z",
+    "head": "f38c63eb48d03456b60210f1fdddf1a7594af2d5",
+    "artifact": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f38c63eb48d03456b60210f1fdddf1a7594af2d5/research/artifacts/union-remove-dag-sound.json",
+    "artifactTheorem": "DagSound.result (line 219 of the source), whose first conjunct is GoalW2_2_UnionRemoveDagSound; line 95: theorem goal_w2_2 : GoalW2_2_UnionRemoveDagSound := by",
+    "artifactSourceSha256": "1edf2570717b07d7710a131e5506240a9ad9dbc47afe2d1409c3e39c6a1bff6c",
+    "artifactDependency": "pr-109-5ff65687b88d-8cb8c4b00e52 / 5e0ae90849d337d4cb8af38a943d1892068c1fedf2bfd4a8da46a414d9ea0c3a",
+    "verdict": "no final verdict. open-mathematics/preflight: success (6-kernel verification passed: leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron; 602s; 19471/32768 B). Signed claim posted 2026-12-05T15:52:38Z. open-mathematics/evidence: failure at 2026-12-05T18:20:34Z with \"Studio RPC rate limit reached (-32029). Retry after 44 seconds.\" — an infrastructure stop at stage 1/2 that the tracker says resumes automatically, not a rejection of the proof.",
+    "checkRuns": [
+      "https://github.com/MuncleUscles/post-quantum-signatures/runs/145731178604",
+      "https://github.com/MuncleUscles/post-quantum-signatures/runs/145777101392"
+    ]
+  },
+  "dropReason": "Brief rule 1: S#146 is an open pull request created after 2026-12-05T14:18Z whose artifact states theorem goal_w2_2 : GoalW2_2_UnionRemoveDagSound (the exact board statement imported from S#109), it still stands at head f38c63eb, and it has not been rejected as an invalid proof (its 6-kernel preflight passed). The target is therefore dropped and no Lean was written.",
+  "theorem": null,
+  "buildCommand": null,
+  "buildOutput": "not run: target dropped before any Lean was written",
+  "exitCode": null,
+  "axioms": null,
+  "beats": "not attempted: S#146 already proves the exact statement (plus a combined DAG + B*eSig bound, zero-error soundness and a tightness witness per its DagSound.result); a second proof of the same goal would not beat it.",
+  "deadEnds": [],
+  "openGaps": [
+    "S#146 is not yet credited: its evidence stage stopped on a GenLayer Studio RPC rate limit (-32029). If a later round finds S#146 rejected as an invalid proof or closed unmerged, this target reopens per Brief 4 (prove Sphincs8288.GoalW2_2_UnionRemoveDagSound against bundle 5e0ae908…)."
+  ],
+  "sources": [
+    "https://github.com/MuncleUscles/post-quantum-signatures/pull/146",
+    "https://github.com/MuncleUscles/post-quantum-signatures/blob/f38c63eb48d03456b60210f1fdddf1a7594af2d5/research/artifacts/union-remove-dag-sound.json",
+    "https://github.com/MuncleUscles/post-quantum-signatures/blob/f38c63eb48d03456b60210f1fdddf1a7594af2d5/research/submissions/union-remove-dag-sound.json",
+    "https://github.com/MuncleUscles/post-quantum-signatures/runs/145731178604",
+    "https://github.com/MuncleUscles/post-quantum-signatures/runs/145777101392",
+    "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/artifacts/sphincs-minus-and-8288-aggregation.json",
+    "https://github.com/MuncleUscles/post-quantum-signatures/blob/0e5ab49617c6b27beeea7f82263197c376919541/README.md",
+    "https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md"
+  ]
+}

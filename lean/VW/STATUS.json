@@ -1,0 +1,29 @@
+{
+  "target": "VW (verified-ethereum goal 5, VE-5): proof wire format",
+  "status": "dropped",
+  "boardStatement": {
+    "text": "[Target] leanVM Proof Wire-Format Prefix-Freeness & Non-Malleability Conformance (Wire/Spec.lean + Wire/OneEncoding.lean). Formalize concrete byte serialization and streaming parser combinators (u32LE, u64LE, KoalaBear < p canonical limb decoding, sumcheck polynomial vectors, and deduplicated Merkle multiproofs) matching leanVM's wire layout, proving streaming prefix-freeness and strict byte-level non-malleability (parse bytes = some (x, []) -> serialize x = bytes).",
+    "link": "https://github.com/MuncleUscles/verified-ethereum/blob/main/README.md (section 5)"
+  },
+  "boardReadAt": "2026-12-05T18:21Z",
+  "bestNow": [
+    {"pr": "https://github.com/MuncleUscles/verified-ethereum/pull/48", "head": "44cf0622d2b8ec831d50c0e42fa9fd8100f2ca83", "verdict": "MERGED to research 2026-12-05T14:49:34Z, 'Merged & credited' 400 pts (pr-48-44cf0622d2b8-92c44d46146e): kernel-checked prefix-freeness of pinned leanVM readProof"},
+    {"pr": "https://github.com/MuncleUscles/verified-ethereum/pull/68", "head": "a28eb4b35e980e5d457911031e72d15b76f8b634", "verdict": "OPEN, opened 2026-12-05 after #48 merged (so newer than 2026-12-05T14:18Z): 'Goal 5 ... second half: kernel-checked non-malleability of the pinned readProof', builds on credited pr-48"}
+  ],
+  "dropReason": "The goal-5 statement has two halves: prefix-freeness is credited (#48) and strict non-malleability is proved by open PR #68, newer than 2026-12-05T14:18Z. The brief's drop rule applies; no Lean written.",
+  "theorem": null,
+  "buildCommand": null,
+  "buildOutput": "not run (dropped). Note: no elan/lake/cargo on this machine.",
+  "exitCode": null,
+  "axioms": null,
+  "beats": "nothing: target already covered by #48 (credited) + #68 (open, newer)",
+  "deadEnds": ["GitHub REST API rate-limited (unauthenticated); board state read from PR HTML pages instead", "PR createdAt for #68 not in page JSON; ordering inferred from #48's timeline ('mentioned this pull request' after merge) and #68's body citing credited pr-48"],
+  "openGaps": ["Brief's wider VW.result (Rust wire.rs transcription with writer_refines/strict_refines) not attempted because the drop rule fired; #68 is unverified by us and could still be rejected, in which case the non-malleability half reopens"],
+  "sources": [
+    "https://github.com/MuncleUscles/verified-ethereum/blob/main/README.md",
+    "https://github.com/MuncleUscles/verified-ethereum/pull/48",
+    "https://github.com/MuncleUscles/verified-ethereum/pull/68",
+    "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/verifier/src/wire.rs",
+    "https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md"
+  ]
+}

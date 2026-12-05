@@ -1,0 +1,28 @@
+# Build log for lean/AS (copy of lean/AS built in a scratch directory; .lake not committed)
+# date: 2026-12-05T18:49:09Z  host: x86_64-unknown-linux-gnu
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lake --version
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+$ lake exe cache get
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9117 file(s)
+exit: 0
+$ lake build EthLib.Execution.Evm
+Build completed successfully (321 jobs).
+exit: 0
+$ lake env lean --trust=0 SetCodeFromSemantics.lean
+'EipAccountSpecs.setCodeFrom_frame_invariants_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_notOwnCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.pendingAfterChild_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.finishCreation_adoptedAndReturned' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit: 0
+$ grep -nE 'sorry|admit|native_decide|bv_decide|^axiom|unsafe|implemented_by|extern' SetCodeFromSemantics.lean
+exit: 1 (1 = no match)
+$ wc -c SetCodeFromSemantics.lean; sha256sum SetCodeFromSemantics.lean
+16086 SetCodeFromSemantics.lean
+3b4f2c4bc0c1dc18039cd6866a883d504d127876fa663307137402812818a664  SetCodeFromSemantics.lean

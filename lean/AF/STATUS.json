@@ -1,0 +1,87 @@
+{
+  "status": "proved",
+  "statusNote": "The selected theorem builds with no sorry and only the three standard axioms. The board gives a prose statementSummary and no Lean statement, so the Lean statement is this worker's formalization of it; a reviewer must judge whether it is enough for the node (see openGaps).",
+  "node": "EIPAA.FrameIntrospectionSpec",
+  "boardStatement": {
+    "text": "Formalizes EIP-8141 VERIFY/SENDER/DEFAULT frames alongside EIP-8504/8288 mode-4 frames (96*k-byte (0^31 || 0x10, data_hash, pk) triples), FRAMEPARAM, FRAMEDATACOPY, and APPROVE semantics over EthLib.Execution.Evm.",
+    "topTheorem": "EipAccountSpecs.frameIntrospection_well_formed",
+    "modulePath": "lean/PqAccountEipsSpec.lean",
+    "nodeStatus": "ready, claim null, settlement null",
+    "link": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/9c20dbed771fe8d9e5be9d6df8f0515a1dbc0141/blueprints/pq-account-eips.blueprint.json"
+  },
+  "boardReadAt": "2026-12-05T18:55Z",
+  "bestNow": [
+    {
+      "pr": "https://github.com/MuncleUscles/verified-ethereum/pull/46",
+      "head": "d79222b0",
+      "verdict": "closed 2026-12-05T12:26Z; zero-hash substitution / deduplicate_and_sort, not frameIntrospection_well_formed"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/35",
+      "head": "fa0c8bfc",
+      "verdict": "closed 2026-12-05T13:09Z; research note, no proof of the node"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/28",
+      "head": "c50d74e7",
+      "verdict": "open, created 2026-12-05T09:36Z (older than the cutoff); frame mode codec only (the brief says E#28 earned 0 points)"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/52",
+      "head": "ab68144a",
+      "verdict": "open, created 2026-12-05T16:13Z (newer than the cutoff); proves a FRAMEDATALOAD observation bound, not the exact statement frameIntrospection_well_formed, so the target is not dropped"
+    }
+  ],
+  "theorem": {
+    "name": "EipAccountSpecs.frameIntrospection_well_formed",
+    "statement": "For every Ctx c with txValid c.tx: (1) a successful FRAMEDATACOPY comes from a non-proof current frame and an existing non-proof target frame, pushes nothing, changes only memory, and for length>0 the memory holds [memOffset,memOffset+length) and reads back exactly EthLib bufferBytes data dataOffset length; (2) FRAMEDATACOPY on a proof frame halts; (3) FRAMEPARAM halts on an out-of-range index and on status (0x05) of the current or a later frame; on success it changes no state and MODE is in {0,1,2,4}, ALLOWED_SCOPE<4, ATOMIC_BATCH<2, and a proof frame's DATA_LENGTH is a positive multiple of 96; (4) every mode-4 frame decodes into DATA_LENGTH/96 triples, all with zero pad, whose resolved claims swap in compute_sig_hash(tx) exactly when data_hash is zero; (5) APPROVE never succeeds in a proof frame; on success ADDRESS = resolved_target, the scope is non-empty and within the frame's allowed scope, tx, frame index and memory do not change, the return data has the given length, sender approval is set only when resolved_target = tx.sender, and payer changes only from none to resolved_target with a sufficient balance."
+  },
+  "revision": "EIP-8141 at ethereum/EIPs@7188434ff8a816c192663fb8b150ae344ad52fa3, with the proof mode numbered 4 as in EIP-8504 (ethereum/EIPs#12672) / EIP-8288 per the node statement",
+  "file": "lean/AF/PqAccountEipsSpec.lean",
+  "sha256": "534d1b2894ce6da1d822c07f0aa590f5eb6ccef74b2f6f617730a508e54ebaa8",
+  "bytes": 21248,
+  "trunkCommit": "not yet merged; written on top of 0243d7d",
+  "pins": {
+    "lean": "leanprover/lean4:v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "EthLib": "ethereum/EthLib@212d502f4cdecf59985e427a7c31e5a623be5416"
+  },
+  "buildCommand": "cd lean/AF && lake exe cache get && lake env lean --trust=0 PqAccountEipsSpec.lean",
+  "buildOutput": "'EipAccountSpecs.frameIntrospection_well_formed' depends on axioms: [propext, Classical.choice, Quot.sound]   (plus 22 deprecation/linter warnings, no errors; full text in BUILD.log)",
+  "exitCode": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "beats": "No credited result or open PR proves EipAccountSpecs.frameIntrospection_well_formed (node claim null at 9c20dbed). This gives executable semantics and a well-formedness proof where the baseline had none; E#28 (codec only) and PR #52 (FRAMEDATALOAD observation bound) cover narrower statements. Whether it earns credit is the board's call.",
+  "deadEnds": [
+    "`import Mathlib` took over 4-5 minutes just to load its .olean files on this machine (I/O-bound), and a first build timed out at 10 min. Mathlib and the unused EthLib.Cryptography.Sphincs import were dropped; the file imports only EthLib.Execution.Evm, and Mathlib's split_ifs/swap were replaced with core tactics.",
+    "The pinned EIP-8141 revision numbers PROOF as mode 3; the node fixes mode 4 (EIP-8504/8288). This file follows the node and documents the difference.",
+    "A previous attempt was rejected for writing lean/AF/.gitignore; this one writes no .gitignore (build output stays in test/scratch)."
+  ],
+  "openGaps": [
+    "step is a standalone transition over the frame-relevant state (memory, approval context). It uses EthLib.Execution.Evm's memoryExtend/memoryWrite/memoryReadBytes/bufferBytes/ceil32, but it is not wired into EthLib's Interpreter opcode table. Gas, nonce increments and max_cost collection are not modeled (insufficient balance is the Bool balanceOk). No error text: the build has no errors.",
+    "The board has no Lean statement for the top theorem, so the statement here is a formalization of its prose summary.",
+    "Static validity covers per-frame flag, mode, value and mode-4 data rules and proof frames leading. It leaves out the gas caps and the atomic-batch next-frame rules.",
+    "There is no Deps/ directory because no credited bundle is used. No research/submissions/AF.json: it is outside this item's allowed paths."
+  ],
+  "checkedExamples": [
+    "raw zero data_hash decodes as zeroHash32 while frameClaims resolves it to sigHash (decide)",
+    "malformed rows rejected by proofDataOk: nonzero pad byte, 95-byte field",
+    "DEFAULT-frame spoof: APPROVE(EXECUTION) from a DEFAULT frame at non-sender addrB reverts, and so does a VERIFY frame whose ADDRESS is not its target; the sender's VERIFY frame succeeds",
+    "out-of-bounds copy: dataOffset 1, length 4 on 3 bytes reads [2,3,0,0]; a missing frame index, a proof-frame target, and a copy from inside a proof frame all halt, including zero-length copies"
+  ],
+  "sources": [
+    "https://github.com/MuncleUscles/pq-evm-blueprints",
+    "https://github.com/MuncleUscles/pq-evm-blueprints/blob/9c20dbed771fe8d9e5be9d6df8f0515a1dbc0141/baselines/eip-account-and-peerdas-specs/lean/PqAccountEipsSpec.lean",
+    "https://github.com/ethereum/EIPs/blob/7188434ff8a816c192663fb8b150ae344ad52fa3/EIPS/eip-8141.md",
+    "https://github.com/ethereum/EIPs/pull/12672",
+    "https://github.com/ethereum/EthLib/tree/212d502f4cdecf59985e427a7c31e5a623be5416",
+    "https://github.com/MuncleUscles/verified-ethereum/pull/46",
+    "https://github.com/MuncleUscles/pq-evm-blueprints/pull/35",
+    "https://github.com/MuncleUscles/pq-evm-blueprints/pull/28",
+    "https://github.com/MuncleUscles/pq-evm-blueprints/pull/52",
+    "https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md"
+  ]
+}

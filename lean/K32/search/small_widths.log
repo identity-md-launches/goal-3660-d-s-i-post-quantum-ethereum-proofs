@@ -1,0 +1,21 @@
+### search 5 6 seed 1 10s
+end iterations=12793 restarts=1 best_score=5 of 5
+WITNESS 17 18 1a 6 2e
+check True
+masks [23, 24, 26, 6, 46]
+cols [5, 12, 6, 6, 14, 12, 14, 4, 12, 6, 22]
+### search 6 8 seed 1 10s
+end iterations=421740 restarts=3 best_score=6 of 6
+WITNESS 7e 72 65 46 36 96
+check True
+masks [126, 114, 101, 70, 54, 150]
+cols [15, 8, 26, 27, 25, 11, 26, 9, 10, 26, 25, 27, 11, 24, 41]
+### search 7 9 seed 1 10s
+end iterations=2749531 restarts=11 best_score=7 of 7
+WITNESS 81 e8 fe e4 102 5c 3a
+check True
+masks [129, 232, 254, 228, 258, 92, 58]
+cols [7, 14, 110, 76, 102, 36, 108, 6, 14, 110, 76, 102, 36, 108, 6, 14, 126]
+### search 10 14 seed 1 10s
+end iterations=2440225 restarts=6 best_score=8 of 10
+BEST c82 664 1809 aac b8 1bc 2fe6 1474 ef8 1558

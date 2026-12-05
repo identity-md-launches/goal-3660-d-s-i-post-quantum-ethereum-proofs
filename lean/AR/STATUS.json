@@ -1,0 +1,51 @@
+{
+  "status": "partial",
+  "boardStatement": {
+    "exactWords": "Formalize `SETCODEFROM` pending-`codeHash` semantics (including child-frame revert discard, `DELEGATECALL`/`CALLCODE` prohibition, and `CREATE` non-empty return exceptional halt) over `EthLib.Execution.Evm` and prove permanent `EIP-3607` / `EIP-7702` `secp256k1` retirement.",
+    "link": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/9c20dbed771fe8d9e5be9d6df8f0515a1dbc0141/README.md#L73-L74"
+  },
+  "boardReadAt": "2026-12-05T19:17:08Z",
+  "bestNow": {
+    "priorResult": "V#30, head e6f6c92e, 300-point finite V0/V1 note separating regular-code closure from template immutability; E#23 is a note; neither is a credited exact theorem.",
+    "openPullRequest": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/34",
+    "head": "c80ee4d2b5011eb9ea2732d5460cfba4e47de37d",
+    "createdAt": "2026-12-05T12:31:39Z",
+    "verdict": "Not newer than the cutoff and not the exact statement: it uses a custom AccountCodeState and assumes hasSetCodeFrom h = false. No post-cutoff open PR mentioning ECDSA or SETCODEFROM targeted this node."
+  },
+  "filePath": "lean/AR/IrreversibleEcdsaRetirement.lean",
+  "trunkCommit": "0243d7da4a4337ae8b16bcdf15bb4ead736fd68f",
+  "theorem": {
+    "name": "EipAccountSpecs.ecdsa_retirement_irreversible",
+    "status": "planned for round 3; no theorem with an unproved body is declared in this no-sorry partial",
+    "preparedStatementName": "EipAccountSpecs.ecdsa_retirement_irreversible_statement",
+    "statement": "For every EthLib Address and TransactionState pair related by committed EIP-7702 + SETCODEFROM migration and legal future reachability, the future account has regular non-empty non-delegation code, no ordinarily signed transaction accepted by checkInclusion has that recovered sender, and no authorization passes authorityAccepts for that authority."
+  },
+  "buildCommand": "lake exe cache get && lake env lean --trust=0 IrreversibleEcdsaRetirement.lean",
+  "buildOutput": "Current branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nNo files to download\nAlready decompressed 9117 file(s)\n'EipAccountSpecs.ecdsa_retirement_irreversible_statement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "exitCode": 0,
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "beats": "No. This round prepares and type-checks the exact EthLib-level proposition but does not prove it; it therefore does not beat V#30 or qualify for credit.",
+  "deadEnds": [
+    "V#31: CleanRun excludes record and create events on the account.",
+    "E#34 / PR #34: hasSetCodeFrom h = false switches off the modeled writer and the artifact uses a custom AccountCodeState instead of EthLib TransactionState.",
+    "The first direct check failed at IrreversibleEcdsaRetirement.lean:1:0 with unknown module prefix 'EthLib' because the external package had no cached olean files; building the pinned import closure repaired it."
+  ],
+  "openGaps": [
+    {
+      "gap": "AS dependency",
+      "errorText": "Pinned EthLib has no EIP-8298 SETCODEFROM transition or legal reachable-future closure. Round 3 must instantiate CommittedMigration and ReachableFuture from AS and prove EipAccountSpecs.ecdsa_retirement_irreversible without assuming hasSetCodeFrom h = false."
+    }
+  ],
+  "sources": [
+    "https://github.com/MuncleUscles/pq-evm-blueprints/blob/9c20dbed771fe8d9e5be9d6df8f0515a1dbc0141/README.md#L73-L74",
+    "https://github.com/MuncleUscles/pq-evm-blueprints/pulls?q=is%3Apr+is%3Aopen+base%3Aresearch",
+    "https://github.com/MuncleUscles/pq-evm-blueprints/pull/34",
+    "https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md#L260-L264",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Evm/Delegation.lean#L25-L51",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Transactions/Inclusion.lean#L176-L347",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Transactions/Authorization.lean#L50-L225",
+    "https://github.com/ethereum/EIPs/blob/7188434ff8a816c192663fb8b150ae344ad52fa3/EIPS/eip-8298.md#specification",
+    "https://github.com/ethereum/EIPs/blob/7188434ff8a816c192663fb8b150ae344ad52fa3/EIPS/eip-3607.md#specification",
+    "https://github.com/ethereum/EIPs/blob/7188434ff8a816c192663fb8b150ae344ad52fa3/EIPS/eip-7702.md#specification"
+  ]
+}

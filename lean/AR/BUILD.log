@@ -1,0 +1,22 @@
+$ lake exe cache get
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9117 file(s)
+exit code: 0
+
+$ lake env lean --trust=0 IrreversibleEcdsaRetirement.lean
+'EipAccountSpecs.ecdsa_retirement_irreversible_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0
+
+The machine initially had no `lake` on PATH. The commands above were run with the
+downloaded Lean 4.36.0 release's `lake` binary. Before the successful direct check,
+the EthLib import closure was built locally because it has no entry in Mathlib's cache.
+
+First direct-check attempt, before building that closure:
+
+$ lake env lean --trust=0 IrreversibleEcdsaRetirement.lean
+IrreversibleEcdsaRetirement.lean:1:0: error: unknown module prefix 'EthLib'
+
+No directory 'EthLib' or file 'EthLib.olean' in the search path.
+exit code: 1
