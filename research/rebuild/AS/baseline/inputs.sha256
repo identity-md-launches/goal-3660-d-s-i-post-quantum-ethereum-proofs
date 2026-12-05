@@ -1,0 +1,4 @@
+d4977c915d41c1895299c7f9503cf435b1ba4629d033bd1ca8f9aa844cc548f2  lean/AS/SetCodeFromSemantics.lean
+10caec70e8b6b21be87ef4a199749c02775e2f130d3a6d06cc0d480c1f780b7d  lean/AS/lake-manifest.json
+2c31c454cf975e8627a7a0b95fbe28d85ffc9b663da75ac8b10234cfae303a0b  lean/AS/lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean/AS/lean-toolchain

@@ -1,0 +1,110 @@
+# cold run 2026-12-05T22:46:25Z, host x86_64-linux, 32 cpus; command: bash research/rebuild/AS/baseline/replay.sh
+[replay] trunk de429538e1683e38b16eb1fead32632aac32bc0d (git archive lean/AS)
+[replay] inputs verified: SetCodeFromSemantics.lean sha256 d4977c915d41c1895299c7f9503cf435b1ba4629d033bd1ca8f9aa844cc548f2
+[replay] toolchain: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[replay] pin ok plausible         054b228ce0ac61d767c6e71ba73a24728f191b72
+[replay] pin ok LeanSearchClient  4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+[replay] pin ok importGraph       8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+[replay] pin ok proofwidgets      2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+[replay] pin ok aesop             66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+[replay] pin ok Qq                ff055a2fcc835935e0ae607339b455a5f5896b4b
+[replay] pin ok batteries         b4b25a3886a16daacaf6615c2eea7170a6e8f458
+[replay] pin ok Cli               50810f72af7618bee62fe9800dc26e806c188703
+[replay] EthLib 212d502f closure verified: 160 modules (Std-only imports)
+[replay] $ lake build EthLib.Execution.Evm   (vendored EthLib 212d502f)
+✔ [320/321] Built EthLib.Execution.Evm (106ms)
+Build completed successfully (321 jobs).
+[replay] $ lake env lean --trust=0 SetCodeFromSemantics.lean   (unchanged, import Mathlib + import EthLib.Execution.Evm)
+SetCodeFromSemantics.lean:346:37: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+SetCodeFromSemantics.lean:347:37: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+SetCodeFromSemantics.lean:347:81: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+SetCodeFromSemantics.lean:351:33: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+SetCodeFromSemantics.lean:352:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+SetCodeFromSemantics.lean:402:35: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+'EipAccountSpecs.setCodeFrom_frame_invariants_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_notOwnCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.pendingAfterChild_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.finishCreation_adoptedAndReturned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.writeCodeHash_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.commitPending_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.finishCreation_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+[replay] exit 0  (2 s)
+[replay] $ lake env lean --trust=0 checks/AxiomsCheck.lean
+EipAccountSpecs.Pending : Type
+EipAccountSpecs.XFrame : EthLib.Base.Fork → Type → Type
+EipAccountSpecs.XError : Type
+@EipAccountSpecs.setCodeFromStep : {fork : EthLib.Base.Fork} →
+  {Meter : Type} →
+    [EthLib.Execution.Evm.GasMeter Meter] →
+      (EthLib.Base.Address → Bool) →
+        EipAccountSpecs.XFrame fork Meter → Except EipAccountSpecs.XError (EipAccountSpecs.XFrame fork Meter)
+EipAccountSpecs.pendingAfterChild : EipAccountSpecs.Pending →
+  Except EipAccountSpecs.XError EipAccountSpecs.Pending → EipAccountSpecs.Pending
+@EipAccountSpecs.commitPending : {fork : EthLib.Base.Fork} →
+  EthLib.Execution.State.TransactionState →
+    EipAccountSpecs.Pending →
+      Except EthLib.Execution.State.StateError (EthLib.Execution.State.TransactionState × EipAccountSpecs.Pending)
+@EipAccountSpecs.finishCreation : {fork : EthLib.Base.Fork} →
+  (EthLib.Execution.State.TransactionState →
+      ByteArray → Except EipAccountSpecs.XError EthLib.Execution.State.TransactionState) →
+    EthLib.Execution.State.TransactionState →
+      EipAccountSpecs.Pending →
+        EthLib.Base.Address →
+          ByteArray → Except EipAccountSpecs.XError (EthLib.Execution.State.TransactionState × EipAccountSpecs.Pending)
+@EipAccountSpecs.withCallKind : {fork : EthLib.Base.Fork} →
+  {Meter : Type} →
+    EipAccountSpecs.XFrame fork Meter →
+      EthLib.Base.Address → Option EthLib.Base.Address → Bool → Bool → EipAccountSpecs.XFrame fork Meter
+EipAccountSpecs.setCodeFrom_frame_invariants_statement : Prop
+'EipAccountSpecs.setCodeFrom_frame_invariants_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_notOwnCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.pendingAfterChild_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.pendingAfterChild_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.finishCreation_adoptedAndReturned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.finishCreation_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.getAccount_setAccount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.getAccount_recordAccountRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.getAccount_destroyAccount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.writeCodeHash_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.foldWrite_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.commitPending_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+AS_TARGET_THEOREM_ABSENT EipAccountSpecs.setCodeFrom_frame_invariants
+[replay] exit 0
+[replay] policy ok: 23 #print axioms lines, all within {Classical.choice, Quot.sound, propext}; no sorry/native_decide/bv_decide/axiom in source
+[replay] --- informational: round-2 import-light variant (file minus line 1 'import Mathlib') ---
+'EipAccountSpecs.setCodeFrom_frame_invariants_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_notOwnCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.pendingAfterChild_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.finishCreation_adoptedAndReturned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.writeCodeHash_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.commitPending_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.finishCreation_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+[replay] import-light exit 0 (informational; full-build exit above is the replay's result)
+[replay] target theorem EipAccountSpecs.setCodeFrom_frame_invariants: ABSENT at de429538e1683e38b16eb1fead32632aac32bc0d -> status partial
+[replay] RESULT: OK (built unchanged file at de429538e1683e38b16eb1fead32632aac32bc0d; status of the target node: partial)
+[time] wall 25.74 s, user 95.12 s, sys 12.21 s, maxrss 6924552 KB
+[exit] 0
