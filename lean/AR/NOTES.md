@@ -1,77 +1,96 @@
-# AR round-1 preparation notes
+# AR — irreversible ECDSA retirement (round 3)
 
-Status: **partial**. This is the statement-preparation round; the proof waits for
-the AS `SETCODEFROM` transition semantics required by the pinned brief. No pull
-request, issue, claim, account, wallet, signature, transaction, pnp command, or
-live-board command was made.
+**Status: partial.** `EipAccountSpecs.ecdsa_retirement_irreversible` is proved, with no `sorry`,
+over EthLib `212d502f` and the AS semantics of this goal's trunk
+[`de429538`](https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md).
+The future-step relation is still an explicit summary rather than EthLib's interpreter, and AS's own target is
+unproved, so this is not the exact board proposition. No submission JSON is produced. No pull request, issue, claim,
+account, wallet, signature, transaction or live-board/GenLayer tool was used.
 
-## Board re-read
+* File: `lean/AR/IrreversibleEcdsaRetirement.lean`; vendored AS module `lean/AR/AS/SetCodeFromSemantics.lean`
+  (byte-identical to `lean/AS/SetCodeFromSemantics.lean` at trunk `de429538`, sha256
+  `d4977c915d41c1895299c7f9503cf435b1ba4629d033bd1ca8f9aa844cc548f2`, checked by `checks/SHA256SUMS`).
+* Pins: Lean 4.36.0 `611c117b`, Mathlib `fc4f59e5` (`import Mathlib`), EthLib
+  [`212d502f`](https://github.com/ethereum/EthLib/tree/212d502f4cdecf59985e427a7c31e5a623be5416) and the closure in
+  `lake-manifest.json` (VCVio `de1c84d6`, QuantumFoundations `5ecbeec2`, PolyFun `7f64d8b2`, cslib `22b39634`), each
+  checked out and verified by `git rev-parse` in the replay.
+* Command: `bash lean/AR/checks/replay.sh` (from the repository root). It checks forbidden tokens, the vendored
+  hash and the `STATUS.json` fixture, builds the EthLib closure, compiles the AS module with
+  `lake env lean --trust=0 -o …`, runs `lake env lean --trust=0 IrreversibleEcdsaRetirement.lean`, prints the theorem
+  types and `#print axioms`, and fails on any axiom outside `propext, Classical.choice, Quot.sound`.
+  Result: exit 0, 13 declarations, all `[propext, Classical.choice, Quot.sound]`. The output is in `BUILD.log`.
 
-At 2026-12-05T19:17:08Z, current `main` commit
-[`9c20dbed`](https://github.com/MuncleUscles/pq-evm-blueprints/tree/9c20dbed771fe8d9e5be9d6df8f0515a1dbc0141)
-still states the target as:
+## Board statement
 
-> Formalize `SETCODEFROM` pending-`codeHash` semantics (including child-frame
-> revert discard, `DELEGATECALL`/`CALLCODE` prohibition, and `CREATE` non-empty
-> return exceptional halt) over `EthLib.Execution.Evm` and prove permanent
-> `EIP-3607` / `EIP-7702` `secp256k1` retirement.
+> Formalize `SETCODEFROM` pending-`codeHash` semantics (including child-frame revert discard,
+> `DELEGATECALL`/`CALLCODE` prohibition, and `CREATE` non-empty return exceptional halt) over
+> `EthLib.Execution.Evm` and prove permanent `EIP-3607` / `EIP-7702` `secp256k1` retirement.
 
-This is the exact text at
-[`README.md` lines 73–74](https://github.com/MuncleUscles/pq-evm-blueprints/blob/9c20dbed771fe8d9e5be9d6df8f0515a1dbc0141/README.md#L73-L74).
-The credited-building-block list at that commit does not list this node, and the
-[open-PR search](https://github.com/MuncleUscles/pq-evm-blueprints/pulls?q=is%3Apr+is%3Aopen+base%3Aresearch)
-found no post-cutoff PR for `EIPAA.IrreversibleEcdsaRetirement`.
-The only open ECDSA/SETCODEFROM overlap was
-[#34 at head `c80ee4d2`](https://github.com/MuncleUscles/pq-evm-blueprints/pull/34),
-created at 2026-12-05T12:31:39Z, before the 14:18Z cutoff.
+[README L73–L74 at `9c20dbed`](https://github.com/MuncleUscles/pq-evm-blueprints/blob/9c20dbed771fe8d9e5be9d6df8f0515a1dbc0141/README.md#L73-L74).
 
-The pinned brief records V#30 head `e6f6c92e` as the 300-point finite V0/V1 note,
-E#23 as a note, and no credited retirement theorem. It also records V#31's
-`CleanRun` exclusion and E#34's `hasSetCodeFrom h = false` assumption as zero-point
-dead ends; see
-[`report.md` lines 260–264](https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md#L260-L264).
-PR #34's submitted artifact likewise defines its own `AccountCodeState` and states
-the `hasSetCodeFrom h = false` premise, rather than refining EthLib's state and the
-exact target; its declared limitation is visible in the
-[`submission file`](https://github.com/MuncleUscles/pq-evm-blueprints/blob/c80ee4d2b5011eb9ea2732d5460cfba4e47de37d/research/submissions/eip8298-setcodefrom-retirement.json).
+## What is proved
 
-## Pinned EthLib definitions used
+`ecdsa_retirement_irreversible (fork) : ecdsa_retirement_irreversible_statement (CommittedMigration fork) (ReachableFuture fork)`.
+For every account, committed state and reachable future, the future account has regular non-empty code, no
+transaction accepted by EthLib's `checkInclusion` has it as recovered sender, and `authorityAccepts` never returns
+`true` for it. The statement is the round-1 prepared statement. The round-1 `let` was inlined, which does not change
+its meaning.
 
-All source links below pin
-[`ethereum/EthLib@212d502f`](https://github.com/ethereum/EthLib/tree/212d502f4cdecf59985e427a7c31e5a623be5416):
+* `CommittedMigration fork a c`: from `s0`, where `a` was an EIP-7702 delegated account (its code satisfies
+  `isValidDelegation`) not created in the transaction, AS's `commitPending s0 p = .ok (c, ∅)` ran with `p[a]? = some h`
+  and every pending hash valid (`ValidPendingHash`: stored, non-empty, AS `isRegularCode`).
+* `ReachableFuture fork` = `Reachable`, the closure under `LegalStep` plus **revert** to any earlier reachable snapshot
+  with the reads of the reverted run kept (EthLib `withReadsOf`). `LegalStep` has these cases:
+  * `frame`: any write that keeps every `codeHash` (value, nonce, storage, a new transaction or block);
+  * `create c`: **creation** only at an address with empty code (EIP-684/7610), which changes only `c`;
+  * `destroyCreated c`: SELFDESTRUCT under **EIP-6780**, only for an account created in the transaction;
+  * `authorize`: EthLib `delegate`, only after `authorityAccepts … = .ok true`;
+  * `setCodeFrom`: AS `commitPending` of valid pending hashes, including a later SETCODEFROM by the account itself.
 
-- [`Evm.Delegation.isValidDelegation`](https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Evm/Delegation.lean#L25-L51)
-  distinguishes regular code from the 23-byte EIP-7702 delegation indicator.
-- [`Transactions.Inclusion.Included` and `checkSender`](https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Transactions/Inclusion.lean#L176-L263)
-  expose the recovered sender and enforce the EIP-3607/EIP-7702 code rule for
-  ordinarily signed transactions.
-- [`Transactions.Inclusion.checkInclusion`](https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Transactions/Inclusion.lean#L265-L347)
-  is the block-inclusion predicate used by `NoIncludedTransactionFrom`.
-- [`Transactions.Authorization.recoverAuthority`](https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Transactions/Authorization.lean#L50-L66)
-  defines the recovered EIP-7702 authority.
-- [`Transactions.Authorization.authorityAccepts`](https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Transactions/Authorization.lean#L77-L87)
-  accepts only empty code or a valid delegation indicator, with matching nonce.
-- [`Transactions.Authorization.applyAuthorization`](https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Transactions/Authorization.lean#L188-L225)
-  orders signature recovery, scope, authority acceptance, charging, and delegation.
+Checked lemmas, each labelled partial: `legalStep_inv`/`reachable_inv` (regular-code preservation, with "not created
+in this transaction"), `noIncluded_of_rnc` via `checkInclusion_checkSender` + `checkSender_rejects` (EIP-3607 through
+the whole of
+[`checkInclusion`](https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Transactions/Inclusion.lean#L176-L347)),
+`authorityAccepts_ne_true` (EIP-7702,
+[`authorityAccepts`](https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Transactions/Authorization.lean#L77-L87)),
+`delegate_frame`, `modifyState_frame`, `setCode_frame`
+([Tracker](https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/State/Tracker.lean#L115-L430)),
+`commitPending_keeps`, `commit_inv` and `isValidDelegation_of_regular`.
 
-The corresponding pinned EIP rules are
-[`EIP-8298` SETCODEFROM](https://github.com/ethereum/EIPs/blob/7188434ff8a816c192663fb8b150ae344ad52fa3/EIPS/eip-8298.md#specification),
-[`EIP-3607` sender rejection](https://github.com/ethereum/EIPs/blob/7188434ff8a816c192663fb8b150ae344ad52fa3/EIPS/eip-3607.md#specification),
-and [`EIP-7702` authorization/origination rules](https://github.com/ethereum/EIPs/blob/7188434ff8a816c192663fb8b150ae344ad52fa3/EIPS/eip-7702.md#specification).
+**Template hash stability is kept separate and not claimed.** The `setCodeFrom` case lets the account move to another
+valid source, which changes its `codeHash`. Retirement holds anyway, because it needs only regular non-empty code.
 
-## Prepared statement and remaining gap
+## Remaining premises (AS and modelling)
 
-`EipAccountSpecs.ecdsa_retirement_irreversible_statement` quantifies over EthLib
-`Address` and `TransactionState`, then concludes for every committed migration and
-reachable future that the account has regular non-empty code, no included signed
-transaction recovers it as sender, and no EIP-7702 authorization passes
-`authorityAccepts` for it. `CommittedMigration` and `ReachableFuture` are explicit
-relation parameters because pinned EthLib predates EIP-8298 and contains no
-`SETCODEFROM` transition. Round 3 must instantiate those parameters with AS's
-EthLib refinement and prove the selected theorem
-`EipAccountSpecs.ecdsa_retirement_irreversible`; replacing them with an abstract
-state machine or assuming the installed code cannot contain `SETCODEFROM` would
-repeat the rejected dead ends above.
+1. **AS-1**: AS's selected theorem `setCodeFrom_frame_invariants` is unproved at `de429538`. AR uses only proved AS
+   lemmas: `commitPending_spec`, `foldWrite_spec`, `getAccount_setAccount` and `getAccount_destroyAccount`.
+2. **AS-2**: EthLib does not dispatch `0xA7` or thread `Pending`. The validity of pending hashes is therefore a guard on
+   `LegalStep.setCodeFrom`, not a consequence of `setCodeFromStep` (AS conjunct 3).
+3. **AS-3**: `ValidPendingHash` requires `0 < code.size`. AS `validSource` gives `codeHash ≠ EMPTY_CODE_HASH`, and
+   linking the two needs Keccak-256 of the empty code evaluated in the kernel (`native_decide` is banned).
+4. **STEP-1**: `frame`, `create` and `destroyCreated` summarise EthLib's interpreter (CALL/CREATE/SELFDESTRUCT); they
+   are not derived from it.
+5. **STEP-2**: `authorize` carries `CodeStoreKept`. EthLib `setCode` stores code under its keccak256, so it could
+   overwrite another code only on a collision.
 
-No credited bundle is used, so there is no `Deps/` copy. Because the status is
-partial, no v2 submission JSON is produced.
+## Comparison
+
+* [E#92](https://github.com/MuncleUscles/pq-evm-blueprints/pull/92) (head `2becc0fa`) is merged to `research` and
+  credited 600 points. It proves `ecdsa_retirement_irreversible` over a one-account, core-Lean EIP-8298 event model, with
+  EthLib execution out of scope. It is a credited result on this node but not the exact EthLib-level proposition, so AR
+  is **not dropped**. This partial grounds both rejections in EthLib's own `checkInclusion` and `authorityAccepts`, and
+  the migration in AS `commitPending` over EthLib `TransactionState`. Its future-step relation is still a summary, so it
+  **does not beat E#92**.
+* E#34 / V#31: no `hasSetCodeFrom h = false` premise and no `CleanRun` premise. Events on the account itself,
+  including its own later SETCODEFROM commits, are included.
+
+## Dead ends
+
+* `lake build` of the vendored AS module fails on this machine. Lake writes trace files into the read-only prebuilt
+  Mathlib (`…/Mathlib/Analysis/Convex/Slope.ir.sig.hash: read-only file system`), so the replay compiles the module
+  with `lake env lean -o`.
+* `omega` could not close the `authorityAccepts` goal after `simp`, because the hypothesis was
+  `code = ByteArray.empty ∧ …`; substituting the empty code closed it.
+* Rejecting the sender also needs `codeHash ≠ EMPTY_CODE_HASH` on its own, which follows from
+  `getCode EMPTY_CODE_HASH = .ok empty`.
+* Round 1 dead ends stand: V#31 `CleanRun`, and E#34 `hasSetCodeFrom h = false` with a custom `AccountCodeState`.

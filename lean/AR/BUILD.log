@@ -1,3 +1,69 @@
+# Round 3 (2026-12-05T23:2xZ). Lean 4.36.0 @611c117b from .imd/fetch, prebuilt Mathlib fc4f59e5 used as path packages, EthLib 212d502f and its closure cloned at the pinned revs
+$ bash lean/AR/checks/replay.sh
+== 1. sources present and free of forbidden tokens
+== 2. vendored AS source hash (trunk de429538)
+AS/SetCodeFromSemantics.lean: OK
+== 3. fixtures: STATUS.json
+STATUS.json ok: partial
+== 4. toolchain
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== 5. project in <repo>/test/scratch/ar-replay (pinned manifest)
+dependency EthLib at pinned 212d502f4cdecf59985e427a7c31e5a623be5416
+dependency VCVio at pinned de1c84d6a948a3f7f6b379d94dd4358904188b34
+dependency QuantumFoundations at pinned 5ecbeec205ce3e9e4a5b7cb900c181884856ba19
+dependency PolyFun at pinned 7f64d8b21a0e52d5f84b1a9477e9e65e44edf429
+dependency cslib at pinned 22b39634cb3dc80d829683ad1f65c5680b722309
+== 6. build the import closure
+Build completed successfully (337 jobs).
+'EipAccountSpecs.setCodeFrom_frame_invariants_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_notOwnCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.pendingAfterChild_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.finishCreation_adoptedAndReturned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.writeCodeHash_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.commitPending_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.finishCreation_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+AS module exit: 0
+== 7. lake env lean --trust=0 IrreversibleEcdsaRetirement.lean
+IrreversibleEcdsaRetirement.lean:200:13: warning: Unused tactic linter: `try` can be removed.
+IrreversibleEcdsaRetirement.lean:220:13: warning: Unused tactic linter: `try` can be removed.
+EipAccountSpecs.ecdsa_retirement_irreversible : ∀ (fork : EthLib.Base.Fork),
+@EipAccountSpecs.legalStep_inv : ∀ {fork : EthLib.Base.Fork} (s s' : EthLib.Execution.State.TransactionState)
+EipAccountSpecs.noIncluded_of_rnc : ∀ (s : EthLib.Execution.State.TransactionState) (a : EthLib.Base.Address),
+EipAccountSpecs.authorityAccepts_ne_true : ∀ (s : EthLib.Execution.State.TransactionState) (a : EthLib.Base.Address),
+'EipAccountSpecs.ecdsa_retirement_irreversible_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.isValidDelegation_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.authorityAccepts_ne_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.checkSender_rejects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.checkInclusion_checkSender' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.noIncluded_of_rnc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.modifyState_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.delegate_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.commitPending_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.commit_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.legalStep_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.reachable_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.ecdsa_retirement_irreversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+EipAccountSpecs.ecdsa_retirement_irreversible : ∀ (fork : EthLib.Base.Fork),
+  EipAccountSpecs.ecdsa_retirement_irreversible_statement (EipAccountSpecs.CommittedMigration fork)
+    (EipAccountSpecs.ReachableFuture fork)
+@EipAccountSpecs.legalStep_inv : ∀ {fork : EthLib.Base.Fork} (s s' : EthLib.Execution.State.TransactionState)
+  (a : EthLib.Base.Address),
+  EipAccountSpecs.LegalStep fork s s' → EipAccountSpecs.RetiredInv a s → EipAccountSpecs.RetiredInv a s'
+EipAccountSpecs.noIncluded_of_rnc : ∀ (s : EthLib.Execution.State.TransactionState) (a : EthLib.Base.Address),
+  EipAccountSpecs.RegularNonemptyCode s a → EipAccountSpecs.NoIncludedTransactionFrom s a
+EipAccountSpecs.authorityAccepts_ne_true : ∀ (s : EthLib.Execution.State.TransactionState) (a : EthLib.Base.Address),
+  EipAccountSpecs.RegularNonemptyCode s a →
+    ∀ (auth : EthLib.Execution.Transactions.Authorization),
+      EthLib.Execution.Transactions.authorityAccepts s a auth ≠ Except.ok true
+'EipAccountSpecs.ecdsa_retirement_irreversible_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit: 0
+== 8. #print axioms
+REPLAY OK: 13 declarations checked, axioms within {propext, Classical.choice, Quot.sound}
+exit: 0
+
+# Round 1 log (kept)
 $ lake exe cache get
 Current branch: HEAD
 Using cache from origin: (some leanprover-community/mathlib4)

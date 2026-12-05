@@ -15,4 +15,4 @@ rev = "212d502f4cdecf59985e427a7c31e5a623be5416"
 
 [[lean_lib]]
 name = "IrreversibleEcdsaRetirement"
-roots = ["IrreversibleEcdsaRetirement"]
+roots = ["AS.SetCodeFromSemantics", "IrreversibleEcdsaRetirement"]

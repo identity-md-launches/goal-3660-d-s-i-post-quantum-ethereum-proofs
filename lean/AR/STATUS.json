@@ -13,22 +13,39 @@
     "verdict": "Not newer than the cutoff and not the exact statement: it uses a custom AccountCodeState and assumes hasSetCodeFrom h = false. No post-cutoff open PR mentioning ECDSA or SETCODEFROM targeted this node."
   },
   "filePath": "lean/AR/IrreversibleEcdsaRetirement.lean",
-  "trunkCommit": "0243d7da4a4337ae8b16bcdf15bb4ead736fd68f",
+  "trunkCommit": "de429538e1683e38b16eb1fead32632aac32bc0d",
   "theorem": {
     "name": "EipAccountSpecs.ecdsa_retirement_irreversible",
-    "status": "planned for round 3; no theorem with an unproved body is declared in this no-sorry partial",
-    "preparedStatementName": "EipAccountSpecs.ecdsa_retirement_irreversible_statement",
-    "statement": "For every EthLib Address and TransactionState pair related by committed EIP-7702 + SETCODEFROM migration and legal future reachability, the future account has regular non-empty non-delegation code, no ordinarily signed transaction accepted by checkInclusion has that recovered sender, and no authorization passes authorityAccepts for that authority."
+    "status": "proved over the explicit LegalStep/Reachable relation; partial with respect to the board statement",
+    "type": "∀ (fork : EthLib.Base.Fork), EipAccountSpecs.ecdsa_retirement_irreversible_statement (EipAccountSpecs.CommittedMigration fork) (EipAccountSpecs.ReachableFuture fork)",
+    "checkedPartialLemmas": [
+      "isValidDelegation_of_regular",
+      "authorityAccepts_ne_true (EIP-7702 authorization rejection)",
+      "checkSender_rejects",
+      "checkInclusion_checkSender",
+      "noIncluded_of_rnc (EIP-3607 sender rejection through checkInclusion)",
+      "modifyState_frame",
+      "setCode_frame",
+      "delegate_frame",
+      "foldWrite_keeps",
+      "commitPending_keeps",
+      "commit_inv",
+      "legalStep_inv (regular-code preservation)",
+      "reachable_inv"
+    ]
   },
-  "buildCommand": "lake exe cache get && lake env lean --trust=0 IrreversibleEcdsaRetirement.lean",
-  "buildOutput": "Current branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nNo files to download\nAlready decompressed 9117 file(s)\n'EipAccountSpecs.ecdsa_retirement_irreversible_statement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "buildCommand": "bash lean/AR/checks/replay.sh  (runs: lake build of the EthLib closure; lake env lean --trust=0 -o … AS/SetCodeFromSemantics.lean; lake env lean --trust=0 IrreversibleEcdsaRetirement.lean)",
+  "buildOutput": "see BUILD.log; lean exit 0; REPLAY OK: 13 declarations checked",
   "exitCode": 0,
-  "axioms": "[propext, Classical.choice, Quot.sound]",
-  "beats": "No. This round prepares and type-checks the exact EthLib-level proposition but does not prove it; it therefore does not beat V#30 or qualify for credit.",
+  "axioms": "[propext, Classical.choice, Quot.sound] for all 13 printed declarations",
+  "beats": "No credit claim. Against E#92 (credited, core-Lean one-account model) this proves the retirement consequences against EthLib's own checkInclusion/checkSender and authorityAccepts and EthLib's delegate, with migration via AS commitPending over EthLib TransactionState; but the future-step relation is still a summary, so it does not beat E#92 on the exact statement. Against E#34/V#31: no hasSetCodeFrom=false or CleanRun premise; the account's own later SETCODEFROM commits are included.",
   "deadEnds": [
     "V#31: CleanRun excludes record and create events on the account.",
     "E#34 / PR #34: hasSetCodeFrom h = false switches off the modeled writer and the artifact uses a custom AccountCodeState instead of EthLib TransactionState.",
-    "The first direct check failed at IrreversibleEcdsaRetirement.lean:1:0 with unknown module prefix 'EthLib' because the external package had no cached olean files; building the pinned import closure repaired it."
+    "The first direct check failed at IrreversibleEcdsaRetirement.lean:1:0 with unknown module prefix 'EthLib' because the external package had no cached olean files; building the pinned import closure repaired it.",
+    "lake build of the vendored AS module fails here because lake writes trace files into the read-only prebuilt Mathlib (Mathlib.Analysis.Convex.Slope …ir.sig.hash: read-only file system); the replay compiles it with lake env lean -o instead.",
+    "omega could not close authorityAccepts after simp (hypothesis was code = ByteArray.empty ∧ …); closed by substituting the empty code.",
+    "checkSender rejection needs codeHash ≠ EMPTY_CODE_HASH as a separate fact, derived from getCode EMPTY_CODE_HASH = ok empty."
   ],
   "openGaps": [
     {
@@ -46,6 +63,25 @@
     "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Transactions/Authorization.lean#L50-L225",
     "https://github.com/ethereum/EIPs/blob/7188434ff8a816c192663fb8b150ae344ad52fa3/EIPS/eip-8298.md#specification",
     "https://github.com/ethereum/EIPs/blob/7188434ff8a816c192663fb8b150ae344ad52fa3/EIPS/eip-3607.md#specification",
-    "https://github.com/ethereum/EIPs/blob/7188434ff8a816c192663fb8b150ae344ad52fa3/EIPS/eip-7702.md#specification"
-  ]
+    "https://github.com/ethereum/EIPs/blob/7188434ff8a816c192663fb8b150ae344ad52fa3/EIPS/eip-7702.md#specification",
+    "https://github.com/MuncleUscles/pq-evm-blueprints/pull/92",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/State/Tracker.lean#L115-L430",
+    "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Transactions/Authorization.lean#L77-L131"
+  ],
+  "round": 3,
+  "e92Check": {
+    "pr": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/92",
+    "head": "2becc0fac126",
+    "readAt": "2026-12-05T23:15:11Z",
+    "verdict": "Merged to research and credited 600 points: ecdsa_retirement_irreversible over a one-account core-Lean EIP-8298 event model; EthLib execution out of scope. Not the exact board proposition (which asks for semantics over EthLib.Execution.Evm), so AR is not dropped; but E#92 is the credited result on this node and this partial does not supersede it."
+  },
+  "remainingPremises": [
+    "AS-1: AS's selected theorem setCodeFrom_frame_invariants is unproved at de429538; AR uses only proved AS lemmas (commitPending_spec, foldWrite_spec, getAccount_setAccount, getAccount_destroyAccount).",
+    "AS-2: EthLib's interpreter does not dispatch 0xA7 nor thread Pending; LegalStep.setCodeFrom is the top-level commit with the pending map's validity as a guard instead of being derived from setCodeFromStep (AS conjunct 3).",
+    "AS-3: ValidPendingHash asks 0 < code.size; AS validSource gives codeHash ≠ EMPTY_CODE_HASH, and linking the two needs keccak256 of empty code evaluated (kernel Keccak, avoided).",
+    "STEP-1: frame/create/destroyCreated are relational summaries (codeHash preservation, EIP-684/7610 empty-code creation target, EIP-6780 created-only deletion), not derived from EthLib's interpreter.",
+    "STEP-2: authorize carries CodeStoreKept: EthLib setCode inserts code under its keccak256, which could overwrite only on a Keccak collision.",
+    "Template hash stability is NOT claimed: the account may itself SETCODEFROM again to another valid source, which changes its codeHash while keeping regular non-empty code; retirement does not need stability."
+  ],
+  "submission": "none: status partial, so research/submissions/AR.json and the dsi-ar.json pair are not produced"
 }
