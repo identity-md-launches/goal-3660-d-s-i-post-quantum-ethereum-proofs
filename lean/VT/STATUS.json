@@ -52,27 +52,39 @@
     }
   },
   "theorem": {
-    "name": "VT.regressionVectors",
-    "file": "lean/VT/StagedDuplexTranscript.lean",
-    "statement": "The four-pending read transition leaves one pending scalar; adding a final sample leaves zero; failed PoW and truncated read/grind/commit reject; sampling a cached challenge clears ground and leaves the stream unchanged.",
-    "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    "names": [
+      "VT.refines",
+      "VT.refines_whir",
+      "VT.qualifiedSplice",
+      "VT.qualifiedSplice_right_reuse",
+      "VT.fourPendingCounterexample",
+      "VT.regressionVectors"
+    ],
+    "files": [
+      "lean/VT/StagedDuplexTranscript.lean",
+      "lean/VT/QualifiedSplice.lean"
+    ],
+    "statement": "refines: for every lawful monad m (pure or logged run) and permutation, run of the non-final WHIR level (readCommitment, readScalars, grindProofOfWork, sampleChallenges, readScalar) followed by any continuation equals the staged interpreter oodLevelS followed by the continuation, with real absorb/absorbNonce/powOk and failure branches. qualifiedSplice: V#44 result with V#7/V#9 inlined, common marker, no grind in left interiors, right unrestricted.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   "build": {
-    "command": "lake env lean --trust=0 /workspace/lean/VT/StagedDuplexTranscript.lean",
-    "cwd": "test/scratch/vt/leanVM/formal/Statement, pinned leanVM checkout",
+    "command": "bash lean/VT/checks/replay.sh",
     "exitCode": 0,
-    "output": "'VT.regressionVectors' depends on axioms: [propext, Classical.choice, Quot.sound]",
-    "log": "lean/VT/BUILD.log"
+    "output": "REPLAY OK; refines/refines_whir depend on [propext, Quot.sound]; qualifiedSplice on [propext, Classical.choice, Quot.sound]"
   },
-  "beats": "Partial model only; no refinement result is claimed against V#76. The delivered checks exercise actual Transcript.lean absorb/squeeze/absorbNonce/powOk behavior. V#20 refutes unqualified splice recovery; V#44 supplies the qualified closure but is not combined in a theorem here.",
+  "beats": "No newer open PR covers both halves (V#76 does not model VerifierProgram.run). Not claimed as the full VE-4 proposition: qualifiedSplice is over the artifacts' own transcription of the sponge, and no theorem links it to leanVM's Sponge/run.",
   "deadEnds": [
     "A generic recursive equality between the operation-list program and staged interpreter did not close with the first structural induction; the draft theorem was removed rather than left with sorry.",
-    "The source snippets alone do not give an authenticated offline v2 dependency import of the V#7/V#9/V#44 proof terms; only their exact signed submission hashes and coverage were captured."
+    "The source snippets alone do not give an authenticated offline v2 dependency import of the V#7/V#9/V#44 proof terms; only their exact signed submission hashes and coverage were captured.",
+    "Inlining V#7/V#9/V#44 into the same file as the leanVM import fails: full Mathlib makes `normalize` ambiguous in the artifacts' simp calls; split into two files."
   ],
   "openGaps": [
-    "Prove a logged run/staged-interpreter equality for the concrete non-final WHIR level, including the OOD and query sequence, actual nonce absorption and PoW failure branches.",
-    "Import/authenticate the stored V#7/V#9/V#44 bundles as Lean proof dependencies and construct VT.qualifiedSplice with the credited marker semantics; preserve right-side marker reuse and restrict no-grind only to both left interiors.",
-    "No theorem combining VT.refines and VT.qualifiedSplice is currently selected."
+    "Prove the link between B_bde7...VE (V#7 transcription) and leanVM Sponge/trace so qualifiedSplice speaks about leanVM's run.",
+    "Complete v2 single-file artifact: not possible while refines needs the leanVM import and the deps need the narrow Mathlib import set; no submission envelope written (only for complete exact proofs)."
   ],
   "sources": [
     "https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md#L422-L427",

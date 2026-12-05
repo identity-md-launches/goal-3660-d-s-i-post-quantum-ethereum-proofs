@@ -37,3 +37,17 @@ Output:
 SHA2-256(lean/VT/Deps/V7.json)= bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e
 SHA2-256(lean/VT/Deps/V9.json)= 9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197
 SHA2-256(lean/VT/Deps/V44.json)= 2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9
+
+Wave-4 rebuild (Lean 4.36.0, Mathlib fc4f59e5, leanVM d3228718)
+Command: bash lean/VT/checks/replay.sh
+Exit: 0
+Output: dependency sha256 ok (V7, V9, V44), sources inlined verbatim; lake build Statement.Verifier.Transcript Statement.LeanVmVerifier ok;
+ lake env lean --trust=0 lean/VT/StagedDuplexTranscript.lean: exit 0
+ 'VT.refines' depends on axioms: [propext, Quot.sound]
+ 'VT.refines_whir' depends on axioms: [propext, Quot.sound]
+ 'VT.regressionVectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ lake env lean --trust=0 lean/VT/QualifiedSplice.lean: exit 0
+ 'VT.qualifiedSplice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 'VT.qualifiedSplice_right_reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 'VT.fourPendingCounterexample' depends on axioms: [propext]
+ REPLAY OK
