@@ -1,0 +1,641 @@
+VA baseline replay, pinned proof commit de429538e1683e38b16eb1fead32632aac32bc0d, started 2026-12-05T22:54:27Z
+
+=== 1a toolchain version
+cwd: $ROOT
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+
+=== 1b lake version
+cwd: $ROOT
+$ lake --version
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+exit 0
+
+=== 1c Mathlib fc4f59e5 file hashes
+cwd: $ROOT/.imd/fetch/lean-packages
+$ sha256sum -c $ROOT/research/rebuild/VA/baseline/deps.sha256
+mathlib/lake-manifest.json: OK
+mathlib/lean-toolchain: OK
+mathlib/Mathlib.lean: OK
+exit 0
+
+=== 2a git archive de429538e1683e38b16eb1fead32632aac32bc0d lean/VA
+cwd: $ROOT
+$ bash -c git archive de429538e1683e38b16eb1fead32632aac32bc0d lean/VA | tar -x -C '$WORK/src' && find '$WORK/src/lean/VA' -type f | sort | sed 's#$WORK/src/##'
+lean/VA/BUILD.log
+lean/VA/STATUS.json
+lean/VA/SphincsVerifierConformance.lean
+lean/VA/VA.bundle.json
+lean/VA/checks/Replay.lean
+lean/VA/checks/prepare_bundle.py
+lean/VA/lake-manifest.json
+lean/VA/lakefile.toml
+lean/VA/lean-toolchain
+lean/VA/research/submissions/VA.json
+exit 0
+
+=== 2b input sha256
+cwd: $WORK/src
+$ sha256sum -c $ROOT/research/rebuild/VA/baseline/inputs.sha256
+lean/VA/SphincsVerifierConformance.lean: OK
+lean/VA/VA.bundle.json: OK
+lean/VA/checks/Replay.lean: OK
+lean/VA/checks/prepare_bundle.py: OK
+lean/VA/lake-manifest.json: OK
+lean/VA/lakefile.toml: OK
+lean/VA/lean-toolchain: OK
+exit 0
+
+=== 3 standalone build
+cwd: $WORK/proj
+$ lake env lean --trust=0 SphincsVerifierConformance.lean
+info: VABaselineReplay: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+'VA.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+=== 4a inherited prepare_bundle.py
+cwd: $ROOT
+$ python3 -I $WORK/src/lean/VA/checks/prepare_bundle.py $WORK/PackagedInherited.lean
+Standalone Lean source: 26705 bytes
+Bundle Lean body: 26498 bytes
+Bundle JSON: 27404 bytes
+Bundle SHA-256: 4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b
+Packaged theorem: B_4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b.VA.result
+exit 0
+
+=== 4b independent reconstruction
+cwd: $ROOT
+$ python3 -I $ROOT/research/rebuild/VA/baseline/checks/reconstruct_bundle.py $WORK/src/lean/VA 4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b $WORK/proj/Packaged.lean
+bundle sha256: 4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b
+imports: ['Mathlib.Algebra.BigOperators.Fin', 'Mathlib.Data.Fintype.BigOperators', 'Mathlib.Data.List.OfFn', 'Mathlib.Logic.Equiv.Fin.Basic', 'Mathlib.Tactic.Positivity']
+selected theorem: VA.result; dependencies: []
+bytes: bundle JSON 27404, Lean body 26498, standalone 26705
+packaged theorem: B_4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b.VA.result -> Packaged.lean
+exit 0
+
+=== 4c both reconstructions identical
+cwd: $ROOT
+$ cmp $WORK/PackagedInherited.lean $WORK/proj/Packaged.lean
+
+exit 0
+
+=== 4d bundle build
+cwd: $WORK/proj
+$ lake env lean --trust=0 Packaged.lean
+'B_4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b.VA.result' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+
+=== 5a module olean
+cwd: $WORK/proj
+$ lake env lean --trust=0 -o $WORK/proj/.lake/build/lib/lean/SphincsVerifierConformance.olean -i $WORK/proj/.lake/build/lib/lean/SphincsVerifierConformance.ilean SphincsVerifierConformance.lean
+'VA.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+=== 5b axiom audit, every declaration
+cwd: $WORK/proj
+$ lake env lean --trust=0 AxiomsAll.lean
+theorem VA.Address.mk.inj
+'VA.Address.mk.inj' depends on axioms: [propext]
+theorem VA.Address.mk.injEq
+'VA.Address.mk.injEq' depends on axioms: [propext]
+theorem VA.Address.mk.sizeOf_spec
+'VA.Address.mk.sizeOf_spec' depends on axioms: [propext]
+theorem VA.Counted.cost.eq_1
+'VA.Counted.cost.eq_1' depends on axioms: [propext]
+theorem VA.Counted.mk.inj
+'VA.Counted.mk.inj' does not depend on any axioms
+theorem VA.Counted.mk.injEq
+'VA.Counted.mk.injEq' depends on axioms: [propext]
+theorem VA.Counted.mk.sizeOf_spec
+'VA.Counted.mk.sizeOf_spec' does not depend on any axioms
+theorem VA.Exit.bottomCodeword.sizeOf_spec
+'VA.Exit.bottomCodeword.sizeOf_spec' does not depend on any axioms
+theorem VA.Exit.complete.sizeOf_spec
+'VA.Exit.complete.sizeOf_spec' does not depend on any axioms
+theorem VA.Exit.middleCodeword.sizeOf_spec
+'VA.Exit.middleCodeword.sizeOf_spec' does not depend on any axioms
+theorem VA.Exit.ofNat_ctorIdx
+'VA.Exit.ofNat_ctorIdx' does not depend on any axioms
+theorem VA.Exit.topCodeword.sizeOf_spec
+'VA.Exit.topCodeword.sizeOf_spec' does not depend on any axioms
+theorem VA.Layer.bottom.sizeOf_spec
+'VA.Layer.bottom.sizeOf_spec' does not depend on any axioms
+theorem VA.Layer.middle.sizeOf_spec
+'VA.Layer.middle.sizeOf_spec' does not depend on any axioms
+theorem VA.Layer.number_injective
+'VA.Layer.number_injective' depends on axioms: [propext]
+theorem VA.Layer.ofNat_ctorIdx
+'VA.Layer.ofNat_ctorIdx' does not depend on any axioms
+theorem VA.Layer.top.sizeOf_spec
+'VA.Layer.top.sizeOf_spec' does not depend on any axioms
+theorem VA.LayerSignature.mk.inj
+'VA.LayerSignature.mk.inj' depends on axioms: [propext]
+theorem VA.LayerSignature.mk.injEq
+'VA.LayerSignature.mk.injEq' depends on axioms: [propext]
+theorem VA.LayerSignature.mk.sizeOf_spec
+'VA.LayerSignature.mk.sizeOf_spec' depends on axioms: [propext]
+theorem VA.Opening.mk.inj
+'VA.Opening.mk.inj' does not depend on any axioms
+theorem VA.Opening.mk.injEq
+'VA.Opening.mk.injEq' depends on axioms: [propext]
+theorem VA.Opening.mk.sizeOf_spec
+'VA.Opening.mk.sizeOf_spec' does not depend on any axioms
+theorem VA.PublicKey.mk.inj
+'VA.PublicKey.mk.inj' does not depend on any axioms
+theorem VA.PublicKey.mk.injEq
+'VA.PublicKey.mk.injEq' depends on axioms: [propext]
+theorem VA.PublicKey.mk.sizeOf_spec
+'VA.PublicKey.mk.sizeOf_spec' does not depend on any axioms
+theorem VA.Signature.mk.inj
+'VA.Signature.mk.inj' depends on axioms: [propext]
+theorem VA.Signature.mk.injEq
+'VA.Signature.mk.injEq' depends on axioms: [propext]
+theorem VA.Signature.mk.sizeOf_spec
+'VA.Signature.mk.sizeOf_spec' depends on axioms: [propext]
+theorem VA.Tag.chain.sizeOf_spec
+'VA.Tag.chain.sizeOf_spec' does not depend on any axioms
+theorem VA.Tag.encoding.sizeOf_spec
+'VA.Tag.encoding.sizeOf_spec' does not depend on any axioms
+theorem VA.Tag.forsPrf.sizeOf_spec
+'VA.Tag.forsPrf.sizeOf_spec' does not depend on any axioms
+theorem VA.Tag.forsRoots.sizeOf_spec
+'VA.Tag.forsRoots.sizeOf_spec' does not depend on any axioms
+theorem VA.Tag.forsTree.sizeOf_spec
+'VA.Tag.forsTree.sizeOf_spec' does not depend on any axioms
+theorem VA.Tag.ofNat_ctorIdx
+'VA.Tag.ofNat_ctorIdx' does not depend on any axioms
+theorem VA.Tag.tree.sizeOf_spec
+'VA.Tag.tree.sizeOf_spec' does not depend on any axioms
+theorem VA.Tag.wotsPk.sizeOf_spec
+'VA.Tag.wotsPk.sizeOf_spec' does not depend on any axioms
+theorem VA.Tag.wotsPrf.sizeOf_spec
+'VA.Tag.wotsPrf.sizeOf_spec' does not depend on any axioms
+theorem VA.VerifyRole.chain.inj
+'VA.VerifyRole.chain.inj' does not depend on any axioms
+theorem VA.VerifyRole.chain.injEq
+'VA.VerifyRole.chain.injEq' depends on axioms: [propext]
+theorem VA.VerifyRole.chain.sizeOf_spec
+'VA.VerifyRole.chain.sizeOf_spec' does not depend on any axioms
+theorem VA.VerifyRole.domain.eq_1
+'VA.VerifyRole.domain.eq_1' depends on axioms: [propext]
+theorem VA.VerifyRole.domain.eq_2
+'VA.VerifyRole.domain.eq_2' depends on axioms: [propext]
+theorem VA.VerifyRole.domain.eq_3
+'VA.VerifyRole.domain.eq_3' depends on axioms: [propext]
+theorem VA.VerifyRole.domain.eq_4
+'VA.VerifyRole.domain.eq_4' depends on axioms: [propext]
+theorem VA.VerifyRole.domain.eq_5
+'VA.VerifyRole.domain.eq_5' depends on axioms: [propext]
+theorem VA.VerifyRole.domain.eq_6
+'VA.VerifyRole.domain.eq_6' depends on axioms: [propext]
+theorem VA.VerifyRole.domain.eq_7
+'VA.VerifyRole.domain.eq_7' depends on axioms: [propext]
+theorem VA.VerifyRole.domain.eq_8
+'VA.VerifyRole.domain.eq_8' depends on axioms: [propext]
+theorem VA.VerifyRole.encoding.inj
+'VA.VerifyRole.encoding.inj' does not depend on any axioms
+theorem VA.VerifyRole.encoding.injEq
+'VA.VerifyRole.encoding.injEq' depends on axioms: [propext]
+theorem VA.VerifyRole.encoding.sizeOf_spec
+'VA.VerifyRole.encoding.sizeOf_spec' does not depend on any axioms
+theorem VA.VerifyRole.fold.inj
+'VA.VerifyRole.fold.inj' does not depend on any axioms
+theorem VA.VerifyRole.fold.injEq
+'VA.VerifyRole.fold.injEq' depends on axioms: [propext]
+theorem VA.VerifyRole.fold.sizeOf_spec
+'VA.VerifyRole.fold.sizeOf_spec' does not depend on any axioms
+theorem VA.VerifyRole.forsLeaf.sizeOf_spec
+'VA.VerifyRole.forsLeaf.sizeOf_spec' does not depend on any axioms
+theorem VA.VerifyRole.forsNode.sizeOf_spec
+'VA.VerifyRole.forsNode.sizeOf_spec' does not depend on any axioms
+theorem VA.VerifyRole.forsRoots.sizeOf_spec
+'VA.VerifyRole.forsRoots.sizeOf_spec' does not depend on any axioms
+theorem VA.VerifyRole.message.inj
+'VA.VerifyRole.message.inj' does not depend on any axioms
+theorem VA.VerifyRole.message.injEq
+'VA.VerifyRole.message.injEq' depends on axioms: [propext]
+theorem VA.VerifyRole.message.sizeOf_spec
+'VA.VerifyRole.message.sizeOf_spec' does not depend on any axioms
+theorem VA.VerifyRole.wotsPk.inj
+'VA.VerifyRole.wotsPk.inj' does not depend on any axioms
+theorem VA.VerifyRole.wotsPk.injEq
+'VA.VerifyRole.wotsPk.injEq' depends on axioms: [propext]
+theorem VA.VerifyRole.wotsPk.sizeOf_spec
+'VA.VerifyRole.wotsPk.sizeOf_spec' does not depend on any axioms
+theorem VA.address_injective
+'VA.address_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.addressed_injective
+'VA.addressed_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.be_eq
+'VA.be_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.bind_cost
+'VA.bind_cost' depends on axioms: [propext, Quot.sound]
+theorem VA.bind_value
+'VA.bind_value' does not depend on any axioms
+theorem VA.bytes.eq_1
+'VA.bytes.eq_1' does not depend on any axioms
+theorem VA.climb.eq_1
+'VA.climb.eq_1' depends on axioms: [propext, Quot.sound]
+theorem VA.climb.eq_2
+'VA.climb.eq_2' depends on axioms: [propext, Quot.sound]
+theorem VA.climb_cost
+'VA.climb_cost' depends on axioms: [propext, Quot.sound]
+theorem VA.codecAgreement
+'VA.codecAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.concat.eq_1
+'VA.concat.eq_1' depends on axioms: [propext, Quot.sound]
+theorem VA.concat_eq
+'VA.concat_eq' depends on axioms: [propext, Quot.sound]
+theorem VA.decodeSignature.eq_1
+'VA.decodeSignature.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.exitCost.eq_1
+'VA.exitCost.eq_1' does not depend on any axioms
+theorem VA.exitCost.eq_2
+'VA.exitCost.eq_2' does not depend on any axioms
+theorem VA.exitCost.eq_3
+'VA.exitCost.eq_3' does not depend on any axioms
+theorem VA.exitCost.eq_4
+'VA.exitCost.eq_4' does not depend on any axioms
+theorem VA.finishChains.eq_1
+'VA.finishChains.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.finishChains_cost
+'VA.finishChains_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.gather.eq_1
+'VA.gather.eq_1' depends on axioms: [propext, Quot.sound]
+theorem VA.gather.eq_2
+'VA.gather.eq_2' depends on axioms: [propext, Quot.sound]
+theorem VA.gather_cost
+'VA.gather_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.hMsg.eq_1
+'VA.hMsg.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.hMsg_cost
+'VA.hMsg_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.layerRoot_cost
+'VA.layerRoot_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.messageBlock_injective
+'VA.messageBlock_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.pure_cost
+'VA.pure_cost' depends on axioms: [propext]
+theorem VA.pure_trace
+'VA.pure_trace' does not depend on any axioms
+theorem VA.pure_value
+'VA.pure_value' does not depend on any axioms
+theorem VA.query.eq_1
+'VA.query.eq_1' depends on axioms: [propext, Quot.sound]
+theorem VA.query_cost
+'VA.query_cost' depends on axioms: [propext, Quot.sound]
+theorem VA.read.congr_simp
+'VA.read.congr_simp' depends on axioms: [propext, Quot.sound]
+theorem VA.read.eq_1
+'VA.read.eq_1' depends on axioms: [propext, Quot.sound]
+theorem VA.read_concat_left
+'VA.read_concat_left' depends on axioms: [propext, Quot.sound]
+theorem VA.read_concat_right
+'VA.read_concat_right' depends on axioms: [propext, Quot.sound]
+theorem VA.read_full
+'VA.read_full' depends on axioms: [propext, Quot.sound]
+theorem VA.recoverFors.eq_1
+'VA.recoverFors.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.recoverFors_cost
+'VA.recoverFors_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.recoverOpening.eq_1
+'VA.recoverOpening.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.recoverOpening_cost
+'VA.recoverOpening_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.result
+'VA.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.roleSeparation
+'VA.roleSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.stepChain.eq_1
+'VA.stepChain.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.stepChain.eq_2
+'VA.stepChain.eq_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.stepChain_cost
+'VA.stepChain_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.tag_code_injective
+'VA.tag_code_injective' depends on axioms: [propext]
+theorem VA.th.eq_1
+'VA.th.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.th_cost
+'VA.th_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.traceCost.eq_1
+'VA.traceCost.eq_1' depends on axioms: [propext]
+theorem VA.traceCost_nil
+'VA.traceCost_nil' depends on axioms: [propext]
+theorem VA.verifyAgreement
+'VA.verifyAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem VA.verifyDomain_injective
+'VA.verifyDomain_injective' depends on axioms: [propext]
+theorem VA.verifyDomain_width
+'VA.verifyDomain_width' depends on axioms: [propext]
+declarations of kind constructor: 29
+declarations of kind def: 184
+declarations of kind inductive: 10
+declarations of kind recursor: 10
+declarations of kind theorem: 117
+axiom audit passed for 350 declarations
+exit 0
+
+=== 6 inspect the three conjuncts
+cwd: $WORK/proj
+$ lake env lean --trust=0 Inspect.lean
+VA.result : VA.RoleSeparation ∧ VA.CodecAgreement ∧ VA.VerifyAgreement
+def VA.RoleSeparation : Prop :=
+Function.Injective VA.Address.encode ∧
+  (∀ (r r' : VA.VerifyRole) (input : List VA.Byte), r.HasInput input → r'.HasInput input → r = r') ∧
+    (∀ {n m : ℕ} (seed seed' : VA.Digest) (a a' : VA.Address) (p : VA.Bytes n) (p' : VA.Bytes m),
+        VA.bytes (VA.tweakInput seed a p) = VA.bytes (VA.tweakInput seed' a' p') → n = m ∧ a = a') ∧
+      ∀ (k k' : Fin 24) (z j j' : ℕ),
+        j < 2 ^ (10 - z) → j' < 2 ^ (10 - z) → ↑k * 2 ^ (10 - z) + j = ↑k' * 2 ^ (10 - z) + j' → k = k' ∧ j = j'
+inductive VA.VerifyRole : Type
+number of parameters: 0
+constructors:
+VA.VerifyRole.message : Fin 2 → VA.VerifyRole
+VA.VerifyRole.forsLeaf : VA.VerifyRole
+VA.VerifyRole.forsNode : VA.VerifyRole
+VA.VerifyRole.forsRoots : VA.VerifyRole
+VA.VerifyRole.encoding : VA.Layer → VA.VerifyRole
+VA.VerifyRole.chain : VA.Layer → VA.VerifyRole
+VA.VerifyRole.wotsPk : VA.Layer → VA.VerifyRole
+VA.VerifyRole.fold : VA.Layer → VA.VerifyRole
+def VA.VerifyRole.HasInput : VA.VerifyRole → List VA.Byte → Prop :=
+fun r input =>
+  match r.domain with
+  | Sum.inl i => ∃ rho pk msg, VA.bytes (VA.hMsgInput rho pk msg i) = input
+  | Sum.inr (n, tag, l) => ∃ seed a p, a.tag = tag ∧ a.layer = l ∧ VA.bytes (VA.tweakInput seed a p) = input
+def VA.CodecAgreement : Prop :=
+(∀ (s : VA.Signature), VA.decodeSignature (VA.encodeSignature s) = some s) ∧
+  (∀ (bs : List VA.Byte) (s : VA.Signature),
+      VA.decodeSignature bs = some s ↔ bs.length = 7740 ∧ VA.encodeSignature s = bs) ∧
+    ∀ (s : VA.Signature),
+      VA.read (VA.signatureCodec s) 0 VA.CodecAgreement._proof_1 = s.randomizer ∧
+        VA.read (VA.signatureCodec s) 16 VA.CodecAgreement._proof_2 = VA.forsCodec s.fors ∧
+          VA.read (VA.signatureCodec s) 4240 VA.CodecAgreement._proof_3 = (VA.layerCodec 8) s.bottom ∧
+            VA.read (VA.signatureCodec s) 5396 VA.CodecAgreement._proof_4 = (VA.layerCodec 8) s.middle ∧
+              VA.read (VA.signatureCodec s) 6552 VA.CodecAgreement._proof_5 = (VA.layerCodec 10) s.top
+def VA.VerifyAgreement : Prop :=
+∀ (H : VA.Oracle) (pk : VA.PublicKey) (msg : VA.Bytes 32) (sig : VA.Signature),
+  (VA.verifyWith H pk msg sig).cost = VA.exitCost (VA.verifyWith H pk msg sig).value.1
+def VA.exitCost : VA.Exit → ℕ × ℕ :=
+fun x =>
+  match x with
+  | VA.Exit.bottomCodeword => (268, 271)
+  | VA.Exit.middleCodeword => (342, 352)
+  | VA.Exit.topCodeword => (416, 433)
+  | VA.Exit.complete => (491, 515)
+inductive VA.Exit : Type
+number of parameters: 0
+constructors:
+VA.Exit.bottomCodeword : VA.Exit
+VA.Exit.middleCodeword : VA.Exit
+VA.Exit.topCodeword : VA.Exit
+VA.Exit.complete : VA.Exit
+'VA.roleSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VA.codecAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VA.verifyAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+(268, 271)
+(342, 352)
+(416, 433)
+(491, 515)
+exit 0
+
+=== 7a EthLib 212d502f vendored file hashes
+cwd: $WORK/ethlib
+$ sha256sum -c SHA256SUMS
+./EthLib/Base/ByteOrder.lean: OK
+./EthLib/Base/Bytes.lean: OK
+./EthLib/Cryptography/Hash/Keccak.lean: OK
+./EthLib/Cryptography/HashSig.lean: OK
+./EthLib/Cryptography/Merkle/Tree.lean: OK
+./EthLib/Cryptography/Sphincs/Address.lean: OK
+./EthLib/Cryptography/Sphincs/Constants.lean: OK
+./EthLib/Cryptography/Sphincs/Digest.lean: OK
+./EthLib/Cryptography/Sphincs/Encoding.lean: OK
+./EthLib/Cryptography/Sphincs/Errors.lean: OK
+./EthLib/Cryptography/Sphincs/Fors.lean: OK
+./EthLib/Cryptography/Sphincs/Ots.lean: OK
+./EthLib/Cryptography/Sphincs/Serialization.lean: OK
+./EthLib/Cryptography/Sphincs/Tree.lean: OK
+./EthLib/Cryptography/Sphincs/TweakableHash.lean: OK
+./EthLib/Cryptography/Sphincs/Types.lean: OK
+./EthLib/Cryptography/Sphincs/Verify.lean: OK
+./EthLib/Cryptography/Wots.lean: OK
+./LICENSE: OK
+./tests/cryptography/sphincs/verify/verify_valid_zero_seed/data.yaml: OK
+./tests/cryptography/sphincs/verify/verify_wrong_root/data.yaml: OK
+exit 0
+
+=== 7b compile EthLib.Cryptography.Merkle.Tree
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Merkle/Tree.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Merkle/Tree.ilean $WORK/ethlib/EthLib/Cryptography/Merkle/Tree.lean
+
+exit 0
+
+=== 7b compile EthLib.Base.Bytes
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Base/Bytes.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Base/Bytes.ilean $WORK/ethlib/EthLib/Base/Bytes.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Hash.Keccak
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Hash/Keccak.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Hash/Keccak.ilean $WORK/ethlib/EthLib/Cryptography/Hash/Keccak.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Sphincs.Constants
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Constants.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Constants.ilean $WORK/ethlib/EthLib/Cryptography/Sphincs/Constants.lean
+
+exit 0
+
+=== 7b compile EthLib.Base.ByteOrder
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Base/ByteOrder.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Base/ByteOrder.ilean $WORK/ethlib/EthLib/Base/ByteOrder.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.HashSig
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/HashSig.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/HashSig.ilean $WORK/ethlib/EthLib/Cryptography/HashSig.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Sphincs.Types
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Types.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Types.ilean $WORK/ethlib/EthLib/Cryptography/Sphincs/Types.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Sphincs.Address
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Address.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Address.ilean $WORK/ethlib/EthLib/Cryptography/Sphincs/Address.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Sphincs.TweakableHash
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/TweakableHash.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/TweakableHash.ilean $WORK/ethlib/EthLib/Cryptography/Sphincs/TweakableHash.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Sphincs.Encoding
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Encoding.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Encoding.ilean $WORK/ethlib/EthLib/Cryptography/Sphincs/Encoding.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Wots
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Wots.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Wots.ilean $WORK/ethlib/EthLib/Cryptography/Wots.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Sphincs.Ots
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Ots.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Ots.ilean $WORK/ethlib/EthLib/Cryptography/Sphincs/Ots.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Sphincs.Tree
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Tree.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Tree.ilean $WORK/ethlib/EthLib/Cryptography/Sphincs/Tree.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Sphincs.Fors
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Fors.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Fors.ilean $WORK/ethlib/EthLib/Cryptography/Sphincs/Fors.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Sphincs.Digest
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Digest.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Digest.ilean $WORK/ethlib/EthLib/Cryptography/Sphincs/Digest.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Sphincs.Verify
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Verify.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Verify.ilean $WORK/ethlib/EthLib/Cryptography/Sphincs/Verify.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Sphincs.Errors
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Errors.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Errors.ilean $WORK/ethlib/EthLib/Cryptography/Sphincs/Errors.lean
+
+exit 0
+
+=== 7b compile EthLib.Cryptography.Sphincs.Serialization
+cwd: $WORK/proj
+$ lake env lean --trust=0 -R $WORK/ethlib -o $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Serialization.olean -i $WORK/proj/.lake/build/lib/lean/EthLib/Cryptography/Sphincs/Serialization.ilean $WORK/ethlib/EthLib/Cryptography/Sphincs/Serialization.lean
+
+exit 0
+
+=== 8a checks/Replay.lean against EthLib 212d502f
+cwd: $WORK/proj
+$ lake env lean --trust=0 --run Replay.lean $WORK/ethlib
+replaying forced bottom
+replaying forced middle
+replaying forced top
+replaying completed root mismatch
+replaying completed root match
+replaying verify_valid_zero_seed
+replaying verify_wrong_root
+forced bottom: bottom, accepted=false, calls=268, permutations=271
+forced middle: middle, accepted=false, calls=342, permutations=352
+forced top: top, accepted=false, calls=416, permutations=433
+completed root mismatch: complete, accepted=false, calls=491, permutations=515
+completed root match: complete, accepted=true, calls=491, permutations=515
+verify_valid_zero_seed: complete, accepted=true, calls=491, permutations=515
+verify_wrong_root: bottom, accepted=false, calls=268, permutations=271
+exit 0
+
+=== 8b replay output equals expected seven cases
+cwd: $WORK
+$ diff -u $ROOT/research/rebuild/VA/baseline/expected-replay.txt $WORK/replay-actual.txt
+
+exit 0
+
+=== 9a fetch leanVM d3228718029c792de015f75f469624ba2ac8f080
+cwd: $WORK/leanvm
+$ bash -c curl -fsSL -o leanvm.tar.gz https://codeload.github.com/leanEthereum/leanVM/tar.gz/d3228718029c792de015f75f469624ba2ac8f080 && echo 'e861a92e07afb309aeb155119add09226cdcdb62d3f3a84b16df213894cbd57e  leanvm.tar.gz' | sha256sum -c && tar -xzf leanvm.tar.gz
+leanvm.tar.gz: OK
+exit 0
+
+=== 9b leanVM vendored EthLib vectors: commit and the two replay fixtures
+cwd: $WORK/leanvm/leanVM-d3228718029c792de015f75f469624ba2ac8f080
+$ bash -c cat crates/lean_sphincs/tests/lean_sphincs/ethlib/COMMIT; for c in verify_valid_zero_seed verify_wrong_root; do cmp crates/lean_sphincs/tests/lean_sphincs/ethlib/verify/$c/data.yaml '$WORK/ethlib/tests/cryptography/sphincs/verify/'$c/data.yaml && echo "$c identical to EthLib 212d502f"; done
+c4474ed422d83b6b735ef802ee43960abe1b788f
+verify_valid_zero_seed identical to EthLib 212d502f
+verify_wrong_root identical to EthLib 212d502f
+exit 0
+
+=== 9c cargo fetch --locked
+cwd: $WORK/leanvm/leanVM-d3228718029c792de015f75f469624ba2ac8f080
+$ timeout 900 cargo fetch --locked --quiet
+
+exit 0
+
+=== 9d Rust verify_matches_ethlib
+cwd: $WORK/leanvm/leanVM-d3228718029c792de015f75f469624ba2ac8f080
+$ timeout 1800 cargo test --locked --offline -p lean_sphincs --test lean_sphincs verify_matches_ethlib
+   Compiling keccak256 v0.1.0 ($WORK/leanvm/leanVM-d3228718029c792de015f75f469624ba2ac8f080/crates/keccak256)
+   Compiling lean_sphincs v0.1.0 ($WORK/leanvm/leanVM-d3228718029c792de015f75f469624ba2ac8f080/crates/lean_sphincs)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.59s
+     Running tests/lean_sphincs/main.rs ($WORK/cargo-target/debug/deps/lean_sphincs-aeaff7f6951d23dc)
+
+running 1 test
+test ethlib::verify_matches_ethlib ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.21s
+exit 0
+
+RESULT: VA.result rebuilt (standalone and bundle), axioms [propext, Classical.choice, Quot.sound], replay matches
+
+=== summary (work dir $WORK)
+ok    1a toolchain version
+ok    1b lake version
+ok    1c Mathlib fc4f59e5 file hashes
+ok    2a git archive de429538e1683e38b16eb1fead32632aac32bc0d lean/VA
+ok    2b input sha256
+ok    3 standalone build
+ok    axioms of VA.result = [propext, Classical.choice, Quot.sound]
+ok    4a inherited prepare_bundle.py
+ok    4b independent reconstruction
+ok    4c both reconstructions identical
+ok    4d bundle build
+ok    axioms of B_4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b.VA.result = [propext, Classical.choice, Quot.sound]
+ok    5a module olean
+ok    5b axiom audit, every declaration
+ok    6 inspect the three conjuncts
+ok    7a EthLib 212d502f vendored file hashes
+ok    7b compile EthLib.Cryptography.Merkle.Tree
+ok    7b compile EthLib.Base.Bytes
+ok    7b compile EthLib.Cryptography.Hash.Keccak
+ok    7b compile EthLib.Cryptography.Sphincs.Constants
+ok    7b compile EthLib.Base.ByteOrder
+ok    7b compile EthLib.Cryptography.HashSig
+ok    7b compile EthLib.Cryptography.Sphincs.Types
+ok    7b compile EthLib.Cryptography.Sphincs.Address
+ok    7b compile EthLib.Cryptography.Sphincs.TweakableHash
+ok    7b compile EthLib.Cryptography.Sphincs.Encoding
+ok    7b compile EthLib.Cryptography.Wots
+ok    7b compile EthLib.Cryptography.Sphincs.Ots
+ok    7b compile EthLib.Cryptography.Sphincs.Tree
+ok    7b compile EthLib.Cryptography.Sphincs.Fors
+ok    7b compile EthLib.Cryptography.Sphincs.Digest
+ok    7b compile EthLib.Cryptography.Sphincs.Verify
+ok    7b compile EthLib.Cryptography.Sphincs.Errors
+ok    7b compile EthLib.Cryptography.Sphincs.Serialization
+ok    8a checks/Replay.lean against EthLib 212d502f
+ok    8b replay output equals expected seven cases
+ok    9a fetch leanVM d3228718029c792de015f75f469624ba2ac8f080
+ok    9b leanVM vendored EthLib vectors: commit and the two replay fixtures
+ok    9c cargo fetch --locked
+ok    9d Rust verify_matches_ethlib

@@ -1,0 +1,4 @@
+# Prebuilt Mathlib package files, compared with raw files of mathlib4 at fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5  mathlib/lake-manifest.json
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  mathlib/lean-toolchain
+e71c7fdce49e039b0c2aeb651d8d52b6aa63c88f324a6030e205f71f7232e6a7  mathlib/Mathlib.lean

@@ -1,0 +1,8 @@
+# Proof inputs, from `git archive de429538e1683e38b16eb1fead32632aac32bc0d lean/VA`
+72f341e8993b0df6dc05ad148e13b7e6bf53de63ade3c07e076c95e892b35a21  lean/VA/SphincsVerifierConformance.lean
+4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b  lean/VA/VA.bundle.json
+36a7246370ed97e6055e5e05d39dfce6797595b8a1245a20613f235cb0bdd259  lean/VA/checks/Replay.lean
+d7e7d31f8a2f0d1564f1b2a5f5e7d09b22f299ff613e02e786b16665de2ac892  lean/VA/checks/prepare_bundle.py
+c350cea8caaee0d7926450eb84dd193ab3780fabdccb7ff7041cb26604684e14  lean/VA/lake-manifest.json
+2b7a64b19457c705224d72f802800754ef7e56072ac99dc6fc24c87401fb1494  lean/VA/lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean/VA/lean-toolchain

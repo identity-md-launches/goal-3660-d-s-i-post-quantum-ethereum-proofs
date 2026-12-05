@@ -1,0 +1,7 @@
+forced bottom: bottom, accepted=false, calls=268, permutations=271
+forced middle: middle, accepted=false, calls=342, permutations=352
+forced top: top, accepted=false, calls=416, permutations=433
+completed root mismatch: complete, accepted=false, calls=491, permutations=515
+completed root match: complete, accepted=true, calls=491, permutations=515
+verify_valid_zero_seed: complete, accepted=true, calls=491, permutations=515
+verify_wrong_root: bottom, accepted=false, calls=268, permutations=271
