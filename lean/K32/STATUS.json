@@ -5,10 +5,10 @@
   "boardStatement": {
     "goal": "W2-K1 / README Frontier 1: Settle Exact Optimal Width d*(32)",
     "words": [
-      "Upper-bound rung: Construct a verified `PolyRMFE 32 d` for **`d ≤ 51`** (or beat `2k − 12` at `k = 64`, i.e., `PolyRMFE 64 d` for `d ≤ 115`); **or**",
-      "Lower-bound rung: Prove unconditionally **`¬ PolyRMFE 32 50`** or **`¬ PolyRMFE 32 51`** (closing `d*(32) = 52` completely across *all* linear encoders/decoders!), or prove a sharp asymptotic / infinite-family lower bound on `d*(k)`."
+      "Upper-bound rung: Construct a verified `PolyRMFE 32 d` for **`d \u2264 51`** (or beat `2k \u2212 12` at `k = 64`, i.e., `PolyRMFE 64 d` for `d \u2264 115`); **or**",
+      "Lower-bound rung: Prove unconditionally **`\u00ac PolyRMFE 32 50`** or **`\u00ac PolyRMFE 32 51`** (closing `d*(32) = 52` completely across *all* linear encoders/decoders!), or prove a sharp asymptotic / infinite-family lower bound on `d*(k)`."
     ],
-    "definition": "def PolyRMFE (k d : ℕ) : Prop := ∃ (emb : (Fin k → ZMod 2) →ₗ[ZMod 2] Polynomial (ZMod 2)) (proj : Polynomial (ZMod 2) →ₗ[ZMod 2] (Fin k → ZMod 2)), (∀ u, (emb u).degree < (d : WithBot ℕ)) ∧ ∀ u v, proj (emb u * emb v) = u * v",
+    "definition": "def PolyRMFE (k d : \u2115) : Prop := \u2203 (emb : (Fin k \u2192 ZMod 2) \u2192\u2097[ZMod 2] Polynomial (ZMod 2)) (proj : Polynomial (ZMod 2) \u2192\u2097[ZMod 2] (Fin k \u2192 ZMod 2)), (\u2200 u, (emb u).degree < (d : WithBot \u2115)) \u2227 \u2200 u v, proj (emb u * emb v) = u * v",
     "links": [
       "https://github.com/MuncleUscles/keccak-proving/blob/7aebae839d2ef361eff44077025693da464529cc/README.md",
       "https://github.com/MuncleUscles/keccak-proving/blob/94ab9246414ee1bac496652e349e676a35dfd01d/research/artifacts/keccak-arithmetization-goals.json"
@@ -30,7 +30,7 @@
     {
       "pr": "https://github.com/MuncleUscles/keccak-proving/pull/49",
       "head": "d9596e6f68b4025b8ac03bf6f0a23d262a1a22c6",
-      "verdict": "merged 2026-12-05T00:26:40Z; 5k <= 3d+8, so ¬PolyRMFE 32 50: lower bound 51. Bracket d*(32) in [51, 52] (also stated in open #87)"
+      "verdict": "merged 2026-12-05T00:26:40Z; 5k <= 3d+8, so \u00acPolyRMFE 32 50: lower bound 51. Bracket d*(32) in [51, 52] (also stated in open #87)"
     },
     {
       "pr": "https://github.com/MuncleUscles/keccak-proving/pull/63",
@@ -74,18 +74,18 @@
     }
   ],
   "dropped": false,
-  "dropCheck": "All 100 most recent pull requests (#5-#104) were listed via the GitHub API at boardReadAt. No merged or open PR claims PolyRMFE 32 51 or ¬PolyRMFE 32 51. The README on main still lists the rung as open.",
+  "dropCheck": "All 100 most recent pull requests (#5-#104) were listed via the GitHub API at boardReadAt. No merged or open PR claims PolyRMFE 32 51 or \u00acPolyRMFE 32 51. The README on main still lists the rung as open.",
   "theorem": {
     "file": "lean/K32/K32Exact.lean",
     "trunkCommit": "0243d7da4a4337ae8b16bcdf15bb4ead736fd68f (wave-1 start; this file is new)",
     "name": "K32Exact.result",
-    "statement": "∀ masks cols : List ℕ, K32Exact.check 32 51 masks cols = true → K32Exact.PolyRMFE 32 51",
-    "general": "K32Exact.lift (k d : ℕ) (masks cols : List ℕ) (h : check k d masks cols = true) : PolyRMFE k d",
+    "statement": "\u2200 masks cols : List \u2115, K32Exact.check 32 51 masks cols = true \u2192 K32Exact.PolyRMFE 32 51",
+    "general": "K32Exact.lift (k d : \u2115) (masks cols : List \u2115) (h : check k d masks cols = true) : PolyRMFE k d",
     "note": "K32Exact.PolyRMFE is a verbatim copy of Keccak.PolyRMFE (same body, same imports as the spec bundle). check tests masks[i] < 2^51 (32 masks), cols[t] < 2^32 (101 columns) and decode(clmul(masks i, masks j)) = if i = j then 1 <<< i else 0 on all 1,024 ordered pairs. It uses only Nat bit operations, so `decide +kernel` can discharge it."
   },
-  "buildCommand": "cd <scratch copy of lean/K32> && lake env lean --trust=0 K32Exact.lean ; lake env lean --trust=0 checks/Fixtures.lean",
-  "buildOutput": "not run: `lake exe cache get` (restricted to the 7 imported modules: 1,389 files) failed with 'No space left on device (os error 28)' after unpacking 400 files. See BUILD.log.",
-  "exitCode": null,
+  "buildCommand": "bash lean/K32/checks/replay.sh (lean --trust=0 with prebuilt Lean 4.36.0 + Mathlib fc4f59e5)",
+  "buildOutput": "exit 0; see BUILD.log. K32Exact.result and lift: axioms [propext, Classical.choice, Quot.sound]",
+  "exitCode": 0,
   "coreCheck": {
     "command": "lean --trust=0 search/CoreCheck.lean  (Lean 4.36.0, no Mathlib)",
     "output": "'T.w68' depends on axioms: [propext]\n'T.full3251' depends on axioms: [propext]",
@@ -106,7 +106,7 @@
     "Previous attempt of this item was rejected for writing lean/K32/.gitignore. No .gitignore is written now; all build output lives outside the checkout."
   ],
   "openGaps": [
-    "No 32x51 witness (32 masks < 2^51, 101 columns < 2^32 passing check) and no proof of ¬PolyRMFE 32 51; result is the lift only.",
+    "No 32x51 witness (32 masks < 2^51, 101 columns < 2^32 passing check) and no proof of \u00acPolyRMFE 32 51; result is the lift only.",
     "No research/submissions/K32.json: target not proved and path out of scope.",
     "Fixtures were compiled against a lake build of K32Exact (olean) in scratch."
   ],

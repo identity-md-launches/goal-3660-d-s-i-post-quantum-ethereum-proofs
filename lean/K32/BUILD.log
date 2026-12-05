@@ -1,41 +1,74 @@
-# K32 build log (machine: 2 cores, 4 GB RAM, shared volume with ~3.8 GB free at start)
-# date: 2026-12-05T19:10:51Z
+== lean --trust=0 K32Exact.lean
+K32Exact.lean:101:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
-$ elan toolchain install leanprover/lean4:v4.36.0 && lean --version
-Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+K32Exact.lean:102:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
-$ lake exe cache get Mathlib.Algebra.Polynomial.Degree.Defs Mathlib.Algebra.Polynomial.Coeff Mathlib.Algebra.Module.Pi Mathlib.Algebra.Ring.Pi Mathlib.Data.ZMod.Basic Mathlib.LinearAlgebra.Span.Defs Mathlib.Algebra.Polynomial.Basic   (in a copy of lean/K32 at $TMPDIR/k32build; the full `lake exe cache get` was not attempted: the full Mathlib cache needs several GB)
-Current branch: HEAD
-Using cache from origin: (some leanprover-community/mathlib4)
-Attempting to download 1389 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
-Downloaded: 1 file(s) [attempted 1/1389 = 0%, 35 KB/s]Downloaded: 68 file(s) [attempted 68/1389 = 4%, 188 KB/s]Downloaded:
-... (progress lines elided) ...
-<checkout>/.cache/mathlib/e6cc82ad94473678.ltar: No space left on device (os error 28)
-<checkout>/.cache/mathlib/f2ec74caaf34b312.ltar: No space left on device (os error 28)
-<checkout>/.cache/mathlib/e4210f94c1463aef.ltar: No space left on device (os error 28)
-... (57 'No space left on device' lines in total; 400 of 1389 oleans unpacked, 0 bytes free on the volume) exit 1
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+K32Exact.lean:112:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
-$ lake env lean --trust=0 K32Exact.lean
-NOT RUN: the Mathlib oleans for the import closure (1,389 files) could not be stored on this machine (disk full). K32Exact.lean is NOT BUILT.
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+K32Exact.lean:113:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
-$ lean --trust=0 search/CoreCheck.lean   (core Lean 4.36.0 only, no Mathlib: the verbatim Nat-only clmul/decode/check of K32Exact.lean)
-'T.w68' depends on axioms: [propext]
-'T.full3251' depends on axioms: [propext]
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+K32Exact.lean:132:35: warning: This simp argument is unused:
+  Finset.sum_ite_eq
 
-real	0m41.887s
-user	0m21.193s
-sys	0m0.851s
-exit 0
-(re-run at 2026-12-05T19:17:10Z; a first attempt under heavy machine load, load average 8 on 2 cores, was killed by the 300 s tool timeout)
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
 
-==== Round 2 (2026-12-05) ====
-Setup: elan installed in scratch (ELAN_HOME inside test/scratch), toolchain leanprover/lean4:v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9); copy of lean/K32 lakefile/manifest in scratch; `lake update` fetched the Mathlib cache (9117 files, 122 GB free disk, no ENOSPC). Mathlib rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
-Fix iterations: 3 failed compiles (unknown finset_sum_coeff, coeff_smul; split_ifs/coeff_monomial now Finsupp.single; smul_zero) then success.
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+K32Exact.lean:144:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
-$ lake env lean --trust=0 K32Exact.lean   -> exit 0 (only deprecation warnings if_pos/if_neg, unused-simp linter)
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+K32Exact.lean:149:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+K32Exact.lean:169:10: warning: This simp argument is unused:
+  coeff_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [add_mul, Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+K32Exact.lean:172:10: warning: This simp argument is unused:
+  coeff_smul'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.mul_sum, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+K32Exact.lean:210:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+K32Exact.lean:213:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+K32Exact.lean:214:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+K32Exact.lean:215:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+K32Exact.lean:216:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
 'K32Exact.result' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-$ lake build K32 && lake env lean --trust=0 checks/Fixtures.lean   -> exit 0
+== lean --trust=0 checks/Fixtures.lean
 'polyRMFE_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'K32Exact.result' depends on axioms: [propext, Classical.choice, Quot.sound]
-(Fixtures: valid (1,1),(2,3),(3,4),(3,5) lifted to PolyRMFE; corrupted decoder/duplicate mask and shape-invalid inputs all check = false.)
+K32Exact.lift : ∀ (k d : ℕ) (masks cols : List ℕ), K32Exact.check k d masks cols = true → K32Exact.PolyRMFE k d
+K32Exact.result : ∀ (masks cols : List ℕ), K32Exact.check 32 51 masks cols = true → K32Exact.PolyRMFE 32 51
+'K32Exact.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+K32 replay OK (PARTIAL: conditional lift only; no 32/51 witness)
