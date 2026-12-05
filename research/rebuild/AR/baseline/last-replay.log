@@ -1,0 +1,58 @@
+== toolchain
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== verify vendored EthLib closure hashes (EthLib @ 212d502f4cdecf59985e427a7c31e5a623be5416)
+ok: 169 files match
+== extract proof inputs with git archive at de429538e1683e38b16eb1fead32632aac32bc0d
+ok: IrreversibleEcdsaRetirement.lean sha256 b7cc9719ba4c2fb2f790e49c66a774d3c6f01f3e4005348817d6da71220fc306
+== forbidden-construct scan
+ok: none
+== compile EthLib closure (168 modules, one at a time)
+compiled 0 modules this run
+== lake workspace for 'lake env lean --trust=0'
+lake env unusable offline (info: EthLib: materializing new dependency info: EthLib: fetching revision '212d502f4cdecf59985e427a7c31e5a623be5416' from https://github.com/ethereum/EthLib.git info: EthLib: checking out revision '212d502f4cdecf59985e427a7c31e5a623be5416' info: mathlib: materializing new dependency info: stderr: /); using direct lean with LEAN_PATH
+$ lean (direct, LEAN_PATH fallback) --trust=0 IrreversibleEcdsaRetirement.lean
+'EipAccountSpecs.ecdsa_retirement_irreversible_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit: 0
+$ lean (direct, LEAN_PATH fallback) --trust=0 fixtures/Inspect.lean   (prints/classifies declarations)
+def EipAccountSpecs.RegularNonemptyCode : EthLib.Execution.State.TransactionState → EthLib.Base.Address → Prop :=
+fun state account =>
+  have codeHash := (state.getAccount account).codeHash;
+  ∃ code, state.getCode codeHash = Except.ok code ∧ 0 < code.size ∧ EthLib.Execution.Evm.isValidDelegation code = false
+def EipAccountSpecs.NoIncludedTransactionFrom : EthLib.Execution.State.TransactionState → EthLib.Base.Address → Prop :=
+fun state account =>
+  ∀ (fork : EthLib.Base.Fork) (chainId : UInt64) (env : EthLib.Execution.Evm.BlockEnvironment fork)
+    (used : EthLib.Execution.Transactions.BlockGas) (tx : EthLib.Execution.Transactions.Transaction)
+    (included : EthLib.Execution.Transactions.Included),
+    EthLib.Execution.Transactions.checkInclusion chainId env used state tx = Except.ok included →
+      included.sender ≠ account
+def EipAccountSpecs.NoAcceptedAuthorizationBy : EthLib.Execution.State.TransactionState → EthLib.Base.Address → Prop :=
+fun state account =>
+  ∀ (auth : EthLib.Execution.Transactions.Authorization),
+    EthLib.Execution.Transactions.authorityAccepts state account auth ≠ Except.ok true
+def EipAccountSpecs.ecdsa_retirement_irreversible_statement : (EthLib.Base.Address →
+    EthLib.Execution.State.TransactionState → Prop) →
+  (EthLib.Execution.State.TransactionState → EthLib.Execution.State.TransactionState → Prop) → Prop :=
+fun CommittedMigration ReachableFuture =>
+  ∀ (account : EthLib.Base.Address) (committed future : EthLib.Execution.State.TransactionState),
+    CommittedMigration account committed →
+      ReachableFuture committed future →
+        EipAccountSpecs.RegularNonemptyCode future account ∧
+          EipAccountSpecs.NoIncludedTransactionFrom future account ∧
+            EipAccountSpecs.NoAcceptedAuthorizationBy future account
+EipAccountSpecs.ecdsa_retirement_irreversible_statement : (EthLib.Base.Address →
+    EthLib.Execution.State.TransactionState → Prop) →
+  (EthLib.Execution.State.TransactionState → EthLib.Execution.State.TransactionState → Prop) → Prop
+CLASSIFY EipAccountSpecs.RegularNonemptyCode: def
+CLASSIFY EipAccountSpecs.NoIncludedTransactionFrom: def
+CLASSIFY EipAccountSpecs.NoAcceptedAuthorizationBy: def
+CLASSIFY EipAccountSpecs.ecdsa_retirement_irreversible_statement: def
+CLASSIFY EipAccountSpecs.ecdsa_retirement_irreversible: ABSENT
+DECL EipAccountSpecs.ecdsa_retirement_irreversible_statement
+DECL EipAccountSpecs.NoAcceptedAuthorizationBy
+DECL EipAccountSpecs.NoIncludedTransactionFrom
+DECL EipAccountSpecs.RegularNonemptyCode
+NUMDECLS 4
+'EipAccountSpecs.ecdsa_retirement_irreversible_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit: 0
+RESULT: built; target theorem ecdsa_retirement_irreversible ABSENT (only the _statement def exists): status partial
+BUILT (replay exit 0)
