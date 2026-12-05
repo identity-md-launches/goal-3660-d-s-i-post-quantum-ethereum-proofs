@@ -8,9 +8,11 @@ Board node `EIPAA.SetCodeFromSemantics` of `MuncleUscles/pq-evm-blueprints`
 (`blueprints/pq-account-eips.blueprint.json`), target
 `lean/SetCodeFromSemantics.lean :: EipAccountSpecs.setCodeFrom_frame_invariants`.
 
-Round 1 of this job states the target and the extension it is about; the proof is round 2's.
-So this file defines the statement `setCodeFrom_frame_invariants_statement : Prop` and does not
-yet contain the theorem `setCodeFrom_frame_invariants`.
+This file states the target as `setCodeFrom_frame_invariants_statement : Prop` and proves it:
+`theorem setCodeFrom_frame_invariants : setCodeFrom_frame_invariants_statement` (round 2 of goal
+a57a830b, after AF). No `sorry`, `native_decide` or `bv_decide`; axioms `propext`,
+`Classical.choice`, `Quot.sound`. The non-vacuity witness (conjunct 2′) never evaluates Keccak in
+the kernel: the frame runs the empty code, whose hash is the code hash of an absent account.
 
 Sources (see `NOTES.md` for permalinks):
 
@@ -276,7 +278,7 @@ def setCodeFrom_frame_invariants_statement : Prop :=
       x.evm.message.codeAddress ≠ some a ∧
       setCodeFromStep isSystem x = .ok y ∧ y.pending[a]? ≠ x.pending[a]?
 
-/-! ## Parts already proved (round 1); the full theorem is round 2's -/
+/-! ## Conjuncts 1, 4, 6a (round 1) -/
 
 theorem setCodeFromStep_static [GasMeter Meter] (isSystem : Address → Bool) (x : XFrame fork Meter)
     (h : x.evm.message.isStatic = true) :
@@ -410,6 +412,290 @@ theorem finishCreation_empty
       cases heq
       exact ⟨(writeCodeHash_spec _ _ _ _ h1).1, Std.ExtTreeMap.getElem?_erase_self⟩
 
+
+theorem push_pop {s s' : Stack} {v : U256} (h : s.push v = .ok s') : s'.pop = .ok (v, s) := by
+  unfold Stack.push at h
+  split at h
+  · cases h
+  · cases h; rfl
+
+/-! ## Round 2 (wave 4): conjuncts 2, 3, 2′ and the theorem -/
+
+macro "xsimp" : tactic => `(tactic| (simp [withCallKind, bind, Except.bind, pure, Except.pure, liftE,
+  chargeGas, sourceGas, Except.map, throw, throwThe, MonadExceptOf.throw, *] <;> rfl))
+
+theorem setCodeFromStep_withCallKind [GasMeter Meter] (isSystem : Address → Bool)
+    (x : XFrame fork Meter) caller codeAddress isCallCode shouldTransferValue :
+    setCodeFromStep isSystem (withCallKind x caller codeAddress isCallCode shouldTransferValue)
+      = (setCodeFromStep isSystem x).map
+          (fun y => withCallKind y caller codeAddress isCallCode shouldTransferValue) := by
+  have hown : executesOwnCode (withCallKind x caller codeAddress isCallCode shouldTransferValue)
+    = executesOwnCode x := rfl
+  have hpr : priorCodeHash (withCallKind x caller codeAddress isCallCode shouldTransferValue)
+    = priorCodeHash x := rfl
+  unfold setCodeFromStep
+  rw [hown, hpr]
+  clear hown hpr
+  by_cases h1 : x.evm.message.isStatic = true
+  · xsimp
+  by_cases h2 : isSystem x.evm.message.currentTarget = true
+  · xsimp
+  by_cases h3 : executesOwnCode x = true
+  swap
+  · xsimp
+  rcases hp : x.evm.stack.pop with e | ⟨w, st⟩
+  · xsimp
+  rcases hc : GasMeter.charge x.evm.gas (sourceGas x.evm (toAddressMasked w)) with e | g1 <;>
+    simp [sourceGas] at hc
+  · xsimp
+  by_cases hv : validSource x.evm.state (toAddressMasked w) = true
+  · rcases hc2 : GasMeter.charge g1 WARM_ACCESS with e | g2
+    · xsimp
+    by_cases hn : (x.evm.state.getAccount (toAddressMasked w)).codeHash
+        = priorCodeHash x x.evm.message.currentTarget
+    · rcases hs : st.push 1#256 with e | st' <;> xsimp
+    · rcases hc3 : GasMeter.charge g2 ACCOUNT_WRITE with e | g3
+      · xsimp
+      rcases hs : st.push 1#256 with e | st' <;> xsimp
+  · rcases hs : st.push 0#256 with e | st' <;> xsimp
+macro "hsimp" h:ident : tactic => `(tactic| (simp [bind, Except.bind, pure, Except.pure, liftE,
+  chargeGas, sourceGas, throw, throwThe, MonadExceptOf.throw, *] at $h:ident))
+
+theorem setCodeFromStep_record [GasMeter Meter] (isSystem : Address → Bool)
+    (x y : XFrame fork Meter) (h : setCodeFromStep isSystem x = .ok y) :
+    (∀ a, y.evm.state.getAccount a = x.evm.state.getAccount a) ∧
+    (∀ w, x.evm.stack.pop.toOption.map Prod.fst = some w →
+      let source := toAddressMasked w
+      (validSource x.evm.state source = true →
+        y.pending = x.pending.insert x.evm.message.currentTarget
+          (x.evm.state.getAccount source).codeHash ∧
+        y.evm.stack.pop.toOption.map Prod.fst = some 1) ∧
+      (validSource x.evm.state source = false →
+        y.pending = x.pending ∧ y.evm.stack.pop.toOption.map Prod.fst = some 0)) := by
+  unfold setCodeFromStep at h
+  by_cases h1 : x.evm.message.isStatic = true
+  · hsimp h
+  by_cases h2 : isSystem x.evm.message.currentTarget = true
+  · hsimp h
+  by_cases h3 : executesOwnCode x = true
+  swap
+  · hsimp h
+  rcases hp : x.evm.stack.pop with e | ⟨w, st⟩
+  · hsimp h
+  rcases hc : GasMeter.charge x.evm.gas (sourceGas x.evm (toAddressMasked w)) with e | g1 <;>
+    simp [sourceGas] at hc
+  · hsimp h
+  by_cases hv : validSource x.evm.state (toAddressMasked w) = true
+  · rcases hc2 : GasMeter.charge g1 WARM_ACCESS with e | g2
+    · hsimp h
+    by_cases hn : (x.evm.state.getAccount (toAddressMasked w)).codeHash
+        = priorCodeHash x x.evm.message.currentTarget
+    · rcases hs : st.push 1#256 with e | st'
+      · hsimp h
+      hsimp h
+      subst h
+      refine ⟨fun a => rfl, fun w' hw => ?_⟩
+      simp [Except.toOption] at hw; subst hw
+      simp [hv, hn, push_pop hs, Except.toOption]
+    · rcases hc3 : GasMeter.charge g2 ACCOUNT_WRITE with e | g3
+      · hsimp h
+      rcases hs : st.push 1#256 with e | st'
+      · hsimp h
+      hsimp h
+      subst h
+      refine ⟨fun a => rfl, fun w' hw => ?_⟩
+      simp [Except.toOption] at hw; subst hw
+      simp [hv, push_pop hs, Except.toOption]
+  · rcases hs : st.push 0#256 with e | st'
+    · hsimp h
+    hsimp h
+    subst h
+    refine ⟨fun a => rfl, fun w' hw => ?_⟩
+    simp [Except.toOption] at hw; subst hw
+    simp [hv, push_pop hs, Except.toOption]
+theorem delegatedAddress_delegationIndicator (d : Address) :
+    delegatedAddress (delegationIndicator d) = some d := by
+  have hsz : (delegationIndicator d).size = 23 := by
+    simp [delegationIndicator, DELEGATION_MARKER, ByteArray.size]
+  have hv : isValidDelegation (delegationIndicator d) = true := by
+    simp only [isValidDelegation, hsz, DELEGATION_SIZE, decide_true, Bool.true_and,
+      decide_eq_true_eq]
+    unfold delegationIndicator
+    apply ByteArray.ext
+    simp [DELEGATION_MARKER, ByteArray.extract, ByteArray.copySlice]
+  unfold delegatedAddress
+  rw [dif_pos hv]
+  simp only [Option.some.injEq]
+  apply Vector.ext
+  intro i hi
+  simp only [Vector.getElem_ofFn]
+  unfold delegationIndicator
+  simp [DELEGATION_MARKER, ByteArray.getElem_eq_getElem_data]
+
+theorem ins2_fst {n : Nat} {β : Type} (k1 k2 : Vector UInt8 n) (v1 v2 : β) (h : k1 ≠ k2) :
+    (((∅ : Std.ExtTreeMap (Vector UInt8 n) β).insert k1 v1).insert k2 v2)[k1]? = some v1 := by
+  rw [Std.ExtTreeMap.getElem?_insert, if_neg (by rw [Std.compare_eq_iff_eq]; exact Ne.symm h),
+    Std.ExtTreeMap.getElem?_insert_self]
+
+theorem ins2_snd {n : Nat} {β : Type} (k1 k2 : Vector UInt8 n) (v1 v2 : β) :
+    (((∅ : Std.ExtTreeMap (Vector UInt8 n) β).insert k1 v1).insert k2 v2)[k2]? = some v2 :=
+  Std.ExtTreeMap.getElem?_insert_self
+
+theorem ins2_none {n : Nat} {β : Type} (k1 k2 k : Vector UInt8 n) (v1 v2 : β) (h1 : k1 ≠ k)
+    (h2 : k2 ≠ k) : (((∅ : Std.ExtTreeMap (Vector UInt8 n) β).insert k1 v1).insert k2 v2)[k]? = none := by
+  rw [Std.ExtTreeMap.getElem?_insert, if_neg (by rw [Std.compare_eq_iff_eq]; exact h2),
+    Std.ExtTreeMap.getElem?_insert, if_neg (by rw [Std.compare_eq_iff_eq]; exact h1)]
+  simp
+
+theorem decide_self {α : Type} (a : α) (inst : Decidable (a = a)) : @decide (a = a) inst = true :=
+  decide_eq_true rfl
+
+section witness
+variable (a s d : Address) (Ha Hs : Hash32)
+
+/-- The state of the witness frame. -/
+def witnessState : TransactionState :=
+  { parent := ⟨⟨∅, ∅, ∅⟩, ∅, ∅, ∅, ∅⟩,
+    accountWrites := ((∅ : Std.ExtTreeMap Address (Option Account)).insert a
+      (some ⟨0, 0, Ha⟩)).insert s (some ⟨0, 0, Hs⟩),
+    storageWrites := ∅,
+    codeWrites := ((∅ : Std.ExtTreeMap Hash32 ByteArray).insert Ha (delegationIndicator d)).insert
+      Hs .empty,
+    createdAccounts := ∅, storageClears := ∅, transientStorage := ∅, accountReads := ∅,
+    storageReads := ∅ }
+
+variable {a s d Ha Hs}
+variable (has : a ≠ s) (had : a ≠ d) (hsd : s ≠ d) (hHa : Ha ≠ EMPTY_CODE_HASH)
+  (hHs : Hs ≠ EMPTY_CODE_HASH) (hne : Ha ≠ Hs)
+include has
+theorem witnessState_a : (witnessState a s d Ha Hs).getAccount a = ⟨0, 0, Ha⟩ := by
+  simp only [witnessState, TransactionState.getAccount, TransactionState.getAccountOptional,
+    ins2_fst _ _ _ _ has]; rfl
+omit has
+theorem witnessState_s : (witnessState a s d Ha Hs).getAccountOptional s = some ⟨0, 0, Hs⟩ := by
+  simp only [witnessState, TransactionState.getAccountOptional, ins2_snd]
+include had hsd
+theorem witnessState_d : (witnessState a s d Ha Hs).getAccount d = EMPTY_ACCOUNT := by
+  simp only [witnessState, TransactionState.getAccount, TransactionState.getAccountOptional,
+    ins2_none _ _ _ _ _ had hsd]
+  simp [State.getAccountOptional]
+omit had hsd
+include hHa hne
+theorem witnessState_codeA :
+    (witnessState a s d Ha Hs).getCode Ha = .ok (delegationIndicator d) := by
+  simp only [witnessState, TransactionState.getCode, if_neg hHa, ins2_fst _ _ _ _ hne]
+omit hHa hne
+include hHs
+theorem witnessState_codeS : (witnessState a s d Ha Hs).getCode Hs = .ok .empty := by
+  simp only [witnessState, TransactionState.getCode, if_neg hHs, ins2_snd]
+/-- The witness frame of conjunct 2′: account `a` holds an EIP-7702 indicator to `d` under the
+code hash `Ha`; the DELEGATECALL-shaped frame (code loaded from `d`, no value, not CALLCODE) runs
+the empty code, whose hash is the code hash of `d` (no account, so `EMPTY_CODE_HASH`) — no Keccak
+evaluation is needed; the source `s` holds regular code under `Hs`. -/
+def witnessFrame (fork : Fork) (a s d : Address) (Ha Hs : Hash32) (w : U256) : XFrame fork Nat :=
+  let blockEnv : BlockEnvironment fork :=
+    { chainId := 0, coinbase := a, number := 0, gasLimit := 0, timestamp := 0, difficulty := 0,
+      blockHashes := [], baseFeePerGas := fun _ => 0, prevRandao := fun _ => Vector.replicate 32 0,
+      excessBlobGas := fun _ => 0, parentBeaconBlockRoot := fun _ => Ha, slotNumber := fun _ => 0 }
+  let txEnv : TransactionEnvironment fork :=
+    { origin := a, gasPrice := 0, blobVersionedHashes := fun _ => [] }
+  let message : Message fork :=
+    { blockEnv := blockEnv, txEnv := txEnv, caller := a, target := some a, currentTarget := a,
+      gas := 100000, value := 0, data := .empty, codeAddress := some d, code := .empty,
+      depth := 1, shouldTransferValue := false, isStatic := false, disablePrecompiles := false,
+      isCallCode := false }
+  let stack : Stack := ⟨[w], by simp [STACK_LIMIT]⟩
+  { evm :=
+      { pc := 0, stack := stack, memory := ByteArray.empty, code := ByteArray.empty,
+        validJumpDestinations := #[], gas := 100000, running := true, message := message,
+        output := ByteArray.empty, returnData := ByteArray.empty,
+        state := witnessState a s d Ha Hs, substate := Substate.empty, error := none },
+    pending := ∅ }
+
+include has had hsd hHa hne
+omit hHs in
+theorem witnessFrame_executesOwnCode (fork : Fork) (w : U256) :
+    executesOwnCode (witnessFrame fork a s d Ha Hs w) = true := by
+  simp only [executesOwnCode, witnessFrame, witnessState_a has, if_neg hHa,
+    witnessState_codeA hHa hne, delegatedAddress_delegationIndicator, witnessState_d had hsd]
+  simp only [loadedCodeHash, EMPTY_ACCOUNT, EMPTY_CODE_HASH]
+  exact decide_self _ _
+omit has had hsd hHa hne
+
+include hHs
+theorem witnessState_validSource : validSource (witnessState a s d Ha Hs) s = true := by
+  simp only [validSource, witnessState_s, witnessState_codeS hHs]
+  simp [hHs, isRegularCode, witnessState]
+
+include has had hsd hHa hne
+set_option maxRecDepth 100000 in
+theorem witnessFrame_step (fork : Fork) (isSystem : Address → Bool) (w : U256)
+    (hsys : isSystem a = false) (hw : toAddressMasked w = s) :
+    ∃ y, setCodeFromStep isSystem (witnessFrame fork a s d Ha Hs w) = .ok y ∧
+      y.pending[a]? = some Hs := by
+  unfold setCodeFromStep
+  rw [witnessFrame_executesOwnCode (has := has) (had := had) (hsd := hsd) (hHa := hHa) (hne := hne)]
+  have hv : validSource (witnessState a s d Ha Hs) s = true := witnessState_validSource hHs
+  simp [witnessFrame, hsys, liftE, bind, Except.bind, pure, Except.pure, Stack.pop, chargeGas,
+    GasMeter.charge, sourceGas, hw, hv, Stack.push, STACK_LIMIT, WARM_ACCESS, COLD_ACCOUNT_ACCESS,
+    ACCOUNT_WRITE, Substate.empty]
+  split <;> exact ⟨_, rfl, by
+    simp only [TransactionState.getAccount, witnessState_s]; exact Std.ExtTreeMap.getElem?_insert_self⟩
+omit has had hsd hHa hne hHs
+end witness
+/-- Three distinct masked addresses: for any `a`, two of them differ from `a`. -/
+theorem address_choice (a : Address) : ∃ w s d, toAddressMasked w = s ∧ a ≠ s ∧ a ≠ d ∧ s ≠ d := by
+  have h01 : toAddressMasked 0 ≠ toAddressMasked 1 := by decide
+  have h02 : toAddressMasked 0 ≠ toAddressMasked 2 := by decide
+  have h12 : toAddressMasked 1 ≠ toAddressMasked 2 := by decide
+  by_cases ha0 : a = toAddressMasked 0
+  · subst ha0; exact ⟨1, _, _, rfl, h01, h02, h12⟩
+  by_cases ha1 : a = toAddressMasked 1
+  · subst ha1; exact ⟨0, _, _, rfl, Ne.symm h01, h12, h02⟩
+  · exact ⟨0, _, toAddressMasked 1, rfl, ha0, ha1, h01⟩
+
+/-- Two distinct code hashes other than `EMPTY_CODE_HASH`, without computing it. -/
+theorem hash_choice : ∃ Ha Hs : Hash32, Ha ≠ EMPTY_CODE_HASH ∧ Hs ≠ EMPTY_CODE_HASH ∧ Ha ≠ Hs := by
+  have h01 : (Vector.replicate 32 0 : Hash32) ≠ Vector.replicate 32 1 := by decide
+  have h02 : (Vector.replicate 32 0 : Hash32) ≠ Vector.replicate 32 2 := by decide
+  have h12 : (Vector.replicate 32 1 : Hash32) ≠ Vector.replicate 32 2 := by decide
+  by_cases e0 : EMPTY_CODE_HASH = Vector.replicate 32 0
+  · rw [e0]; exact ⟨_, _, Ne.symm h01, Ne.symm h02, h12⟩
+  by_cases e1 : EMPTY_CODE_HASH = Vector.replicate 32 1
+  · rw [e1]; exact ⟨_, _, h01, Ne.symm h12, h02⟩
+  · exact ⟨_, _, Ne.symm e0, Ne.symm e1, h01⟩
+
+/-- Conjunct 2′: the same-hash allowance of EIP-8298 L61 is inhabited. -/
+theorem delegatecall_sameHash_witness (fork : Fork) (isSystem : Address → Bool) (a : Address)
+    (hsys : isSystem a = false) :
+    ∃ x y : XFrame fork Nat,
+      x.evm.message.currentTarget = a ∧ x.evm.message.target = some a ∧
+      x.evm.message.isCallCode = false ∧ x.evm.message.shouldTransferValue = false ∧
+      x.evm.message.codeAddress ≠ some a ∧
+      setCodeFromStep isSystem x = .ok y ∧ y.pending[a]? ≠ x.pending[a]? := by
+  obtain ⟨w, s, d, hw, has, had, hsd⟩ := address_choice a
+  obtain ⟨Ha, Hs, hHa, hHs, hne⟩ := hash_choice
+  obtain ⟨y, hy, hpy⟩ := witnessFrame_step has had hsd hHa hHs hne fork isSystem w hsys hw
+  refine ⟨witnessFrame fork a s d Ha Hs w, y, rfl, rfl, rfl, rfl, ?_, hy, ?_⟩
+  · simp only [witnessFrame, ne_eq, Option.some.injEq]; exact Ne.symm had
+  · rw [hpy]; simp [witnessFrame]
+
+/-- **`EipAccountSpecs.setCodeFrom_frame_invariants`**: the extended EthLib machine follows the
+EIP-8298 rules at every frame boundary (conjuncts 1–6 and 2′ of
+`setCodeFrom_frame_invariants_statement`). -/
+theorem setCodeFrom_frame_invariants : setCodeFrom_frame_invariants_statement := by
+  refine ⟨fun fork Meter _ isSystem => ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩,
+    delegatecall_sameHash_witness⟩
+  · exact fun x h => setCodeFromStep_static isSystem x h
+  · exact fun x hs h => setCodeFromStep_system isSystem x hs h
+  · exact fun x hs hsys h => setCodeFromStep_notOwnCode isSystem x hs hsys h
+  · exact fun x c ca ic st => setCodeFromStep_withCallKind isSystem x c ca ic st
+  · exact fun x y h => setCodeFromStep_record isSystem x y h
+  · exact pendingAfterChild_error
+  · exact pendingAfterChild_ok
+  · exact fun tx tx' p p' h => commitPending_spec tx tx' p p' h
+  · exact fun ir tx p c o h hp ho => finishCreation_adoptedAndReturned ir tx p c o h hp ho
+  · exact fun ir tx tx' p p' c h hp hf => finishCreation_empty ir tx tx' p p' c h hp hf
 end EipAccountSpecs
 
 #print axioms EipAccountSpecs.setCodeFrom_frame_invariants_statement
@@ -417,7 +703,20 @@ end EipAccountSpecs
 #print axioms EipAccountSpecs.setCodeFromStep_system
 #print axioms EipAccountSpecs.setCodeFromStep_notOwnCode
 #print axioms EipAccountSpecs.pendingAfterChild_error
+#print axioms EipAccountSpecs.pendingAfterChild_ok
 #print axioms EipAccountSpecs.finishCreation_adoptedAndReturned
 #print axioms EipAccountSpecs.writeCodeHash_spec
+#print axioms EipAccountSpecs.foldWrite_spec
 #print axioms EipAccountSpecs.commitPending_spec
 #print axioms EipAccountSpecs.finishCreation_empty
+#print axioms EipAccountSpecs.push_pop
+#print axioms EipAccountSpecs.setCodeFromStep_withCallKind
+#print axioms EipAccountSpecs.setCodeFromStep_record
+#print axioms EipAccountSpecs.delegatedAddress_delegationIndicator
+#print axioms EipAccountSpecs.witnessFrame_executesOwnCode
+#print axioms EipAccountSpecs.witnessState_validSource
+#print axioms EipAccountSpecs.witnessFrame_step
+#print axioms EipAccountSpecs.address_choice
+#print axioms EipAccountSpecs.hash_choice
+#print axioms EipAccountSpecs.delegatecall_sameHash_witness
+#print axioms EipAccountSpecs.setCodeFrom_frame_invariants

@@ -1,6 +1,6 @@
 {
   "item": "AS",
-  "round": 2,
+  "round": 3,
   "status": "partial",
   "node": "EIPAA.SetCodeFromSemantics",
   "boardStatement": {
@@ -42,7 +42,7 @@
   "dropCheck": "Not credited (node pending on main). No PR created after 2026-12-05T14:18Z in pq-evm-blueprints (75 PRs) or verified-ethereum (77 PRs) mentions SETCODEFROM/8298/EIPAA; newest on the node is E#34 (12:31Z, 0 points). Not dropped.",
   "theorem": {
     "name": "EipAccountSpecs.setCodeFrom_frame_invariants",
-    "statement": "EipAccountSpecs.setCodeFrom_frame_invariants_statement : Prop (lean/AS/SetCodeFromSemantics.lean) \u2014 conjunction: (1) static / system-contract / not-own-code frames halt; (2) the step commutes with changing only the call-kind fields of the message; (3) a valid source sets pending[current] := source.codeHash, pushes 1, leaves every account unchanged, an invalid source pushes 0 and leaves pending unchanged; (4) a reverting/halting child leaves the parent the pending map at child entry, a successful child passes its own; (5) top-level commit writes every pending hash as codeHash and clears; (6) creation with pending hash and non-empty return halts exceptionally, with empty return writes the hash; (2') for every non-system account a DELEGATECALL-shaped frame (EthLib Nat meter) records a new pending hash.",
+    "statement": "EipAccountSpecs.setCodeFrom_frame_invariants_statement : Prop (lean/AS/SetCodeFromSemantics.lean) — conjunction: (1) static / system-contract / not-own-code frames halt; (2) the step commutes with changing only the call-kind fields of the message; (3) a valid source sets pending[current] := source.codeHash, pushes 1, leaves every account unchanged, an invalid source pushes 0 and leaves pending unchanged; (4) a reverting/halting child leaves the parent the pending map at child entry, a successful child passes its own; (5) top-level commit writes every pending hash as codeHash and clears; (6) creation with pending hash and non-empty return halts exceptionally, with empty return writes the hash; (2') for every non-system account a DELEGATECALL-shaped frame (EthLib Nat meter) records a new pending hash.",
     "provedInRound1": [
       "setCodeFromStep_static",
       "setCodeFromStep_system",
@@ -51,7 +51,7 @@
       "pendingAfterChild_ok",
       "finishCreation_adoptedAndReturned"
     ],
-    "theoremPresent": false,
+    "theoremPresent": true,
     "provedInRound2": [
       "writeCodeHash_spec",
       "commitPending_spec (conjunct 5)",
@@ -60,19 +60,25 @@
       "getAccount_recordAccountRead",
       "getAccount_destroyAccount",
       "foldWrite_spec"
+    ],
+    "provedInRound3": [
+      "setCodeFromStep_withCallKind (conjunct 2)",
+      "setCodeFromStep_record (conjunct 3)",
+      "delegatecall_sameHash_witness (conjunct 2')",
+      "setCodeFrom_frame_invariants (assembled)"
     ]
   },
   "file": "lean/AS/SetCodeFromSemantics.lean",
-  "fileBytes": 20927,
-  "fileSha256": "d4977c915d41c1895299c7f9503cf435b1ba4629d033bd1ca8f9aa844cc548f2",
+  "fileBytes": 36494,
+  "fileSha256": "c09767916b681ee5154ec1dcbff0e678a0623e3ac6ab9c261bc5cbaf25d641c0",
   "pins": {
     "lean": "leanprover/lean4:v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
     "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
     "EthLib": "212d502f4cdecf59985e427a7c31e5a623be5416",
     "eip8298": "ethereum/EIPs 06f4e92ed06a8a123e39df4e437119583b621e86"
   },
-  "buildCommand": "cd lean/AS && lake exe cache get && lake build EthLib.Execution.Evm && lake env lean --trust=0 SetCodeFromSemantics.lean",
-  "buildOutput": "'EipAccountSpecs.setCodeFrom_frame_invariants_statement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.setCodeFromStep_static' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.setCodeFromStep_system' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.setCodeFromStep_notOwnCode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.pendingAfterChild_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.finishCreation_adoptedAndReturned' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "buildCommand": "bash lean/AS/checks/replay.sh (runs lake build EthLib.Execution.Evm, lake env lean --trust=0 SetCodeFromSemantics.lean, lake env lean --trust=0 checks/Fixtures.lean)",
+  "buildOutput": "'EipAccountSpecs.setCodeFrom_frame_invariants_statement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.setCodeFromStep_static' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.setCodeFromStep_system' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.setCodeFromStep_notOwnCode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.pendingAfterChild_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.pendingAfterChild_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.finishCreation_adoptedAndReturned' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.writeCodeHash_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.foldWrite_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.commitPending_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.finishCreation_empty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.push_pop' does not depend on any axioms\n'EipAccountSpecs.setCodeFromStep_withCallKind' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.setCodeFromStep_record' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.delegatedAddress_delegationIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.witnessFrame_executesOwnCode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.witnessState_validSource' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.witnessFrame_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.address_choice' depends on axioms: [propext, Quot.sound]\n'EipAccountSpecs.hash_choice' depends on axioms: [propext, Quot.sound]\n'EipAccountSpecs.delegatecall_sameHash_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.setCodeFrom_frame_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EipAccountSpecs.setCodeFrom_frame_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ASFixtures.nesting' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ASFixtures.equalHash' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ASFixtures.invalidSource' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ASFixtures.mismatchedHash' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ASFixtures.delegatecallSameHash' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ASFixtures.createReturn' depends on axioms: [propext, Classical.choice, Quot.sound]",
   "exitCode": 0,
   "axioms": "[propext, Classical.choice, Quot.sound] for every declaration printed",
   "beats": "Nothing yet: the selected theorem is not proved in round 1. Against E#34 and V#31 (0 points, outcomes as Boolean premises), every outcome here is computed by a defined function over EthLib's TransactionState/Evm; against V#22 (abstract hash labels, legality stipulated), the guard is EthLib's concrete delegatedAddress and keccak256 of the loaded code. Against E#23 (credited note), this states its invariant as a Lean Prop and settles the DELEGATECALL/CALLCODE wording with a non-vacuity conjunct.",
@@ -85,10 +91,6 @@
     "Round 2: split at a match on Except.mapError needed split on the inner heq, not on hf."
   ],
   "openGaps": [
-    {
-      "gap": "theorem setCodeFrom_frame_invariants still absent; conjuncts 2 (call-kind commutation), 2' (DELEGATECALL same-hash witness), 3 (recording) unproved",
-      "error": "none: not admitted; conjunct 3 attempt reached a sorry-free case split but the per-branch closing was not finished in time"
-    },
     {
       "gap": "EthLib interpreter does not dispatch 0xA7 nor thread Pending through Call/Create; boundaries are the extension functions pendingAfterChild/commitPending/finishCreation",
       "error": "design gap, explicit"
@@ -120,5 +122,7 @@
     "withMathlib": "lake env lean --trust=0 SetCodeFromSemantics.lean: exit 124 after 580 s timeout loading import Mathlib (machine limit, not an error); not built with the full pinned import",
     "ethlibOnly": "lean --trust=0 on the same file minus `import Mathlib`, LEAN_PATH = lake package libs: exit 0, every printed axiom set [propext, Classical.choice, Quot.sound]"
   },
-  "boardReRead": "Not re-read in round 2 (time); round-1 read 2026-12-05T18:34Z stands, see NOTES.md."
+  "boardReRead": "Not re-read in round 2 (time); round-1 read 2026-12-05T18:34Z stands, see NOTES.md.",
+  "statusNote": "theorem EipAccountSpecs.setCodeFrom_frame_invariants is proved (kernel-checked, no sorry/native_decide/bv_decide, axioms within propext/Classical.choice/Quot.sound) for the lean/AS formalisation of the node; reported 'partial' against the board because EthLib's interpreter does not dispatch 0xA7 nor thread Pending through Call/Create, so frame boundaries are stated on the extension functions pendingAfterChild/commitPending/finishCreation, and the AF frame relation is not connected. No submission files written: not an exact proof of the board proposition, and the wrapped source (36494 bytes) exceeds the 30000-byte v2 source cap.",
+  "submission": "withheld: not exact board proposition; source over 30000-byte cap"
 }

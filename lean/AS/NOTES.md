@@ -121,3 +121,18 @@ including foreign code under DELEGATECALL/CALLCODE".
   computed by a defined function (`setCodeFromStep`, `pendingAfterChild`, `commitPending`,
   `finishCreation`); no hypothesis states an outcome.
 * A blanket DELEGATECALL/CALLCODE ban would contradict EIP L61 (settled above).
+
+## Round 3 (wave-4, work-as)
+
+* `EipAccountSpecs.setCodeFrom_frame_invariants` is now present and kernel-checked:
+  conjunct 2 (`setCodeFromStep_withCallKind`), 3 (`setCodeFromStep_record`) and 2′
+  (`delegatecall_sameHash_witness`, permitted by
+  [EIP-8298 @06f4e92e](https://github.com/ethereum/EIPs/blob/06f4e92ed06a8a123e39df4e437119583b621e86/EIPS/eip-8298.md))
+  closed; fixtures nesting, equal hash, invalid source, mismatched hash, DELEGATECALL same hash and
+  CREATE return in `checks/Fixtures.lean`.
+* Check: `bash lean/AS/checks/replay.sh` exit 0; every `#print axioms` ⊆ {propext, Classical.choice, Quot.sound}.
+  Source sha256 `c09767916b681ee5154ec1dcbff0e678a0623e3ac6ab9c261bc5cbaf25d641c0`, 36494 bytes.
+* Board status: **partial** — the proof is of this file's statement, over the extension functions,
+  not of EthLib's interpreter recursion; AF's frame relation not connected. No
+  `research/submissions/AS.json` / `dsi-as.json`: not an exact proof of the board proposition and the
+  source exceeds the 30000-byte v2 cap.
