@@ -1,6 +1,6 @@
 {
   "item": "AS",
-  "round": 1,
+  "round": 2,
   "status": "partial",
   "node": "EIPAA.SetCodeFromSemantics",
   "boardStatement": {
@@ -18,21 +18,53 @@
     "pq-evm-blueprints research": "fa542b52739e11ed7ca7afd17a6a78913b5da948"
   },
   "bestNow": [
-    {"pr": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/23", "head": "5c4ea2b46d2f97e6e8cd3f882521be708b33093f", "verdict": "merged to research 2026-12-05T08:17:56Z, credited 300 research points; a research note (pending hash commits or rolls back with the frame; guard tests own-code hash), no Lean proof of the node"},
-    {"pr": "https://github.com/MuncleUscles/verified-ethereum/pull/22", "head": "73d80d0bf1b4f8d9346156eaf2b5a36fdef13143", "verdict": "open; claim verified, awaiting Studio submission (2026-12-05T13:36Z); no verdict"},
-    {"pr": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/34", "head": "c80ee4d2b5011eb9ea2732d5460cfba4e47de37d", "verdict": "kernel check passed; not accepted, 0 points (2026-12-05T12:41Z); PR still open"},
-    {"pr": "https://github.com/MuncleUscles/verified-ethereum/pull/31", "head": "85ee93add6069adef809ab5dd231fd38dbf5444c", "verdict": "kernel check passed; not accepted, 0 points (2026-12-05T05:57Z)"}
+    {
+      "pr": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/23",
+      "head": "5c4ea2b46d2f97e6e8cd3f882521be708b33093f",
+      "verdict": "merged to research 2026-12-05T08:17:56Z, credited 300 research points; a research note (pending hash commits or rolls back with the frame; guard tests own-code hash), no Lean proof of the node"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/verified-ethereum/pull/22",
+      "head": "73d80d0bf1b4f8d9346156eaf2b5a36fdef13143",
+      "verdict": "open; claim verified, awaiting Studio submission (2026-12-05T13:36Z); no verdict"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/34",
+      "head": "c80ee4d2b5011eb9ea2732d5460cfba4e47de37d",
+      "verdict": "kernel check passed; not accepted, 0 points (2026-12-05T12:41Z); PR still open"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/verified-ethereum/pull/31",
+      "head": "85ee93add6069adef809ab5dd231fd38dbf5444c",
+      "verdict": "kernel check passed; not accepted, 0 points (2026-12-05T05:57Z)"
+    }
   ],
   "dropCheck": "Not credited (node pending on main). No PR created after 2026-12-05T14:18Z in pq-evm-blueprints (75 PRs) or verified-ethereum (77 PRs) mentions SETCODEFROM/8298/EIPAA; newest on the node is E#34 (12:31Z, 0 points). Not dropped.",
   "theorem": {
     "name": "EipAccountSpecs.setCodeFrom_frame_invariants",
-    "statement": "EipAccountSpecs.setCodeFrom_frame_invariants_statement : Prop (lean/AS/SetCodeFromSemantics.lean) — conjunction: (1) static / system-contract / not-own-code frames halt; (2) the step commutes with changing only the call-kind fields of the message; (3) a valid source sets pending[current] := source.codeHash, pushes 1, leaves every account unchanged, an invalid source pushes 0 and leaves pending unchanged; (4) a reverting/halting child leaves the parent the pending map at child entry, a successful child passes its own; (5) top-level commit writes every pending hash as codeHash and clears; (6) creation with pending hash and non-empty return halts exceptionally, with empty return writes the hash; (2') for every non-system account a DELEGATECALL-shaped frame (EthLib Nat meter) records a new pending hash.",
-    "provedInRound1": ["setCodeFromStep_static", "setCodeFromStep_system", "setCodeFromStep_notOwnCode", "pendingAfterChild_error", "pendingAfterChild_ok", "finishCreation_adoptedAndReturned"],
-    "theoremPresent": false
+    "statement": "EipAccountSpecs.setCodeFrom_frame_invariants_statement : Prop (lean/AS/SetCodeFromSemantics.lean) \u2014 conjunction: (1) static / system-contract / not-own-code frames halt; (2) the step commutes with changing only the call-kind fields of the message; (3) a valid source sets pending[current] := source.codeHash, pushes 1, leaves every account unchanged, an invalid source pushes 0 and leaves pending unchanged; (4) a reverting/halting child leaves the parent the pending map at child entry, a successful child passes its own; (5) top-level commit writes every pending hash as codeHash and clears; (6) creation with pending hash and non-empty return halts exceptionally, with empty return writes the hash; (2') for every non-system account a DELEGATECALL-shaped frame (EthLib Nat meter) records a new pending hash.",
+    "provedInRound1": [
+      "setCodeFromStep_static",
+      "setCodeFromStep_system",
+      "setCodeFromStep_notOwnCode",
+      "pendingAfterChild_error",
+      "pendingAfterChild_ok",
+      "finishCreation_adoptedAndReturned"
+    ],
+    "theoremPresent": false,
+    "provedInRound2": [
+      "writeCodeHash_spec",
+      "commitPending_spec (conjunct 5)",
+      "finishCreation_empty (conjunct 6b)",
+      "getAccount_setAccount",
+      "getAccount_recordAccountRead",
+      "getAccount_destroyAccount",
+      "foldWrite_spec"
+    ]
   },
   "file": "lean/AS/SetCodeFromSemantics.lean",
-  "fileBytes": 16086,
-  "fileSha256": "3b4f2c4bc0c1dc18039cd6866a883d504d127876fa663307137402812818a664",
+  "fileBytes": 20927,
+  "fileSha256": "d4977c915d41c1895299c7f9503cf435b1ba4629d033bd1ca8f9aa844cc548f2",
   "pins": {
     "lean": "leanprover/lean4:v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
     "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
@@ -48,14 +80,27 @@
     "First compile: `Cryptography.Hash.Keccak.keccak256` unresolved after `open EthLib ...` (error lean.unknownIdentifier at SetCodeFromSemantics.lean:84:2); fixed by the fully qualified EthLib.Cryptography.Hash.Keccak.keccak256.",
     "A non-vacuity witness over an arbitrary [GasMeter Meter] is unprovable (charge may always fail); the witness conjunct is stated for EthLib's GasMeter Nat instance instead.",
     "Witnesses that need keccak256 C != EMPTY_CODE_HASH would force kernel evaluation of Keccak (native_decide is banned); the round-2 hint uses a delegated account and a by_cases choice of hashes instead.",
-    "A blanket DELEGATECALL/CALLCODE ban (blueprint wording) contradicts EIP-8298 06f4e92e L61; not adopted."
+    "A blanket DELEGATECALL/CALLCODE ban (blueprint wording) contradicts EIP-8298 06f4e92e L61; not adopted.",
+    "Round 2: `import Mathlib` load exceeded 300-580 s on this machine (sys-time bound); developed against EthLib-only imports.",
+    "Round 2: split at a match on Except.mapError needed split on the inner heq, not on hf."
   ],
   "openGaps": [
-    {"gap": "theorem EipAccountSpecs.setCodeFrom_frame_invariants : setCodeFrom_frame_invariants_statement is not yet in the file (round 2, after AF)", "error": "none: the file compiles; the declaration is absent, not admitted"},
-    {"gap": "conjuncts 2, 2', 3, 5, 6b unproved", "error": "none (not attempted in round 1)"},
-    {"gap": "EthLib's interpreter does not dispatch 0xA7 nor carry Pending through Call/Create; frame-boundary conjuncts are stated on the extension's pendingAfterChild/commitPending/finishCreation, not on EthLib's processMessage", "error": "none (design gap)"},
-    {"gap": "Deps/: no credited Lean bundle used (E#23 is a note), so none copied", "error": "none"},
-    {"gap": "AF (EIP-8141 frame introspection) dependency not yet available; per-frame commit for frame transactions is stated only through commitPending", "error": "none"}
+    {
+      "gap": "theorem setCodeFrom_frame_invariants still absent; conjuncts 2 (call-kind commutation), 2' (DELEGATECALL same-hash witness), 3 (recording) unproved",
+      "error": "none: not admitted; conjunct 3 attempt reached a sorry-free case split but the per-branch closing was not finished in time"
+    },
+    {
+      "gap": "EthLib interpreter does not dispatch 0xA7 nor thread Pending through Call/Create; boundaries are the extension functions pendingAfterChild/commitPending/finishCreation",
+      "error": "design gap, explicit"
+    },
+    {
+      "gap": "AF boundary relation (EIP-8141 per-frame commit) not connected; lean/AF at 66995c7 read only, open gap, not a premise",
+      "error": "none"
+    },
+    {
+      "gap": "full Mathlib-import build timed out on this machine; verifier rebuild needed",
+      "error": "exit 124"
+    }
   ],
   "sources": [
     "https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md",
@@ -70,5 +115,10 @@
     "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Evm/Delegation.lean#L26-L51",
     "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/Evm/Machine/Frame.lean#L249-L349",
     "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Execution/State/Tracker.lean#L115-L187"
-  ]
+  ],
+  "round2Build": {
+    "withMathlib": "lake env lean --trust=0 SetCodeFromSemantics.lean: exit 124 after 580 s timeout loading import Mathlib (machine limit, not an error); not built with the full pinned import",
+    "ethlibOnly": "lean --trust=0 on the same file minus `import Mathlib`, LEAN_PATH = lake package libs: exit 0, every printed axiom set [propext, Classical.choice, Quot.sound]"
+  },
+  "boardReRead": "Not re-read in round 2 (time); round-1 read 2026-12-05T18:34Z stands, see NOTES.md."
 }

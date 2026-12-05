@@ -26,3 +26,25 @@ exit: 1 (1 = no match)
 $ wc -c SetCodeFromSemantics.lean; sha256sum SetCodeFromSemantics.lean
 16086 SetCodeFromSemantics.lean
 3b4f2c4bc0c1dc18039cd6866a883d504d127876fa663307137402812818a664  SetCodeFromSemantics.lean
+
+# ---- Round 2 (2026-12-05T21:2xZ–21:55Z), scratch copy test/scratch/build of lean/AS, elan installed in test/scratch/elan
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lake exe cache get        -> Decompressed 9117 file(s), exit 0
+$ lake build EthLib.Execution.Evm   -> Build completed successfully (321 jobs).
+$ timeout 580 lake env lean --trust=0 SetCodeFromSemantics.lean   (cwd test/scratch/build, file with `import Mathlib`)
+real 9m40s  exit=124 (timeout while loading the Mathlib import; no diagnostics printed). NOT a completed pinned build.
+  (a bare `import Mathlib` + #check file also exceeded 300 s on this machine; sys time dominated = slow disk)
+$ LEAN_PATH=<package lib dirs> lean --trust=0 noMathlib.lean   (same file minus line 1 `import Mathlib`)
+'EipAccountSpecs.setCodeFrom_frame_invariants_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.setCodeFromStep_notOwnCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.pendingAfterChild_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.finishCreation_adoptedAndReturned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.writeCodeHash_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.commitPending_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.finishCreation_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 (only deprecation warnings for if_pos/if_neg)
+$ grep -nE 'sorry|admit|native_decide|bv_decide|^axiom' SetCodeFromSemantics.lean -> exit 1 (no match)
+sha256 d4977c915d41c1895299c7f9503cf435b1ba4629d033bd1ca8f9aa844cc548f2  bytes 20927

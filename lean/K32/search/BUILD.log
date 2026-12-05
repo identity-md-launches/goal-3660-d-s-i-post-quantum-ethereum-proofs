@@ -1,0 +1,9 @@
+# K32 round-2 (wave-2 k32-search) build/run log. cwd: lean/K32/search
+$ gcc -O2 -o $TMPDIR/st structured.c -lm
+/bin/bash: gcc: command not found   (exit 127; no cc/clang/tcc either) -> structured.c NOT compiled; ported to structured.py
+$ python3 exhaust44.py 4 4  -> k=4 d=4 decodable_unordered_tuples=0 (exit 0)
+$ python3 exhaust44.py 3 3  -> k=3 d=3 decodable_unordered_tuples=1
+$ python3 exhaust44.py 4 5  -> k=4 d=5 decodable_unordered_tuples=1299
+$ python3 decoder.py 7 9 81 e8 fe e4 102 5c 3a -> check True
+# structured.py runs: see fixtures.log (verbatim output)
+# Lean: no .lean file changed in round 2; no lake build run. Round-1 status in ../BUILD.log unchanged (not built: disk).

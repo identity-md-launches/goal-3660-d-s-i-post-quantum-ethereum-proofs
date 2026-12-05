@@ -1,0 +1,39 @@
+Pinned environment setup
+Command: PATH=<scratch>/bin:$PATH TMPDIR=<scratch>/tmp ELAN_HOME=<scratch>/toolchain HOME=<scratch>/home sh <scratch>/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0 --no-modify-path
+Exit: 0
+Output: info: default toolchain set to 'leanprover/lean4:v4.36.0'
+Command: elan toolchain install leanprover/lean4:v4.36.0
+Exit: 0
+Output: Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Build dependency
+Command: lake exe cache get
+Cwd: test/scratch/vt/leanVM/formal/Statement (leanVM d3228718029c792de015f75f469624ba2ac8f080)
+Exit: 0
+Output: Downloaded/decompressed 9,117 Mathlib cache files; resolved pinned Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 and required source packages.
+
+Command: lake build Statement.Verifier.Lib
+Cwd: test/scratch/vt/leanVM/formal/Statement
+Exit: 0
+Output: Build completed successfully (4264 jobs). Built Statement.Verifier.Transcript, Statement.Verifier.Whir, Statement.Verifier.Lib, and their imported dependencies.
+
+Target compile
+Command: ELAN_HOME=<scratch>/toolchain HOME=<scratch>/home <scratch>/toolchain/bin/elan run leanprover/lean4:v4.36.0 lake env lean --trust=0 /Users/timhsia/.identitymd-3/work/a57a830b-17ff-4fbd-9ff4-1fac8232bed0/81902173-c699-43f0-ac3f-9c2bd50f62d7/lean/VT/StagedDuplexTranscript.lean
+Cwd: test/scratch/vt/leanVM/formal/Statement
+Exit: 0
+Output:
+'VT.regressionVectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diagnostics: none. All seven vector conjuncts were checked by `decide`. No sorry/admit/native_decide/bv_decide or added axioms occur in the delivered file.
+
+Installation retry note: the first elan-init attempt failed because macOS `mktemp -d -t` selected an inaccessible system temporary directory (`Operation not permitted`). A scratch-local mktemp shim routed the installer temporary directory into test/scratch; installation then succeeded. The shim and downloaded dependencies are scratch-only.
+
+Proof development diagnostics: earlier draft attempts at a generic run/stage equality did not close; the failing theorem was removed. Those drafts were never delivered. The delivered artifact is a compiled staged model with checked concrete regression vectors, so status is partial.
+
+Dependency artifact hash verification
+Command: openssl dgst -sha256 lean/VT/Deps/V7.json lean/VT/Deps/V9.json lean/VT/Deps/V44.json
+Cwd: repository root
+Exit: 0
+Output:
+SHA2-256(lean/VT/Deps/V7.json)= bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e
+SHA2-256(lean/VT/Deps/V9.json)= 9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197
+SHA2-256(lean/VT/Deps/V44.json)= 2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9

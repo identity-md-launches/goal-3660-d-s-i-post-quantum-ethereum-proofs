@@ -65,3 +65,42 @@ Local export baseline and axioms audit: Classical.choice, Quot.sound, propext
 Canonical theorem and definitions exceed 32768-byte pilot limit
 Measured canonical statement bytes: 520369
 exit 1
+
+=== Round 2 (starting trunk 66995c783bb06eb5b6fdd7a6adaae37df3ae6fd2) ===
+The transcript above is inherited. Commands below describe this run.
+Prepare test/scratch/va by copying lakefile.toml, lake-manifest.json,
+lean-toolchain and SphincsVerifierConformance.lean from lean/VA.
+
+cwd: test/scratch/va
+$ elan toolchain install leanprover/lean4:v4.36.0
+/bin/bash: elan: command not found
+exit 127
+
+curl download attempts for the official Linux release at github.com and
+releases.lean-lang.org were denied by the shell network allowlist before
+execution. No archives were downloaded.
+
+cwd: repository root
+$ python3 lean/VA/checks/prepare_bundle.py test/scratch/va/Packaged.lean
+Standalone Lean source: 26705 bytes
+Bundle Lean body: 26498 bytes
+Bundle JSON: 27404 bytes
+Bundle SHA-256: 4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b
+Packaged theorem: B_4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b.VA.result
+exit 0
+
+$ python3 test/scratch/va/drift/checks/prepare_bundle.py test/scratch/va/drift/Packaged.lean
+prepare_bundle.py: error: bundle differs from the standalone source
+exit 2 (expected after appending a newline to the scratch-only source)
+No drift output was created.
+
+cwd: test/scratch/va
+$ lake env lean --trust=0 SphincsVerifierConformance.lean
+/bin/bash: lake: command not found
+exit 127
+$ lake env lean --trust=0 Packaged.lean
+/bin/bash: lake: command not found
+exit 127
+
+No fresh axioms, differential replay, export or canonical statement size.
+Inherited canonical size: 520369 bytes. Cap: 32768 bytes.

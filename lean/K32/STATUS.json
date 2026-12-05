@@ -1,7 +1,7 @@
 {
   "target": "K32",
-  "status": "not built",
-  "statusNote": "The board target is not dropped: it is not credited, and no open pull request proves PolyRMFE 32 51. No witness and no exclusion was found, so even once built this file proves only the lift. That makes the target 'partial' at best. K32Exact.lean was NOT kernel-checked with Mathlib: the toolchain installed, but the Mathlib oleans for its import closure (1,389 files) did not fit on this machine's disk ('No space left on device'). Only the Mathlib-free part was built and checked with core Lean 4.36.0 --trust=0: the verbatim clmul/decode/check definitions, two small-width witnesses decided by the kernel, and a full 1,024-pair replay at (32, 51).",
+  "status": "partial",
+  "statusNote": "Round 2: K32Exact.lean now builds with Lean 4.36.0 (611c117b) + Mathlib fc4f59e5 under `lake env lean --trust=0`, exit 0, axioms [propext, Classical.choice, Quot.sound]. It proves the conditional lift only: check k d masks cols = true -> PolyRMFE k d. No PolyRMFE 32 51 witness and no exclusion exists, so K32 is NOT solved; the credited bracket stays d*(32) in [51,52] (keccak-proving #49, #34). Round-1 failure was cache ENOSPC, not a Lean diagnostic.",
   "boardStatement": {
     "goal": "W2-K1 / README Frontier 1: Settle Exact Optimal Width d*(32)",
     "words": [
@@ -22,16 +22,56 @@
     "specSha256": "8a00c8dfd27b18a1eb8d080ebb362bae321c16104fb26f43678faa2e6e214f53"
   },
   "bestNow": [
-    {"pr": "https://github.com/MuncleUscles/keccak-proving/pull/34", "head": "d5012d393e53853c7009a2ac9ad8a2ae0ebffde5", "verdict": "merged 2026-12-04T16:10:00Z (README: credited); PolyRMFE 32 52 (2k-12 for 30 <= k <= 64): upper bound 52"},
-    {"pr": "https://github.com/MuncleUscles/keccak-proving/pull/49", "head": "d9596e6f68b4025b8ac03bf6f0a23d262a1a22c6", "verdict": "merged 2026-12-05T00:26:40Z; 5k <= 3d+8, so ¬PolyRMFE 32 50: lower bound 51. Bracket d*(32) in [51, 52] (also stated in open #87)"},
-    {"pr": "https://github.com/MuncleUscles/keccak-proving/pull/63", "head": "b4e9b12d3a6be8a0d6fc02b95fde812bfd4b420c", "verdict": "open; reduction only: PolyRMFE 32 51 implies Cubic at one of the endpoints (5,6),(7,9),(8,11),(10,14),(11,16),(14,21); not a proof of the target"},
-    {"pr": "https://github.com/MuncleUscles/keccak-proving/pull/72", "head": "1899648df041dbad9b77808c3f5d61608ea34464", "verdict": "open research note restating #63; not a proof of the target"},
-    {"pr": "https://github.com/MuncleUscles/keccak-proving/pull/76", "head": "5e76d49af20d63986be493e02f0a57c7dbf5b639", "verdict": "merged research note: Cubic 5 6 is satisfiable, so the #63 elimination route cannot start at (5,6); not PolyRMFE 32 51"},
-    {"pr": "https://github.com/MuncleUscles/keccak-proving/pull/85", "head": "aef93921ad3dcb3e2169f71f6cda9d59cfea5b07", "verdict": "open, created 2026-12-05T14:06Z (before the 14:18Z cutoff): formal Cubic 5 6; explicitly does not prove d*(32)=52"},
-    {"pr": "https://github.com/MuncleUscles/keccak-proving/pull/100", "head": "06030dfe0cd8b7f38a47737e6c9ed56e98f2faea", "verdict": "open, created 17:07Z: Cubic 5 6 preflight debug; not the target"},
-    {"pr": "https://github.com/MuncleUscles/keccak-proving/pull/93", "head": "841699458c6b486193b196e62451c19b0c01d8d6", "verdict": "open, created 16:11Z: field packing (reduction modulo an irreducible) n >= 2k; not the unreduced PolyRMFE 32 51"},
-    {"pr": "https://github.com/MuncleUscles/keccak-proving/pull/102", "head": "b0b8ab5f0a4dcd381e2453a77ee8b115afef8ce1", "verdict": "open, created 17:21Z: 7k <= 4d+23, gives d >= 107 at k = 64; at k = 32 gives d >= 50.25, so it does not exclude 51"},
-    {"pr": "https://github.com/MuncleUscles/keccak-proving/pull/103", "head": "e3b44bb575eb5440e82200d080ab0539537da286", "verdict": "open, created 17:31Z: d*(6) = 8; supplied the 6/8 encoder reused here as a pipeline test"}
+    {
+      "pr": "https://github.com/MuncleUscles/keccak-proving/pull/34",
+      "head": "d5012d393e53853c7009a2ac9ad8a2ae0ebffde5",
+      "verdict": "merged 2026-12-04T16:10:00Z (README: credited); PolyRMFE 32 52 (2k-12 for 30 <= k <= 64): upper bound 52"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/keccak-proving/pull/49",
+      "head": "d9596e6f68b4025b8ac03bf6f0a23d262a1a22c6",
+      "verdict": "merged 2026-12-05T00:26:40Z; 5k <= 3d+8, so ¬PolyRMFE 32 50: lower bound 51. Bracket d*(32) in [51, 52] (also stated in open #87)"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/keccak-proving/pull/63",
+      "head": "b4e9b12d3a6be8a0d6fc02b95fde812bfd4b420c",
+      "verdict": "open; reduction only: PolyRMFE 32 51 implies Cubic at one of the endpoints (5,6),(7,9),(8,11),(10,14),(11,16),(14,21); not a proof of the target"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/keccak-proving/pull/72",
+      "head": "1899648df041dbad9b77808c3f5d61608ea34464",
+      "verdict": "open research note restating #63; not a proof of the target"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/keccak-proving/pull/76",
+      "head": "5e76d49af20d63986be493e02f0a57c7dbf5b639",
+      "verdict": "merged research note: Cubic 5 6 is satisfiable, so the #63 elimination route cannot start at (5,6); not PolyRMFE 32 51"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/keccak-proving/pull/85",
+      "head": "aef93921ad3dcb3e2169f71f6cda9d59cfea5b07",
+      "verdict": "open, created 2026-12-05T14:06Z (before the 14:18Z cutoff): formal Cubic 5 6; explicitly does not prove d*(32)=52"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/keccak-proving/pull/100",
+      "head": "06030dfe0cd8b7f38a47737e6c9ed56e98f2faea",
+      "verdict": "open, created 17:07Z: Cubic 5 6 preflight debug; not the target"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/keccak-proving/pull/93",
+      "head": "841699458c6b486193b196e62451c19b0c01d8d6",
+      "verdict": "open, created 16:11Z: field packing (reduction modulo an irreducible) n >= 2k; not the unreduced PolyRMFE 32 51"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/keccak-proving/pull/102",
+      "head": "b0b8ab5f0a4dcd381e2453a77ee8b115afef8ce1",
+      "verdict": "open, created 17:21Z: 7k <= 4d+23, gives d >= 107 at k = 64; at k = 32 gives d >= 50.25, so it does not exclude 51"
+    },
+    {
+      "pr": "https://github.com/MuncleUscles/keccak-proving/pull/103",
+      "head": "e3b44bb575eb5440e82200d080ab0539537da286",
+      "verdict": "open, created 17:31Z: d*(6) = 8; supplied the 6/8 encoder reused here as a pipeline test"
+    }
   ],
   "dropped": false,
   "dropCheck": "All 100 most recent pull requests (#5-#104) were listed via the GitHub API at boardReadAt. No merged or open PR claims PolyRMFE 32 51 or ¬PolyRMFE 32 51. The README on main still lists the rung as open.",
@@ -43,7 +83,7 @@
     "general": "K32Exact.lift (k d : ℕ) (masks cols : List ℕ) (h : check k d masks cols = true) : PolyRMFE k d",
     "note": "K32Exact.PolyRMFE is a verbatim copy of Keccak.PolyRMFE (same body, same imports as the spec bundle). check tests masks[i] < 2^51 (32 masks), cols[t] < 2^32 (101 columns) and decode(clmul(masks i, masks j)) = if i = j then 1 <<< i else 0 on all 1,024 ordered pairs. It uses only Nat bit operations, so `decide +kernel` can discharge it."
   },
-  "buildCommand": "cd lean/K32 && lake exe cache get && lake env lean --trust=0 K32Exact.lean",
+  "buildCommand": "cd <scratch copy of lean/K32> && lake env lean --trust=0 K32Exact.lean ; lake env lean --trust=0 checks/Fixtures.lean",
   "buildOutput": "not run: `lake exe cache get` (restricted to the 7 imported modules: 1,389 files) failed with 'No space left on device (os error 28)' after unpacking 400 files. See BUILD.log.",
   "exitCode": null,
   "coreCheck": {
@@ -52,7 +92,11 @@
     "exitCode": 0,
     "checks": "check 6 8 (encoder from #103 + decoder computed by search/decoder.py) = true, check 7 9 (witness found by search/search.c) = true, a corrupted 6/8 decoder gives false, and a full 1,024-pair count at (32, 51) on random data matches Python. All are kernel-checked with decide +kernel, in about 27-42 s wall time."
   },
-  "axioms": "not printed for K32Exact.result (not built). The core check prints [propext].",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "beats": "Nothing: no PolyRMFE 32 51 witness and no exclusion was found. The credited bracket stays [51, 52] (#49, #34). The lift is the infrastructure a future witness needs: given 32 masks and 101 columns, `K32Exact.lift 32 51 masks cols (by decide +kernel)` closes PolyRMFE 32 51.",
   "searchSpace": "search/search.c: random restarts + simulated-annealing bit flips over 32 masks < 2^51. Score = number of squares m_i^2 independent modulo span{m_i m_j : i < j}; 32 means a decoder exists. Seeds 1 and 2, 540 s each on one core: 2,842,091 + 2,844,510 evaluations, 14 + 15 restarts, best score 0 of 32 (the cross products span 100-101 of the 101 coefficients). Logs: search/run_k32_d51_seed1.log, search/run_k32_d51_seed2.log.",
   "deadEnds": [
@@ -62,9 +106,9 @@
     "Previous attempt of this item was rejected for writing lean/K32/.gitignore. No .gitignore is written now; all build output lives outside the checkout."
   ],
   "openGaps": [
-    "K32Exact.lean is unbuilt. Lemma names that could not be checked without Mathlib: Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Polynomial.degree_lt_iff_coeff_zero, Finset.sum_mul_sum (double-sum form), smul_mul_assoc / mul_smul_comm / smul_smul, Finset.sum_ite_eq'. These core lemmas were checked in Lean 4.36.0: Nat.testBit_xor, Nat.testBit_shiftLeft, Nat.one_shiftLeft, Nat.testBit_two_pow, Nat.testBit_lt_two_pow, Nat.pow_le_pow_right, and `rw [clmul]` unfolding. if_pos/if_neg are deprecated in 4.36 (warning only).",
-    "No witness: K32Exact.result is the lift, not PolyRMFE 32 51 or its negation.",
-    "No submission file research/submissions/K32.json was written: the target is not proved, and that path is outside this item's allowed paths."
+    "No 32x51 witness (32 masks < 2^51, 101 columns < 2^32 passing check) and no proof of ¬PolyRMFE 32 51; result is the lift only.",
+    "No research/submissions/K32.json: target not proved and path out of scope.",
+    "Fixtures were compiled against a lake build of K32Exact (olean) in scratch."
   ],
   "sources": [
     "https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md",
@@ -84,5 +128,13 @@
     "https://github.com/MuncleUscles/keccak-proving/pull/102",
     "https://github.com/MuncleUscles/keccak-proving/pull/103",
     "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/lake-manifest.json"
+  ],
+  "builtAt": "2026-12-05",
+  "fixes": [
+    "finset_sum_coeff no longer exists: replaced by local coeff_fsum via lcoeff + map_sum",
+    "Polynomial.coeff_smul deprecated: local coeff_smul' via lcoeff map_smul",
+    "coeff_monomial now yields Finsupp.single: use coeff_monomial_apply",
+    "smul_zero -> mul_zero after coeff_smul'",
+    "Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, degree_lt_iff_coeff_zero, Finset.sum_mul_sum, sum_ite_eq' all resolved unchanged"
   ]
 }

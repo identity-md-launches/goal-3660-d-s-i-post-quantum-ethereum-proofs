@@ -493,6 +493,335 @@ example : step (ctxAt 2 addrB) (.frameDataCopy 0 0 1 3) = .halt := rfl
 example : step (ctxAt 2 addrB) (.frameDataCopy 0 0 0 0) = .halt := rfl
 example : step (ctxAt 0 addrB) (.frameDataCopy 0 0 0 1) = .halt := rfl
 
+
+/-! ## Round 2: state-derived guards, payer rollback, mode revisions, and an `Evm` extension
+
+Round 1's `Ctx.balanceOk` was an assumed Boolean. Here it is *derived*: `XCtx` carries
+account balances and nonces, the transaction's fee fields, and `payOk` computes the guard
+`max_cost ≤ balance(resolved_target) ∧ nonce(sender) = tx.nonce` from that state. A successful
+payment approval debits `max_cost` from the payer and bumps the sender nonce (`collect`).
+`runFrame` executes an instruction list and restores the approval/payer/account state on
+halt or revert. `FrameEvm` embeds an explicit `EthLib.Execution.Evm.Evm fork Meter` whose
+`memory`, `pc`, `output`, `running` and `message.currentTarget` (as `ADDRESS`) the three
+instructions read and write. -/
+
+/-- The account view the guards read. -/
+structure Accounts where
+  balance : ByteArray → Nat
+  nonce   : ByteArray → Nat
+
+/-- Frame transaction with its fee fields. -/
+structure FeeTx where
+  tx           : FrameTx
+  nonce        : Nat
+  maxFeePerGas : Nat
+
+/-- Total gas the frames may use: the sum of their execution and state limits. -/
+def totalGasLimit (tx : FrameTx) : Nat :=
+  (tx.frames.map fun f => f.execLimit + f.stateLimit).foldl (· + ·) 0
+
+/-- `max_cost` collected from the payer (blob and intrinsic gas not modeled). -/
+def maxCost (t : FeeTx) : Nat := totalGasLimit t.tx * t.maxFeePerGas
+
+structure Approval where
+  senderApproved : Bool
+  payer          : Option ByteArray
+  accts          : Accounts
+
+structure XCtx where
+  ft      : FeeTx
+  cur     : Nat
+  address : ByteArray
+  memory  : ByteArray
+  appr    : Approval
+  status  : List Nat
+  gasUsed : List (Nat × Nat)
+
+/-- The payment guard, computed from state (round 1 assumed it). -/
+def payOk (x : XCtx) : Bool :=
+  match x.ft.tx.frames[x.cur]? with
+  | none => false
+  | some f => decide (maxCost x.ft ≤ x.appr.accts.balance f.target ∧
+      x.appr.accts.nonce x.ft.tx.sender = x.ft.nonce)
+
+/-- The round-1 context a state projects to; its `balanceOk` is `payOk`. -/
+def XCtx.toCtx (x : XCtx) : Ctx :=
+  ⟨x.ft.tx, x.cur, x.address, x.memory, x.appr.senderApproved, x.appr.payer, payOk x,
+    x.status, x.gasUsed⟩
+
+/-- Charge `max_cost` to `p` and increment the sender nonce. -/
+def collect (x : XCtx) (p : ByteArray) : Accounts where
+  balance a := if a = p then x.appr.accts.balance a - maxCost x.ft else x.appr.accts.balance a
+  nonce a := if a = x.ft.tx.sender then x.appr.accts.nonce a + 1 else x.appr.accts.nonce a
+
+inductive XOutcome where
+  | halt
+  | revert
+  | next (x : XCtx) (push : List Nat)
+  | exit (x : XCtx) (ret : ByteArray)
+
+/-- One step over the extended state: the round-1 `step` on the projection, then the
+account effects of a new payer. -/
+def xstep (x : XCtx) (op : Op) : XOutcome :=
+  match step x.toCtx op with
+  | .halt => .halt
+  | .revert => .revert
+  | .next c w => .next { x with memory := c.memory } w
+  | .exit c r =>
+    let accts := match c.payer, x.appr.payer with
+      | some p, none => collect x p
+      | _, _ => x.appr.accts
+    .exit { x with appr := ⟨c.senderApproved, c.payer, accts⟩ } r
+
+/-- Run a frame's instructions from `s`; on halt or revert the approval, payer and accounts
+roll back to `s`'s. Returns the state after the frame and whether it succeeded. -/
+def runFrame (s : XCtx) : XCtx → List Op → XCtx × Bool
+  | x, [] => (x, true)
+  | x, op :: ops =>
+    match xstep x op with
+    | .halt | .revert => ({ x with appr := s.appr }, false)
+    | .next x' _ => runFrame s x' ops
+    | .exit x' _ => (x', true)
+
+theorem runFrame_rollback (s : XCtx) :
+    ∀ (ops : List Op) (x : XCtx), (runFrame s x ops).2 = false → (runFrame s x ops).1.appr = s.appr
+  | [], _, h => by simp [runFrame] at h
+  | op :: ops, x, h => by
+    unfold runFrame at h ⊢
+    cases hx : xstep x op with
+    | halt => simp only [hx]
+    | revert => simp only [hx]
+    | next x' w => simp only [hx] at h ⊢; exact runFrame_rollback s ops x' h
+    | exit x' r => simp only [hx] at h; cases h
+
+theorem xstep_next_appr (x x' : XCtx) (op : Op) (w : List Nat) (h : xstep x op = .next x' w) :
+    x'.appr = x.appr ∧ x'.ft = x.ft ∧ x'.cur = x.cur := by
+  unfold xstep at h
+  split at h <;> cases h; exact ⟨rfl, rfl, rfl⟩
+
+/-- The extended `APPROVE` takes the payment guard from state: a new payer had
+`max_cost` and the expected sender nonce, and is debited exactly `max_cost` while the
+sender nonce goes up by one. -/
+theorem xapprove_payment (x x' : XCtx) (off len scope : Nat) (r : ByteArray)
+    (h : xstep x (.approve off len scope) = .exit x' r) (hp : x'.appr.payer ≠ x.appr.payer) :
+    ∃ f p, x.ft.tx.frames[x.cur]? = some f ∧ x'.appr.payer = some p ∧ p = f.target ∧
+      x.appr.payer = none ∧ maxCost x.ft ≤ x.appr.accts.balance p ∧
+      x.appr.accts.nonce x.ft.tx.sender = x.ft.nonce ∧
+      x'.appr.accts.balance p = x.appr.accts.balance p - maxCost x.ft ∧
+      x'.appr.accts.nonce x.ft.tx.sender = x.ft.nonce + 1 := by
+  unfold xstep at h
+  split at h
+  · cases h
+  · cases h
+  · cases h
+  · rename_i c r' hs
+    cases h
+    unfold step at hs
+    rcases hcf : x.toCtx.tx.frames[x.toCtx.cur]? with _ | f <;> simp only [hcf] at hs
+    · cases hs
+    have hcf' : x.ft.tx.frames[x.cur]? = some f := hcf
+    have hpo : payOk x = true → maxCost x.ft ≤ x.appr.accts.balance f.target ∧
+        x.appr.accts.nonce x.ft.tx.sender = x.ft.nonce := by
+      unfold payOk; rw [hcf']; simp
+    simp only [XCtx.toCtx] at hs hp ⊢
+    by_cases hm : f.mode = .proofMode
+    · simp only [hm, ↓reduceIte, not_true_eq_false, not_false_eq_true, ne_eq] at hs; cases hs
+    simp only [hm, ↓reduceIte, not_true_eq_false, not_false_eq_true, ne_eq] at hs
+    by_cases ha : x.address ≠ f.target
+    · simp only [ha, ↓reduceIte, not_true_eq_false, not_false_eq_true, ne_eq] at hs; cases hs
+    simp only [ha, ↓reduceIte, not_true_eq_false, not_false_eq_true, ne_eq] at hs
+    by_cases hs3 : scope = 0 ∨ scope > 3 ∨ scope &&& (f.flags % 4) ≠ scope
+    · simp only [hs3, ↓reduceIte, not_true_eq_false, not_false_eq_true, ne_eq] at hs; cases hs
+    simp only [hs3, ↓reduceIte, not_true_eq_false, not_false_eq_true, ne_eq] at hs
+    by_cases he : scope = APPROVE_EXECUTION
+    · simp only [he, ↓reduceIte] at hs
+      by_cases hg : x.appr.senderApproved = true ∨ ¬f.target = x.ft.tx.sender
+      · simp only [hg, ↓reduceIte] at hs; cases hs
+      · simp only [hg, ↓reduceIte] at hs; cases hs; exact absurd rfl hp
+    simp only [he, ↓reduceIte] at hs
+    by_cases hpay : scope = APPROVE_PAYMENT
+    · simp only [hpay, ↓reduceIte] at hs
+      by_cases hg : x.appr.payer.isSome = true ∨ (!payOk x) = true ∨ (!x.appr.senderApproved) = true
+      · simp only [hg, ↓reduceIte] at hs; cases hs
+      · simp only [hg, ↓reduceIte] at hs
+        cases hs
+        simp at hg
+        obtain ⟨hn, hb, _⟩ := hg
+        obtain ⟨h1, h2⟩ := hpo hb
+        refine ⟨f, f.target, hcf', rfl, rfl, hn, h1, h2, ?_, ?_⟩
+        · simp [hn, collect]
+        · simp [hn, collect, h2]
+    simp only [hpay, ↓reduceIte] at hs
+    by_cases hg : x.appr.senderApproved = true ∨ x.appr.payer.isSome = true ∨ ¬f.target = x.ft.tx.sender ∨ (!payOk x) = true
+    · simp only [hg, ↓reduceIte] at hs; cases hs
+    · simp only [hg, ↓reduceIte] at hs
+      cases hs
+      simp at hg
+      obtain ⟨_, hn, _, hb⟩ := hg
+      obtain ⟨h1, h2⟩ := hpo hb
+      refine ⟨f, f.target, hcf', rfl, rfl, hn, h1, h2, ?_, ?_⟩
+      · simp [hn, collect]
+      · simp [hn, collect, h2]
+
+/-! ### Mode numbering: EIP-8141@7188434f (proof = 3) versus the node (proof = 4) -/
+
+/-- Wire decoding of a frame mode, with the proof mode at `proofCode`. -/
+def modeOfWire (proofCode : Nat) (n : Nat) : Option FrameMode :=
+  if n = 0 then some .defaultMode else if n = 1 then some .verifyMode
+  else if n = 2 then some .senderMode else if n = proofCode then some .proofMode else none
+
+/-- The translation of wire modes from 8141@7188434f to the node: swap 3 and 4. -/
+def wire8141ToNode (n : Nat) : Nat := if n = 3 then 4 else if n = 4 then 3 else n
+
+/-- Proved translation: decoding the translated number with the node's numbering is decoding
+the original with 8141@7188434f's numbering, for every wire value. -/
+theorem mode_translation (n : Nat) : modeOfWire 4 (wire8141ToNode n) = modeOfWire 3 n := by
+  unfold modeOfWire wire8141ToNode
+  by_cases h3 : n = 3
+  · subst h3; rfl
+  by_cases h4 : n = 4
+  · subst h4; rfl
+  simp only [h3, h4, ↓reduceIte]
+
+theorem modeOfWire_code (m : FrameMode) : modeOfWire 4 m.code = some m := by
+  cases m <;> rfl
+
+/-! ### Atomic batches (as read from EIP-8141@7188434f): a flagged frame is SENDER and is
+followed by a SENDER frame. -/
+
+def atomicOk (tx : FrameTx) : Prop :=
+  ∀ i (hi : i < tx.frames.length), tx.frames[i].flags / 4 % 2 = 1 →
+    tx.frames[i].mode = .senderMode ∧ ∃ g, tx.frames[i + 1]? = some g ∧ g.mode = .senderMode
+
+/-- Round-2 static validity: round 1's `txValid`, atomic batches, and the gas budget the
+payer is charged for. -/
+def txValidX (t : FeeTx) (gasCap : Nat) : Prop :=
+  txValid t.tx ∧ atomicOk t.tx ∧ totalGasLimit t.tx ≤ gasCap
+
+/-! ### Embedding into an explicit `EthLib.Execution.Evm.Evm` -/
+
+/-- An EthLib EVM frame extended with the frame-transaction state. -/
+structure FrameEvm (fork : EthLib.Base.Fork) (Meter : Type) where
+  evm : Evm fork Meter
+  x   : XCtx
+
+def addrBytes (a : EthLib.Base.Address) : ByteArray := ⟨a.toArray⟩
+
+/-- The extended state seen by the instructions: `ADDRESS` is the EVM message's
+`currentTarget`, memory is the EVM's memory. -/
+def FrameEvm.view {fork Meter} (s : FrameEvm fork Meter) : XCtx :=
+  { s.x with address := addrBytes s.evm.message.currentTarget, memory := s.evm.memory }
+
+inductive EvmOutcome (fork : EthLib.Base.Fork) (Meter : Type) where
+  | halt
+  | revert
+  | next (s : FrameEvm fork Meter) (push : List Nat)
+  | exit (s : FrameEvm fork Meter) (ret : ByteArray)
+
+/-- The three instructions on the extended EVM: success advances `pc` and stores memory;
+`APPROVE` stops the frame with its return data as `output`. -/
+def evmStep {fork Meter} (s : FrameEvm fork Meter) (op : Op) : EvmOutcome fork Meter :=
+  match xstep s.view op with
+  | .halt => .halt
+  | .revert => .revert
+  | .next x' w => .next ⟨{ s.evm with memory := x'.memory, pc := s.evm.pc + 1 }, x'⟩ w
+  | .exit x' r => .exit ⟨{ s.evm with output := r, running := false }, x'⟩ r
+
+/-- The relation between the EVM extension and the specified transitions: every EVM step is
+exactly an `xstep` of its view (and hence a round-1 `step` of the projection), and touches
+only `pc`/`memory` or `output`/`running` of the EthLib frame. -/
+theorem evmStep_spec {fork Meter} (s : FrameEvm fork Meter) (op : Op) :
+    (∀ s' w, evmStep s op = .next s' w ↔ ∃ x', xstep s.view op = .next x' w ∧
+      s' = ⟨{ s.evm with memory := x'.memory, pc := s.evm.pc + 1 }, x'⟩) ∧
+    (∀ s' r, evmStep s op = .exit s' r ↔ ∃ x', xstep s.view op = .exit x' r ∧
+      s' = ⟨{ s.evm with output := r, running := false }, x'⟩) ∧
+    (evmStep s op = .halt ↔ xstep s.view op = .halt) ∧
+    (evmStep s op = .revert ↔ xstep s.view op = .revert) := by
+  unfold evmStep
+  cases xstep s.view op with
+  | halt => simp
+  | revert => simp
+  | next x' w =>
+    refine ⟨fun s' w' => ⟨fun h => ?_, fun ⟨y, hy, hs⟩ => ?_⟩, by simp, by simp, by simp⟩
+    · cases h; exact ⟨x', rfl, rfl⟩
+    · cases hy; subst hs; rfl
+  | exit x' r =>
+    refine ⟨by simp, fun s' r' => ⟨fun h => ?_, fun ⟨y, hy, hs⟩ => ?_⟩, by simp, by simp⟩
+    · cases h; exact ⟨x', rfl, rfl⟩
+    · cases hy; subst hs; rfl
+
+/-- `FRAMEDATACOPY` on the EVM extension: the EthLib memory reads back the frame data. -/
+theorem evm_frameDataCopy {fork Meter} (s : FrameEvm fork Meter) (hv : txValid s.x.ft.tx)
+    (mo dof len i : Nat) (s' : FrameEvm fork Meter) (w : List Nat)
+    (h : evmStep s (.frameDataCopy mo dof len i) = .next s' w) (hl : len ≠ 0) :
+    ∃ f, s.x.ft.tx.frames[i]? = some f ∧ f.mode ≠ .proofMode ∧ s'.evm.pc = s.evm.pc + 1 ∧
+      memoryReadBytes s'.evm.memory mo len = bufferBytes f.data dof len := by
+  obtain ⟨x', hx, rfl⟩ := ((evmStep_spec s _).1 s' w).1 h
+  unfold xstep at hx
+  split at hx <;> try cases hx
+  rename_i _ c hst
+  obtain ⟨_, f, _, _, hf, hfm, _, _, hmem⟩ :=
+    (frameIntrospection_well_formed s.view.toCtx hv).1 mo dof len i c w hst
+  exact ⟨f, hf, hfm, rfl, (hmem hl).2⟩
+
+/-! ### Round-2 examples -/
+
+def acctsRich : Accounts := ⟨fun a => if a = addrA then 1000 else 0, fun _ => 5⟩
+def ft0 : FeeTx := ⟨tx0, 5, 1⟩
+def xAt (i : Nat) (addr : ByteArray) (approved : Bool) (accts : Accounts) : XCtx :=
+  ⟨ft0, i, addr, .empty, ⟨approved, none, accts⟩, [1], [(0, 0)]⟩
+
+/-- A DEFAULT-frame spoof is still rejected on the extended state. -/
+example : (match xstep (xAt 2 addrB false acctsRich) (.approve 0 0 APPROVE_EXECUTION) with
+    | .revert => true | _ => false) = true := by decide
+
+/-- Payment from the sender's VERIFY frame succeeds when the state has the balance and nonce,
+and the payer is debited `max_cost` (here 0 gas limits, so 0) with the nonce bumped. -/
+example : (match xstep (xAt 1 addrA true acctsRich) (.approve 0 0 APPROVE_PAYMENT) with
+    | .exit x' _ => x'.appr.payer == some addrA && x'.appr.accts.nonce addrA == 6
+    | _ => false) = true := by decide
+
+/-- A wrong nonce in state makes the derived guard fail: payment reverts. -/
+example : (match xstep (xAt 1 addrA true ⟨acctsRich.balance, fun _ => 4⟩)
+    (.approve 0 0 APPROVE_PAYMENT) with | .revert => true | _ => false) = true := by decide
+
+/-- Rollback: a frame that approves payment and then halts (FRAMEPARAM status of its own
+frame) leaves no payer and the accounts unchanged. -/
+def x1 : XCtx := xAt 1 addrA true acctsRich
+def runOk := runFrame x1 x1 [.frameParam 2 0, .approve 0 0 APPROVE_PAYMENT, .frameParam 5 1]
+def runBad := runFrame x1 x1 [.frameParam 2 0, .frameParam 5 1, .approve 0 0 APPROVE_PAYMENT]
+
+/-- Control: the frame exits at APPROVE with the payer set (later ops are not run). -/
+example : runOk.2 = true ∧ runOk.1.appr.payer = some addrA := by decide
+
+/-- Rollback: a frame that halts (FRAMEPARAM status of its own frame) keeps no payer and the
+accounts' nonce unchanged. -/
+example : runBad.2 = false ∧ runBad.1.appr.payer = none ∧ runBad.1.appr.accts.nonce addrA = 5 := by
+  decide
+
+/-- Proof-read: frame data of the proof frame is unreadable through the extension too. -/
+example : (match xstep (xAt 2 addrB false acctsRich) (.frameDataCopy 0 0 32 0) with
+    | .halt => true | _ => false) = true := by decide
+
+/-- Out of bounds: index 3 of a 3-frame transaction halts; FRAMEPARAM 2 of frame 0 is 4. -/
+example : (match xstep (xAt 2 addrB false acctsRich) (.frameParam 2 3) with
+    | .halt => true | _ => false) = true := by decide
+example : (match xstep (xAt 2 addrB false acctsRich) (.frameParam 2 0) with
+    | .next _ w => w == [4] | _ => false) = true := by decide
+
+/-- Malformed atomic batch: a flagged frame that is not SENDER violates `atomicOk`. -/
+example : ¬ atomicOk ⟨addrA, [⟨.verifyMode, 4, addrA, 0, 0, 0, .empty⟩], sigH⟩ := by
+  intro h; have := (h 0 (by decide) (by decide)).1; cases this
+
+/-- The translation on concrete wire values. -/
+example : modeOfWire 3 3 = some .proofMode ∧ modeOfWire 4 4 = some .proofMode ∧
+    modeOfWire 4 3 = none := by decide
+
 end EipAccountSpecs
 
 #print axioms EipAccountSpecs.frameIntrospection_well_formed
+#print axioms EipAccountSpecs.runFrame_rollback
+#print axioms EipAccountSpecs.xapprove_payment
+#print axioms EipAccountSpecs.mode_translation
+#print axioms EipAccountSpecs.evmStep_spec
+#print axioms EipAccountSpecs.evm_frameDataCopy

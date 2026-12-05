@@ -114,12 +114,22 @@ theorem bitZ_decode (col : ℕ → ℕ) (w n l : ℕ) :
 
 /-! ## Encoder words as polynomials -/
 
+/-- Coefficient of a finite sum (via `lcoeff`; `finset_sum_coeff` is gone in this Mathlib). -/
+theorem coeff_fsum {ι : Type*} (s : Finset ι) (f : ι → (ZMod 2)[X]) (n : ℕ) :
+    (∑ i ∈ s, f i).coeff n = ∑ i ∈ s, (f i).coeff n :=
+  map_sum (lcoeff (ZMod 2) n) f s
+
+/-- Coefficient of a scalar multiple (via `lcoeff`; `coeff_smul` is deprecated/removed). -/
+theorem coeff_smul' (r : ZMod 2) (p : (ZMod 2)[X]) (n : ℕ) : (r • p).coeff n = r * p.coeff n :=
+  (lcoeff (ZMod 2) n).map_smul r p
+
+
 /-- The polynomial of degree `< d` whose coefficients are the low `d` bits of `a`. -/
 noncomputable def P (d a : ℕ) : (ZMod 2)[X] := ∑ s ∈ Finset.range d, monomial s (bitZ a s)
 
 theorem coeff_P {d a : ℕ} (ha : a < 2 ^ d) (n : ℕ) : (P d a).coeff n = bitZ a n := by
-  simp only [P, finset_sum_coeff, coeff_monomial, Finset.sum_ite_eq', Finset.sum_ite_eq,
-    Finset.mem_range]
+  rw [P, coeff_fsum]
+  simp only [coeff_monomial_apply, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_range]
   split_ifs with h
   · rfl
   · rw [bitZ_high ha (show d ≤ n by omega)]
@@ -159,7 +169,7 @@ noncomputable def proj (k N : ℕ) (col : ℕ → ℕ) : (ZMod 2)[X] →ₗ[ZMod
     simp [coeff_add, add_mul, Finset.sum_add_distrib]
   map_smul' c p := by
     funext l
-    simp [coeff_smul, Finset.mul_sum, mul_assoc]
+    simp [coeff_smul', Finset.mul_sum, mul_assoc]
 
 theorem emb_apply (k d : ℕ) (m : ℕ → ℕ) (u : Fin k → ZMod 2) :
     emb k d m u = ∑ i : Fin k, u i • P d (m i) := rfl
@@ -184,9 +194,9 @@ theorem lift (k d : ℕ) (masks cols : List ℕ) (h : check k d masks cols = tru
   · intro u
     rw [Polynomial.degree_lt_iff_coeff_zero]
     intro n hn
-    rw [emb_apply, finset_sum_coeff]
+    rw [emb_apply, coeff_fsum]
     refine Finset.sum_eq_zero fun i _ => ?_
-    rw [coeff_smul, coeff_P (hm' i), bitZ_high (hm' i) hn, smul_zero]
+    rw [coeff_smul', coeff_P (hm' i), bitZ_high (hm' i) hn, mul_zero]
   · intro u v
     funext l
     have key : ∀ i j : Fin k,

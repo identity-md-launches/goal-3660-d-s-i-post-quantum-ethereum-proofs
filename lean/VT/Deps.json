@@ -1,0 +1,23 @@
+{
+  "format": "verified-ethereum credited artifact dependency hashes",
+  "dependencies": [
+    {
+      "id": "V#7",
+      "path": "lean/VT/Deps/V7.json",
+      "source": "https://raw.githubusercontent.com/MuncleUscles/verified-ethereum/65b86820a05a88633460e53fa04b4df70f2dbcd7/research/artifacts/pure-duplex-stream-recovery.json",
+      "sha256": "bde7b6f485dd2aa98d66e3e408f833145ec25c74a1b5bcd20c644e2ea0794a0e"
+    },
+    {
+      "id": "V#9",
+      "path": "lean/VT/Deps/V9.json",
+      "source": "https://raw.githubusercontent.com/MuncleUscles/verified-ethereum/55013d91db6f68ca05bae756a60fde4954fe818c/research/artifacts/goalt3-duplex-normal-form.json",
+      "sha256": "9a7deca7d89fec364c3c0c394cfe7217f9c2bb60521ae6760d99d7c4915d5197"
+    },
+    {
+      "id": "V#44",
+      "path": "lean/VT/Deps/V44.json",
+      "source": "https://raw.githubusercontent.com/MuncleUscles/verified-ethereum/9bb16ea7c7113ae57c3d91a93d2d020dc19f04ff/research/artifacts/duplex-goal4-boundary.json",
+      "sha256": "2c99ddcdd542e3179faee12f6853386690aafa38ed94c95895b843fd934889f9"
+    }
+  ]
+}

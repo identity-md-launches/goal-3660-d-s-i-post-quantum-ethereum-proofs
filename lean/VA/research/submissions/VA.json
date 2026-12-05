@@ -59,11 +59,11 @@
   "evidence": {
     "kind": "formal",
     "artifact_path": "research/artifacts/VA.json",
-    "reproduce": "In the goal checkout, cd lean/VA, run lake exe cache get, then lake env lean --trust=0 SphincsVerifierConformance.lean. See BUILD.log for the pinned local run."
+    "reproduce": "Copy the pinned lean/VA project files to test/scratch/va. Use checks/prepare_bundle.py to reconstruct Packaged.lean there. With the pinned Lean and Mathlib available, run lake env lean --trust=0 SphincsVerifierConformance.lean and lake env lean --trust=0 Packaged.lean from that project. BUILD.log distinguishes historical checks from the round-2 installation failure."
   },
   "dependencies": [],
   "attribution": {
     "contributions": "Digest-driven Mathlib transcription, combined proof and differential replay."
   },
-  "limitations": "Formal quantification is over the byte-level transcription and a hash oracle. Replay compares selected executions with the pinned EthLib implementation. A local offline check measured a 520369-byte canonical statement against the 32768-byte pilot limit. Filing also requires the contributor’s public wallet."
+  "limitations": "Review-only partial baseline. The bounded role model, 7740-byte codec and exact exit costs apply to the Mathlib transcription. All-input codec, ordered hash-input and acceptance refinement to EthLib remains open. Seven differential cases are inherited evidence. Inherited canonical statement: 520369 bytes, over the 32768-byte limit. Round 2 could reconstruct bundle source but could not start Lean or rerun the canonical renderer. See STATUS.json and BUILD.log."
 }

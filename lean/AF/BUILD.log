@@ -1,4 +1,7 @@
-$ lake exe cache get   (run as part of `lake update`: "Decompressed 9117 file(s)")
+# cwd: test/scratch/af (copy of lean/AF lakefile/manifest/toolchain; lake exe cache get done)
+# lean --version: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# EthLib HEAD: 212d502f4cdecf59985e427a7c31e5a623be5416
+# sha256: c135c4a40454c172c93ad126ebb60551148b70cc96b7c3db0ca04a5d4a576993  PqAccountEipsSpec.lean
 $ lake env lean --trust=0 PqAccountEipsSpec.lean
 PqAccountEipsSpec.lean:223:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
@@ -88,5 +91,136 @@ PqAccountEipsSpec.lean:423:45: warning: `if_neg` has been deprecated: Use `ite_e
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PqAccountEipsSpec.lean:592:25: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:593:27: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:628:33: warning: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm, ↓reduceIte, not_false_eq_true, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:628:52: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm, ↓reduceIte, not_true_eq_false, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:628:71: warning: This simp argument is unused:
+  ne_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm, ↓reduceIte, not_true_eq_false, not_false_eq_true] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:629:31: warning: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm, ↓reduceIte, not_false_eq_true, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:629:50: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm, ↓reduceIte, not_true_eq_false, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:631:33: warning: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha, ↓reduceIte, not_false_eq_true, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:631:71: warning: This simp argument is unused:
+  ne_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha, ↓reduceIte, not_true_eq_false, not_false_eq_true] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:632:31: warning: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha, ↓reduceIte, not_false_eq_true, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:632:50: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha, ↓reduceIte, not_true_eq_false, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:632:69: warning: This simp argument is unused:
+  ne_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha, ↓reduceIte, not_true_eq_false, not_false_eq_true] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:634:34: warning: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs3, ↓reduceIte, not_false_eq_true, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:634:53: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs3, ↓reduceIte, not_true_eq_false, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:634:72: warning: This simp argument is unused:
+  ne_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs3, ↓reduceIte, not_true_eq_false, not_false_eq_true] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:635:32: warning: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs3, ↓reduceIte, not_false_eq_true, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:635:51: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs3, ↓reduceIte, not_true_eq_false, ne_eq] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PqAccountEipsSpec.lean:635:70: warning: This simp argument is unused:
+  ne_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs3, ↓reduceIte, not_true_eq_false, not_false_eq_true] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 'EipAccountSpecs.frameIntrospection_well_formed' depends on axioms: [propext, Classical.choice, Quot.sound]
-exit code: 0
+'EipAccountSpecs.runFrame_rollback' depends on axioms: [propext, Quot.sound]
+'EipAccountSpecs.xapprove_payment' depends on axioms: [propext, Quot.sound]
+'EipAccountSpecs.mode_translation' depends on axioms: [propext]
+'EipAccountSpecs.evmStep_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EipAccountSpecs.evm_frameDataCopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+# exit=0

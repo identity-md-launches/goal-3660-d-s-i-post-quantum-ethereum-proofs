@@ -1,0 +1,17 @@
+{
+  "item": "k32-search (wave-2, round-2 offline certified-search packet)",
+  "target": "K32: Keccak.PolyRMFE 32 51 (W2-K1 upper-bound rung) or its negation",
+  "status": "partial",
+  "decision": "UNKNOWN: no PolyRMFE 32 51 witness, no unrestricted impossibility",
+  "dropped": false,
+  "dropCheck": "Re-read at 2026-12-05 ~21:00Z: keccak-proving main head 298ebc6c49726809c5d00f159efec9524a8c2477; the 30 most recent PRs (#91-#120) were listed via api.github.com. None claims PolyRMFE 32 51 or its negation (#120/#114/#107 are d*(10), d*(13); #118 is Cubic (4,4); #103 is d*(6)=8; #102 merged gives 7k<=4d+23, i.e. d>=50.25 at k=32). Bracket stays [51,52] from merged #49 and #34.",
+  "boardStatement": "Upper-bound rung: Construct a verified `PolyRMFE 32 d` for d <= 51 ... or Lower-bound rung: Prove unconditionally ¬PolyRMFE 32 50 or ¬PolyRMFE 32 51",
+  "boardLinks": ["https://github.com/MuncleUscles/keccak-proving/blob/7aebae839d2ef361eff44077025693da464529cc/README.md", "https://github.com/MuncleUscles/keccak-proving/blob/94ab9246414ee1bac496652e349e676a35dfd01d/research/artifacts/keccak-arithmetization-goals.json"],
+  "bestNow": {"upper": "https://github.com/MuncleUscles/keccak-proving/pull/34 (32/52, head d5012d393e53853c7009a2ac9ad8a2ae0ebffde5)", "lower": "https://github.com/MuncleUscles/keccak-proving/pull/49 (¬PolyRMFE 32 50)"},
+  "selectedTheorem": "unchanged: lean/K32/K32Exact.lean K32Exact.result (lift only; no witness to instantiate)",
+  "startingTrunkCommit": "66995c7",
+  "pins": {"lean": "4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"},
+  "leanBuild": "not run in round 2: no .lean file changed by this item; round-1 status of K32Exact.lean (not built, disk) is unchanged. See BUILD.log.",
+  "axioms": "none printed in round 2 (no Lean build)",
+  "remainingGaps": ["A concrete mask list for K#34's 32/52 encoder (its Lean source is abstract CRT) is needed to seed the shortening search; deriving it from LinkedCRT definitions was not done in time.", "No concrete 31/50 encoder exists to extend.", "No C compiler on this machine: structured.c was not compiled; structured.py (same algorithm) was run."]
+}

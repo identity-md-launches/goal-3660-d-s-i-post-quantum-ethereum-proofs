@@ -27,3 +27,15 @@ user	0m21.193s
 sys	0m0.851s
 exit 0
 (re-run at 2026-12-05T19:17:10Z; a first attempt under heavy machine load, load average 8 on 2 cores, was killed by the 300 s tool timeout)
+
+==== Round 2 (2026-12-05) ====
+Setup: elan installed in scratch (ELAN_HOME inside test/scratch), toolchain leanprover/lean4:v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9); copy of lean/K32 lakefile/manifest in scratch; `lake update` fetched the Mathlib cache (9117 files, 122 GB free disk, no ENOSPC). Mathlib rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Fix iterations: 3 failed compiles (unknown finset_sum_coeff, coeff_smul; split_ifs/coeff_monomial now Finsupp.single; smul_zero) then success.
+
+$ lake env lean --trust=0 K32Exact.lean   -> exit 0 (only deprecation warnings if_pos/if_neg, unused-simp linter)
+'K32Exact.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake build K32 && lake env lean --trust=0 checks/Fixtures.lean   -> exit 0
+'polyRMFE_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K32Exact.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+(Fixtures: valid (1,1),(2,3),(3,4),(3,5) lifted to PolyRMFE; corrupted decoder/duplicate mask and shape-invalid inputs all check = false.)

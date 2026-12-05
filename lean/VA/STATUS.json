@@ -1,5 +1,5 @@
 {
-  "status": "proved",
+  "status": "partial",
   "boardStatement": {
     "text": "### 3. `[Target]` `EthLib` `leanSPHINCS` (`Sphincs/Verify.lean` + `Sphincs/Address.lean`) `515`-Permutation & `ADRS` Tweak-Injectivity Conformance\nPinned upstream sources: `EthLib@212d502f` `EthLib/Cryptography/Sphincs/{Constants,Address,TweakableHash,Fors,Ots,Verify,Serialization}.lean` (cited normatively by `EIP-8504`).\n- Transcribe `EthLib`'s concrete 32-byte `ADRS` eight-`UInt32` address layout and `verifyWith` hash-call schedule.\n- Prove **(a)** strict `ADRS` domain-separation injectivity across all hash roles (`H_msg`, `FORS`, `WOTS+C`, and hypertree `fold` steps across `.bottom`, `.middle`, `.top`), **(b)** canonical `Signature` byte-serialization bijection, and **(c)** exact conformance to `Verify.lean`'s constant **`515`-permutation `Keccak-f[1600]` verification bound**.",
     "link": "https://github.com/MuncleUscles/verified-ethereum/blob/3a8cdbde14be5e29b57cfbeb46c22894585342d6/README.md#L31-L34"
@@ -150,6 +150,14 @@
       "measuredBytes": 520369,
       "limitBytes": 32768,
       "link": "https://github.com/MuncleUscles/pnp.fun/blob/a2a28236abd2f4f91cd637333a4c75b36e625b31/lean/full_lean/export.py#L287-L383"
+    },
+    {
+      "check": "Universal codec and verifier refinement to EthLib@212d502f",
+      "error": "Missing codec transport and equality of the ordered hash inputs and acceptance for arbitrary legal inputs."
+    },
+    {
+      "check": "Call-site coverage",
+      "error": "RoleSeparation separates preimages satisfying HasInput. The result lacks a theorem showing all emitted queries have the labels of their actual verifier call sites."
     }
   ],
   "limitations": [
@@ -164,7 +172,8 @@
     "sha256": "4a5023e314594cc2b3b98ebf04e55f08c14993ee95b1eba6043584732a7edd8b",
     "selectedTheorem": "VA.result",
     "dependencies": [],
-    "boardArtifactPath": "research/artifacts/VA.json"
+    "boardArtifactPath": "research/artifacts/VA.json",
+    "status": "review-only baseline"
   },
   "sources": [
     "https://github.com/MuncleUscles/verified-ethereum/blob/3a8cdbde14be5e29b57cfbeb46c22894585342d6/README.md#L31-L34",
@@ -212,5 +221,40 @@
     "completed root match: complete, accepted=true, calls=491, permutations=515",
     "verify_valid_zero_seed: complete, accepted=true, calls=491, permutations=515",
     "verify_wrong_root: bottom, accepted=false, calls=268, permutations=271"
-  ]
+  ],
+  "submissionReady": false,
+  "startingTrunkCommit": "66995c783bb06eb5b6fdd7a6adaae37df3ae6fd2",
+  "round2": {
+    "status": "not built",
+    "cwd": "test/scratch/va",
+    "sourceBuild": {
+      "command": "lake env lean --trust=0 SphincsVerifierConformance.lean",
+      "exitCode": 127,
+      "diagnostic": "lake: command not found"
+    },
+    "bundleBuild": {
+      "command": "lake env lean --trust=0 Packaged.lean",
+      "exitCode": 127,
+      "diagnostic": "lake: command not found"
+    },
+    "install": {
+      "command": "elan toolchain install leanprover/lean4:v4.36.0",
+      "exitCode": 127,
+      "diagnostic": "elan: command not found. Shell gateway denied both official release URLs before curl could run."
+    },
+    "printedAxioms": null,
+    "standaloneSourceBytes": 26705,
+    "bundleSourceBytes": 26498,
+    "artifactBytes": 27404,
+    "canonicalStatementBytes": null,
+    "inheritedCanonicalStatementBytes": 520369,
+    "canonicalStatementLimitBytes": 32768,
+    "canonicalReplay": "Not run. Pinned Lean and the renderer inputs are unavailable in this run.",
+    "bundleTextReplay": "PASS. Exact source/import reconstruction, SHA-256 and selected name. Drift fixture rejected.",
+    "branchHeadCaveat": "boardHeads is the inherited snapshot. The main README and pinned research audit were reread, but branch tips could not be resolved anew.",
+    "v80HeadObserved": "18db851b823ef80c92c6dd6c8e39ab64ee638a9e",
+    "v80Source": "https://github.com/MuncleUscles/verified-ethereum/pull/80/commits",
+    "dropVerdict": "Retain. The evidence reviewed covers a codec proof, prose audits, and a model for parts (a) and (c). No reviewed result covers the full conjunction with digest-driven all-input refinement."
+  },
+  "verificationHistoryNote": "buildCommand, buildOutput, exitCode, axioms, replayOutput, and the theorem trunk commit describe the inherited baseline. See round2 for the current attempt."
 }

@@ -311,6 +311,105 @@ theorem finishCreation_adoptedAndReturned
   simp [finishCreation, hp, hout]
   rfl
 
+/-! ## Round 2: frame-boundary parts (5 commit, 6b creation with empty return) -/
+
+theorem getAccount_setAccount (tx : TransactionState) (a b : Address) (o : Option Account) :
+    (tx.setAccount a o).getAccount b = if a = b then o.getD EMPTY_ACCOUNT else tx.getAccount b := by
+  unfold TransactionState.getAccount TransactionState.getAccountOptional TransactionState.setAccount
+  by_cases h : a = b
+  · subst h; simp
+  · have : compare a b ≠ .eq := by rw [Ne, Std.compare_eq_iff_eq]; exact h
+    simp [Std.ExtTreeMap.getElem?_insert, this, h]
+
+theorem getAccount_recordAccountRead (tx : TransactionState) (a b : Address) :
+    (tx.recordAccountRead a).getAccount b = tx.getAccount b := rfl
+
+theorem getAccount_destroyAccount (tx : TransactionState) (a b : Address) :
+    (tx.destroyAccount a).getAccount b = if a = b then EMPTY_ACCOUNT else tx.getAccount b := by
+  unfold TransactionState.destroyAccount
+  rw [getAccount_setAccount]; rfl
+
+theorem writeCodeHash_spec (tx tx' : TransactionState) (a : Address) (h : Hash32)
+    (hw : writeCodeHash (fork := fork) tx a h = .ok tx') :
+    (tx'.getAccount a).codeHash = h ∧ ∀ b, b ≠ a → tx'.getAccount b = tx.getAccount b := by
+  unfold writeCodeHash TransactionState.modifyState at hw
+  simp only [bind, Except.bind, pure, Except.pure] at hw
+  split at hw
+  · rename_i hd
+    cases hw
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hd
+    have he := hd.2
+    simp only [TransactionState.accountExistsAndIsEmpty, TransactionState.getAccountOptional,
+      TransactionState.setAccount, Std.ExtTreeMap.getElem?_insert_self, Bool.and_eq_true,
+      decide_eq_true_eq] at he
+    refine ⟨?_, fun b hb => ?_⟩
+    · rw [getAccount_destroyAccount, if_pos rfl]; exact he.1.2.symm
+    · rw [getAccount_destroyAccount, if_neg (Ne.symm hb), getAccount_setAccount, if_neg (Ne.symm hb)]
+      rfl
+  · cases hw
+    refine ⟨?_, fun b hb => ?_⟩
+    · rw [getAccount_setAccount, if_pos rfl]; rfl
+    · rw [getAccount_setAccount, if_neg (Ne.symm hb)]; rfl
+
+theorem foldWrite_spec : ∀ (l : List (Address × Hash32)) (tx tx' : TransactionState),
+    l.Pairwise (fun x y => ¬ compare x.1 y.1 = .eq) →
+    l.foldlM (fun tx (b : Address × Hash32) => writeCodeHash (fork := fork) tx b.1 b.2) tx = .ok tx' →
+    (∀ a h, (a, h) ∈ l → (tx'.getAccount a).codeHash = h) ∧
+    (∀ b, (∀ h, (b, h) ∉ l) → tx'.getAccount b = tx.getAccount b)
+  | [], tx, tx', _, hf => by
+    cases hf; exact ⟨by simp, fun _ _ => rfl⟩
+  | (a, h) :: rest, tx, tx', hp, hf => by
+    simp only [List.foldlM_cons, bind, Except.bind] at hf
+    split at hf
+    · cases hf
+    · rename_i t1 h1
+      obtain ⟨hA, hB⟩ := writeCodeHash_spec tx t1 a h h1
+      obtain ⟨ih1, ih2⟩ := foldWrite_spec rest t1 tx' (List.pairwise_cons.mp hp).2 hf
+      have hnot : ∀ h', (a, h') ∉ rest := by
+        intro h' hm
+        have := (List.pairwise_cons.mp hp).1 _ hm
+        exact this (Std.compare_eq_iff_eq.mpr rfl)
+      refine ⟨fun b hb hm => ?_, fun b hb => ?_⟩
+      · rcases List.mem_cons.mp hm with e | hm
+        · cases e; rw [ih2 _ hnot]; exact hA
+        · exact ih1 b hb hm
+      · have hba : b ≠ a := by
+          rintro rfl; exact hb h (List.mem_cons_self ..)
+        rw [ih2 b (fun h' hm => hb h' (List.mem_cons_of_mem _ hm)), hB b hba]
+
+theorem commitPending_spec (tx tx' : TransactionState) (p p' : Pending)
+    (hc : commitPending (fork := fork) tx p = .ok (tx', p')) :
+    p' = ∅ ∧ ∀ a h, p[a]? = some h → (tx'.getAccount a).codeHash = h := by
+  unfold commitPending at hc
+  simp only [bind, Except.bind, pure, Except.pure] at hc
+  split at hc
+  · cases hc
+  · rename_i t1 h1
+    cases hc
+    refine ⟨rfl, fun a h ha => ?_⟩
+    rw [Std.ExtTreeMap.foldlM_eq_foldlM_toList] at h1
+    exact (foldWrite_spec _ _ _ Std.ExtTreeMap.distinct_keys_toList h1).1 a h
+      (Std.ExtTreeMap.mem_toList_iff_getElem?_eq_some.mpr ha)
+
+theorem finishCreation_empty
+    (installReturned : TransactionState → ByteArray → Except XError TransactionState)
+    (tx tx' : TransactionState) (p p' : Pending) (created : Address) (h : Hash32)
+    (hp : p[created]? = some h)
+    (hf : finishCreation (fork := fork) installReturned tx p created ByteArray.empty = .ok (tx', p')) :
+    (tx'.getAccount created).codeHash = h ∧ p'[created]? = none := by
+  unfold finishCreation at hf
+  rw [hp] at hf
+  simp only [ByteArray.size_empty, if_true, bind, Except.bind, pure, Except.pure, Except.mapError] at hf
+  split at hf
+  · cases hf
+  · rename_i t1 heq
+    cases hf
+    split at heq
+    · cases heq
+    · rename_i t2 h1
+      cases heq
+      exact ⟨(writeCodeHash_spec _ _ _ _ h1).1, Std.ExtTreeMap.getElem?_erase_self⟩
+
 end EipAccountSpecs
 
 #print axioms EipAccountSpecs.setCodeFrom_frame_invariants_statement
@@ -319,3 +418,6 @@ end EipAccountSpecs
 #print axioms EipAccountSpecs.setCodeFromStep_notOwnCode
 #print axioms EipAccountSpecs.pendingAfterChild_error
 #print axioms EipAccountSpecs.finishCreation_adoptedAndReturned
+#print axioms EipAccountSpecs.writeCodeHash_spec
+#print axioms EipAccountSpecs.commitPending_spec
+#print axioms EipAccountSpecs.finishCreation_empty
