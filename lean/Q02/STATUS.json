@@ -1,38 +1,26 @@
 {
   "target": "Q02",
   "node": "W3C.TweakableHashDomainSep",
-  "status": "dropped",
-  "dropReason": "Open pull request #61 (created 2026-12-05T16:57:23Z, after the 2026-12-05T14:18Z cutoff) states that it proves the node's exact top theorem Wave3.Qrom.tweakEncoding_injective against the pinned EthLib@212d502f. Under brief step 1 that is grounds to drop the target. This worker did not rebuild PR #61, so its proof has not been verified here.",
-  "boardStatement": {
-    "id": "W3C.TweakableHashDomainSep",
-    "title": "EthLib Tweakable Hash (Th) & ADRS Prefix Injectivity Spec",
-    "statementSummary": "Proves injective bit-level domain separation across WOTS+C chain, FORS+C leaf/root, XMSS tree node, PRF, and message-randomizer ADRS tweaks in EthLib.Cryptography.Xmss and EthLib.Cryptography.Sphincs so distinct tweaks act on independent compressed-oracle coordinates.",
-    "leanTarget": {"modulePath": "lean/TweakableHashDomainSep.lean", "topTheorem": "Wave3.Qrom.tweakEncoding_injective"},
-    "boardNodeStatus": "ready, claim null, settlement null",
-    "link": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/9c20dbed771fe8d9e5be9d6df8f0515a1dbc0141/blueprints/qrom-hash-signatures.blueprint.json#L37-L52"
-  },
-  "boardReadAt": "2026-12-05T19:10Z",
-  "boardRefs": {"main": "9c20dbed771fe8d9e5be9d6df8f0515a1dbc0141", "research": "52ab19f64e142cac4574dbb5439cc5114e8ca02b"},
-  "bestNow": {
-    "pr": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/61",
-    "head": "072a84c580f5dba18c3e19648af9cb5882f4aec4",
-    "createdAt": "2026-12-05T16:57:23Z",
-    "verdict": "Open and unmerged; the node is not credited. The PR says it proves Wave3.Qrom.tweakEncoding_injective: field decomposition of the XMSS 16-byte tweak, separation of the seven kind codes, full Address.encode injectivity, a fixed-length hash-input prefix on both the XMSS and SPHINCS+ sides, and injectivity of the ADRS type codes. It reports axioms propext and Quot.sound with lean --trust=0. These claims are the PR's own and were not rebuilt here.",
-    "earlier": {"pr": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/25", "head": "7b5da24a", "note": "Still open and targets the same node. Its head is now 7b5da24a, not the 1071b303 named in the brief. The brief records it at 0 points."}
-  },
-  "theorem": {"name": "Wave3.Qrom.tweakEncoding_injective", "statement": "No Lean written (dropped). The board gives only a prose statementSummary for this node; see boardStatement."},
-  "buildCommand": null,
-  "buildOutput": "not run: target dropped before any Lean was written",
-  "exitCode": null,
-  "axioms": null,
-  "beats": "No new result: PR #61 already claims the exact top theorem. Its body also says conjunct 3 re-derives EthLib's own Address.encode_injective and thInput_inj. A reviewer of PR #61 should check that its SPHINCS side covers the FORS+C leaf and root and the message-randomizer roles named in the statementSummary, and that its tweak is tied to the bytes the call sites actually hash.",
-  "deadEnds": ["The GitHub code search API needs authentication (401), so the node was located by cloning the repository and running git grep."],
-  "openGaps": [],
+  "status": "partial",
+  "statusNote": "Built and checked (lean --trust=0, 3 standard axioms) over EthLib 212d502f for the leanXMSS and leanSPHINCS call sites. The board gives only a prose statementSummary, so completeness against it is a reviewer judgement; no submission envelope was written. PR #61 (open) was not rebuilt and is not credited.",
+  "file": "lean/Q02/TweakableHashDomainSep.lean",
+  "theorem": "Wave3.Qrom.tweakEncoding_injective",
+  "premises": "Legal call data: XCall.Legal / SCall.Legal (index ranges, packed FORS index bound, payload sizes)",
+  "buildCommand": "bash lean/Q02/checks/replay.sh",
+  "axioms": "propext, Classical.choice, Quot.sound (collision certificates: propext, Quot.sound)",
+  "proved": [
+    "XMSS: lanes P|A|M determine P, kind, layer, key, mu/level/index, chain index i (payload lane 2), values, seed, msg, rho (xmss_call_inj)",
+    "SPHINCS: bytes PK.seed|ADRS|M determine all of it, incl. FORS leaf/node/root/prf with bounded packed index kappa*2^(10-z)+j, WOTS+C chain/pk/prf/enc, hypertree node (sphincs_call_inj)",
+    "Unaddressed hashes: XMSS schemeSeed and SPHINCS PRF_msg never equal an addressed input; H_msg equals none except WOTS_ENC (length argument)"
+  ],
+  "certifiedCollisions": [
+    "hMsg_wotsEnc_coincide: H_msg call 0 and the WOTS_ENC digest hash of key (bottom,0,0) share the same 84 input bytes when PK.seed=0^16 and PK.root = address bytes 16..31 (legal values, delimited: positive lemma excludes H_msg from the addressed roles)",
+    "sphincs_truncation_collision, xmss_truncation_collision_index/_level: address words are mod 2^32 and node level mod 17; legality bounds exclude them"
+  ],
+  "notProved": ["Cross-scheme XMSS vs SPHINCS input overlap (byte 7 forces XMSS prf; needs a secret seed equal to ADRS bytes: not formalised)", "PRF_msg/H_msg injectivity among themselves", "v2 submission envelopes (research/submissions/Q02.json etc.) not written"],
   "sources": [
-    "https://github.com/MuncleUscles/pq-evm-blueprints/blob/9c20dbed771fe8d9e5be9d6df8f0515a1dbc0141/blueprints/qrom-hash-signatures.blueprint.json",
+    "https://github.com/ethereum/EthLib/tree/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography",
     "https://github.com/MuncleUscles/pq-evm-blueprints/pull/61",
-    "https://github.com/MuncleUscles/pq-evm-blueprints/blob/072a84c580f5dba18c3e19648af9cb5882f4aec4/research/submissions/tweakable-hash-domain-sep.json",
-    "https://github.com/MuncleUscles/pq-evm-blueprints/pull/25",
-    "https://github.com/Identity-md/research/blob/247824b46f395d2f3950b2c80b6c0ed617df396b/jobs/3cdb32c2-e251-4f5f-84b8-e5553ea41200/files/artifacts/goal/writeup/report.md"
+    "https://github.com/MuncleUscles/pq-evm-blueprints/blob/9c20dbed771fe8d9e5be9d6df8f0515a1dbc0141/blueprints/qrom-hash-signatures.blueprint.json#L37-L52"
   ]
 }
