@@ -1,0 +1,21 @@
+{
+  "found": false,
+  "k32_d51": "UNKNOWN (no full-size run: no seed encoder available, see STATUS.json remainingGaps)",
+  "check1024": {"pairs": 0, "passed": false, "reason": "no 32/51 candidate"},
+  "preservedEvidence": [
+    {"url": "https://api.imd.fun/artifacts/3f37424578ebdeb11c01ecd48f0e84639e03276b8aead0e09ad1d9d657302d41", "file": "evidence/artifact-3f374245.json", "sha256Verified": true, "audit": "XOR-CNF existential search; found=false; states 'Nothing excluded at k=32,d=51. UNKNOWN is not UNSAT.'; exhaustive small cases incl. (4,4) and (5,5) infeasible."},
+    {"url": "https://api.imd.fun/artifacts/701027be7316207415212b34ac4e2d9be12ab31cab8436c1ff38d39937bc1bea", "file": "evidence/artifact-701027be.json", "sha256Verified": true, "audit": "CRT/prime-power profile search; found=false; negatives explicitly scoped (local prime-power bound a<=floor((n+1)/2), six profile families); not a refutation."}
+  ],
+  "fixtures": [
+    {"cmd": "python3 exhaust44.py 4 4", "result": "0 decodable tuples", "kind": "negative, exhaustive over all encoders with deg<4 (exact decoder solve); Python check, not Lean"},
+    {"cmd": "python3 exhaust44.py 3 3", "result": "1"},
+    {"cmd": "python3 exhaust44.py 4 5", "result": "1299"},
+    {"cmd": "python3 structured.py shorten 6 3 20 2 4 10 20", "result": "WITNESS f 1d e 5 (4/5), decoder.py check True", "kind": "positive"},
+    {"cmd": "python3 structured.py extend 3 1 20 2 3 6", "result": "BEST 3 of 4 (consistent with exhaustive 0)", "kind": "negative"},
+    {"cmd": "python3 structured.py extend 6 2 20 17 18 1a 6 2e", "result": "BEST 5 of 6 (consistent with d*(6)=8, PR #103)", "kind": "negative"},
+    {"cmd": "python3 structured.py extend 8 1 30 7e 72 65 46 36 96", "result": "BEST 6 of 7 at 7/9: restricted extension (old channels fixed or times X) found none in 30 s; a 7/9 witness exists (small_widths.log), so this family/budget is incomplete", "kind": "restricted-family miss"},
+    {"cmd": "python3 structured.py shorten 9 1 20 81 e8 fe e4 102 5c 3a", "result": "BEST 6 of 7 at 7/8 (UNKNOWN, budget only)"}
+  ],
+  "scoreIndexingAudit": "search.c (round 1) and structured.{c,py} insert all i<j cross products before squares; diagonals are only i==j. The brief's 'first 32 triangular products' bug is not present here.",
+  "negativeScope": "Only the exhaustive (4,4) count is an exhaustive negative, for k=4,d=4. Nothing about (32,51) is excluded."
+}

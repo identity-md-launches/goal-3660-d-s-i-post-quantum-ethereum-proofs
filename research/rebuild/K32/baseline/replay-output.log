@@ -1,0 +1,231 @@
+
+==== K32 baseline replay  2026-12-05T22:57:14Z ====
+root=<checkout>
+work=$TMPDIR/k32-replay.KIhsrm
+pinned proof inputs: git archive de429538e1683e38b16eb1fead32632aac32bc0d lean/K32
+
+==== 1. proof inputs (git archive de429538e1683e38b16eb1fead32632aac32bc0d, sha256 vs inputs.SHA256SUMS) ====
+source: git archive de429538e1683e38b16eb1fead32632aac32bc0d lean/K32 (tree 24fe688da743e07956fb9e6ff2faff81b1253f24)
+K32Exact.lean: OK
+checks/Fixtures.lean: OK
+search/CoreCheck.lean: OK
+search/RESULTS.json: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+lean-toolchain: OK
+PASS input hashes (git archive de429538e1683e38b16eb1fead32632aac32bc0d)
+PASS scoped copies in inputs/ equal the pinned archive
+PASS search/SHA256SUMS (search evidence and scripts of the accepted packet)
+
+==== 2. policy scan, spec identity, CoreCheck identity ====
+PASS scan $TMPDIR/k32-replay.KIhsrm/src/K32Exact.lean: no sorry/admit/native_decide/bv_decide/axiom/extern
+PASS scan $TMPDIR/k32-replay.KIhsrm/src/checks/Fixtures.lean: no sorry/admit/native_decide/bv_decide/axiom/extern
+PASS scan $TMPDIR/k32-replay.KIhsrm/src/search/CoreCheck.lean: no sorry/admit/native_decide/bv_decide/axiom/extern
+PASS scan <checkout>/research/rebuild/K32/baseline/checks/Replay.lean: no sorry/admit/native_decide/bv_decide/axiom/extern
+PASS spec bundle sha256 8a00c8dfd27b18a1eb8d080ebb362bae321c16104fb26f43678faa2e6e214f53 (keccak-proving@94ab9246 research/artifacts/keccak-arithmetization-goals.json)
+PASS spec: K32Exact.PolyRMFE body is verbatim Keccak.PolyRMFE (spec bundle section 4)
+PASS spec: imports equal the spec bundle imports: Mathlib.Algebra.Module.Pi, Mathlib.Algebra.Polynomial.Basic, Mathlib.Algebra.Polynomial.Coeff, Mathlib.Algebra.Polynomial.Degree.Defs, Mathlib.Algebra.Ring.Pi, Mathlib.Data.ZMod.Basic, Mathlib.LinearAlgebra.Span.Defs
+INFO spec: bundle version=2 theorem='Keccak.result'
+PASS coredefs: clmul in CoreCheck.lean is the K32Exact definition (ℕ written Nat)
+PASS coredefs: decode in CoreCheck.lean is the K32Exact definition (ℕ written Nat)
+PASS coredefs: check in CoreCheck.lean is the K32Exact definition (ℕ written Nat)
+
+==== 3. toolchain (Lean 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) and Mathlib (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) ====
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PASS Lean commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+$ lake --version
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+lake-manifest.json: OK
+lakefile.lean: OK
+lean-toolchain: OK
+Mathlib/Algebra/Module/Pi.lean: OK
+Mathlib/Algebra/Polynomial/Basic.lean: OK
+Mathlib/Algebra/Polynomial/Coeff.lean: OK
+Mathlib/Algebra/Polynomial/Degree/Defs.lean: OK
+Mathlib/Algebra/Ring/Pi.lean: OK
+Mathlib/Data/ZMod/Basic.lean: OK
+Mathlib/LinearAlgebra/Span/Defs.lean: OK
+PASS Mathlib sources = GitHub mathlib4@fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (manifest, lakefile, toolchain, 7 imported modules)
+PASS deps: plausible K32 manifest 054b228ce0ac61d767c6e71ba73a24728f191b72 / mathlib manifest 054b228ce0ac61d767c6e71ba73a24728f191b72 / present=True
+PASS deps: LeanSearchClient K32 manifest 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9 / mathlib manifest 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9 / present=True
+PASS deps: importGraph K32 manifest 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0 / mathlib manifest 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0 / present=True
+PASS deps: proofwidgets K32 manifest 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203 / mathlib manifest 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203 / present=True
+PASS deps: aesop K32 manifest 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a / mathlib manifest 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a / present=True
+PASS deps: Qq K32 manifest ff055a2fcc835935e0ae607339b455a5f5896b4b / mathlib manifest ff055a2fcc835935e0ae607339b455a5f5896b4b / present=True
+PASS deps: batteries K32 manifest b4b25a3886a16daacaf6615c2eea7170a6e8f458 / mathlib manifest b4b25a3886a16daacaf6615c2eea7170a6e8f458 / present=True
+PASS deps: Cli K32 manifest 50810f72af7618bee62fe9800dc26e806c188703 / mathlib manifest 50810f72af7618bee62fe9800dc26e806c188703 / present=True
+INFO olean sha256 of the imported modules (fetch-specific, informational):
+  4ccdd5f725b5f5261bff7b66013d52686ce3673efdfba377e0938b9ca7088eb4  Mathlib/Algebra/Module/Pi.olean
+  ea2a979fb563ecb1fa6cea3c9bb7d4503768c8de60020e07dc30f4f0bd89ef20  Mathlib/Algebra/Polynomial/Basic.olean
+  b5d8d7b8cdcbdc4b51e0b34b5270204f536fe159b9f457763a28bc9a2dba4514  Mathlib/Algebra/Polynomial/Coeff.olean
+  340ad47fa0f96a4a120837eeb68990e7dd216b6e16950d86b71910791007d9be  Mathlib/Algebra/Polynomial/Degree/Defs.olean
+  e6ba22fafe5281d041ffd90091992bb50f330a3c139d4ef540ad18d1a43e343a  Mathlib/Algebra/Ring/Pi.olean
+  ffcf1a81e7b8c84c22a19043b6339af62dbb65fc10003b0397afb88b69f924f5  Mathlib/Data/ZMod/Basic.olean
+  cf9f5900e448e4712f1b200f862a55fab4d70c948a72fa069a215513bd63591b  Mathlib/LinearAlgebra/Span/Defs.olean
+
+==== 4. offline lake workspace (path dependencies onto a symlink tree of the prebuilt packages) ====
+PASS lake env resolves the workspace offline
+
+==== 5. builds (lake env lean --trust=0, #print axioms) ====
+-- model theorem + conditional bilinear lift (selected theorem K32Exact.result)
+
+$ cd <ws> && lake env lean --trust=0 -o $TMPDIR/k32-replay.KIhsrm/olean/K32Exact.olean K32Exact.lean
+K32Exact.lean:101:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+K32Exact.lean:102:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+K32Exact.lean:112:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+K32Exact.lean:113:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+K32Exact.lean:132:35: warning: This simp argument is unused:
+  Finset.sum_ite_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+K32Exact.lean:144:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+K32Exact.lean:149:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+K32Exact.lean:169:10: warning: This simp argument is unused:
+  coeff_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [add_mul, Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+K32Exact.lean:172:10: warning: This simp argument is unused:
+  coeff_smul'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.mul_sum, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+K32Exact.lean:210:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+K32Exact.lean:213:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+K32Exact.lean:214:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+K32Exact.lean:215:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+K32Exact.lean:216:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'K32Exact.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0  (1 s)
+-- fixtures of the accepted packet (valid small witnesses, corrupted and shape-invalid controls)
+
+$ cd <ws> && LEAN_PATH=<olean dir> lake env lean --trust=0  checks/Fixtures.lean
+'polyRMFE_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K32Exact.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0  (1 s)
+-- second-holder replay: verified 6/8, 7/9 masks through the real check, corrupted controls, antecedent
+
+$ cd <ws> && LEAN_PATH=<olean dir> lake env lean --trust=0  checks/Replay.lean
+result : ∀ (masks cols : List ℕ), check 32 51 masks cols = true → PolyRMFE 32 51
+lift : ∀ (k d : ℕ) (masks cols : List ℕ), check k d masks cols = true → PolyRMFE k d
+def K32Exact.PolyRMFE : ℕ → ℕ → Prop :=
+fun k d =>
+  ∃ emb proj, (∀ (u : Fin k → ZMod 2), (emb u).degree < ↑d) ∧ ∀ (u v : Fin k → ZMod 2), proj (emb u * emb v) = u * v
+'K32Exact.PolyRMFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K32Exact.check' depends on axioms: [propext]
+'K32Exact.bitZ_clmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K32Exact.bitZ_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K32Exact.coeff_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K32Exact.coeff_PP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K32Exact.emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K32Exact.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K32Exact.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K32Exact.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K32Replay.ok68' depends on axioms: [propext]
+'K32Replay.polyRMFE_6_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K32Replay.ok79' depends on axioms: [propext]
+'K32Replay.polyRMFE_7_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K32Replay.bad68_col0' depends on axioms: [propext]
+'K32Replay.bad68_mask0' depends on axioms: [propext]
+'K32Replay.bad68_short' depends on axioms: [propext]
+'K32Replay.bad79_width' depends on axioms: [propext]
+'K32Replay.bad79_col16' depends on axioms: [propext]
+'K32Replay.antecedent_empty' depends on axioms: [propext]
+'K32Replay.antecedent_random' depends on axioms: [propext]
+exit 0  (1 s)
+-- core-only search check (no Mathlib import; identical clmul/decode/check, see step 2)
+
+$ cd <ws> && lake env lean --trust=0  search/CoreCheck.lean
+'T.w68' depends on axioms: [propext]
+'T.full3251' depends on axioms: [propext]
+exit 0  (8 s)
+
+==== 6. axioms (allowed: propext, Classical.choice, Quot.sound) ====
+PASS axioms K32Exact.result: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms polyRMFE_3_5: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms K32Exact.result: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms K32Exact.PolyRMFE: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms K32Exact.check: ['propext']
+PASS axioms K32Exact.bitZ_clmul: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms K32Exact.bitZ_decode: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms K32Exact.coeff_P: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms K32Exact.coeff_PP: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms K32Exact.emb: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms K32Exact.proj: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms K32Exact.lift: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms K32Exact.result: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms K32Replay.ok68: ['propext']
+PASS axioms K32Replay.polyRMFE_6_8: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms K32Replay.ok79: ['propext']
+PASS axioms K32Replay.polyRMFE_7_9: ['propext', 'Classical.choice', 'Quot.sound']
+PASS axioms K32Replay.bad68_col0: ['propext']
+PASS axioms K32Replay.bad68_mask0: ['propext']
+PASS axioms K32Replay.bad68_short: ['propext']
+PASS axioms K32Replay.bad79_width: ['propext']
+PASS axioms K32Replay.bad79_col16: ['propext']
+PASS axioms K32Replay.antecedent_empty: ['propext']
+PASS axioms K32Replay.antecedent_random: ['propext']
+PASS axioms T.w68: ['propext']
+PASS axioms T.full3251: ['propext']
+PASS #print axioms K32Exact.result = [propext, Classical.choice, Quot.sound]
+PASS antecedent: K32Exact.result is conditional on check 32 51 masks cols = true (it is not PolyRMFE 32 51)
+
+==== 7. search coverage (checked) vs UNKNOWN ====
+found (32,51) witness: False
+k32_d51: UNKNOWN (no full-size run: no seed encoder available, see STATUS.json remainingGaps)
+check1024: {'pairs': 0, 'passed': False, 'reason': 'no 32/51 candidate'}
+negativeScope: Only the exhaustive (4,4) count is an exhaustive negative, for k=4,d=4. Nothing about (32,51) is excluded.
+CLASSIFICATION: kernel-checked = the lift, small witnesses (1,1),(2,3),(3,4),(3,5),(6,8),(7,9) and
+  corrupted controls; Python-only exhaustive = (4,4) has 0 decodable tuples; heuristic, no coverage
+  claim = random/annealing and structured searches at (32,51) -> UNKNOWN, not UNSAT.
+
+==== summary ====
+inputs: git archive de429538e1683e38b16eb1fead32632aac32bc0d
+  K32Exact: exit 0
+  Fixtures: exit 0
+  Replay: exit 0
+  CoreCheck: exit 0
+RESULT: PASS -- K32 replay rebuilt; status partial: K32Exact.result is the conditional lift
+  (check 32 51 masks cols = true -> PolyRMFE 32 51); no witness, no exclusion; d*(32) in [51,52].
+EXIT 0
